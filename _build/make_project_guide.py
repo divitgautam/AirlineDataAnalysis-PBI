@@ -164,10 +164,12 @@ bugs = pd.DataFrame([
 
 nbs = pd.DataFrame([
     ("00_load_clean", "Apply the cleaning rules; assert every total equals Power BI", "data/flights.parquet"),
-    ("01_audit", "14 data-quality checks (6 pass, 7 warn, 1 fail)", "audit_findings.csv, figures a06/a09"),
-    ("02_eda", "The brief's three questions: quadrants, hubs, trends, RASK", "eda_findings.csv, route_scorecard.csv, figures e01/e02"),
-    ("03_forecast", "Passengers (trend + seasonality) x fare scenarios, backtested", "pbi_forecast*.csv, forecast_backtest.csv, figure f01"),
-    ("04_levers", "Four revenue levers + facts for the report text", "pbi_levers.csv, report_facts.json"),
+    ("01_audit", "14 data-quality checks (6 pass, 7 warn, 1 fail), each with a decision", "audit_findings.csv, docs/audit.md, docs/eda 01-03"),
+    ("02_eda", "Distributions, calendar heatmap, quadrants, trends, correlations, markets", "eda_findings.csv, route_scorecard.csv, docs/eda 04-09"),
+    ("03_forecast", "Passengers (trend + seasonality) x fare scenarios; rolling-origin backtest", "pbi_forecast*.csv, docs/ds/forecast_*"),
+    ("04_levers", "Four revenue levers (illustrative) + facts for the report text", "pbi_levers.csv, report_facts.json, docs/ds/levers_sized"),
+    ("05_data_science", "The brief's questions with CIs, effect sizes and stated nulls", "docs/ds/q1-q6, docs/ds/results.json"),
+    ("06_deep_dives", "Revenue bridge, fare contributions, load-factor drivers, pricing curve, tests", "docs/ds/rca_*, network_*, tests_*, recommendation_tests.csv"),
 ], columns=["Notebook", "What it does", "Outputs"])
 nbs["Notebook"] = nbs.Notebook.map(lambda n: f"<code>{n}.ipynb</code>")
 
@@ -200,7 +202,7 @@ files_tbl["Path"] = files_tbl.Path.map(lambda p: f"<code>{E(p)}</code>")
 
 workflow = [("1 &middot; Setup", "folder, Git, parameters"), ("2 &middot; Profile", "shape, types, ranges"), ("3 &middot; Audit", "14 checks"),
             ("4 &middot; Clean", "distance &amp; fare rules"), ("5 &middot; Model", "TMDL star schema"), ("6 &middot; Measures", f"{n_measures} DAX"),
-            ("7 &middot; Report", "5 PBIR pages"), ("8 &middot; Verify", "Python = Power BI"), ("9 &middot; Analyse", "EDA, forecast, levers"),
+            ("7 &middot; Report", "5 PBIR pages"), ("8 &middot; Verify", "Python = Power BI"), ("9 &middot; Analyse", "EDA, data science, tests"),
             ("10 &middot; Theme", "Runway template"), ("11 &middot; Publish", "LinkedIn, GitHub, guide")]
 
 body = []
@@ -224,7 +226,8 @@ body.append(f'''<section class="cover">
 toc = ["The brief and the answers", "Workflow at a glance", "Step 1 &middot; Project setup", "Step 2 &middot; Profiling the data",
        "Step 3 &middot; Data audit", "Step 4 &middot; Cleaning rules in Power Query", "Step 5 &middot; Data model",
        "Step 6 &middot; DAX measures and the RASK KPI", "Step 7 &middot; Building the report", "Step 8 &middot; Verification and fixes",
-       "Step 9 &middot; Python analysis", "Step 10 &middot; Forecast and revenue levers", "Step 11 &middot; The Runway theme",
+       "Step 9 &middot; Python analysis and EDA", "Step 10 &middot; Forecast and revenue levers", "Step 10b &middot; Data science review",
+       "Step 10c &middot; Deep dives and recommendations as tests", "Step 11 &middot; The Runway theme",
        "Step 12 &middot; Publishing", "How to reproduce", "Lessons learned", "Appendix &middot; File map"]
 body.append(section("&#9776;", "Contents", "Each step maps to files you can open in VS Code.",
                     "<ol class='toc'>" + "".join(f"<li>{x}</li>" for x in toc) + "</ol>"))
@@ -271,12 +274,12 @@ body.append(section("2", "Profiling the data", "First pass in Python: shape, typ
     "<li>17 routes carry two different distances (AMD-BOM as 444 and 756 km).</li>"
     "<li>Load factor never exceeds 66.7%: passenger counts look scaled.</li>"
     "<li>Fare per passenger ranges from &#8377;21 to &#8377;3,639 (median &#8377;268).</li></ul>" +
-    f'<img class="half" src="{fig("analysis/output/figures/a09_load_factor_ceiling.png")}">'))
+    f'<img class="half" src="{fig("docs/eda/03_load_factor_ceiling.png")}">'))
 
 # ---- step 3 audit
 body.append(section("3", "Data audit", "14 checks, each recorded with a status. Notebook <code>01_audit.ipynb</code>; results in <code>audit_findings.csv</code>.",
     table(aud, cls="small") +
-    f'<div class="two"><img src="{fig("analysis/output/figures/a06_distance_check.png")}"><div>'
+    f'<div class="two"><img src="{fig("docs/eda/02_distance_check.png")}"><div>'
     + callout("The distance problem.", "86% of flights carry their true great-circle distance, so the field is real. The other 14% carry "
               "<i>another route's</i> distance: PNQ-BOM recorded as 1,138 km is the Delhi-Mumbai distance; the true figure is 124 km.", "warn")
     + callout("Why it matters.", "RASK divides revenue by seat-km. With wrong kilometres, every per-km number for the Mumbai and Pune routes would be wrong.")
@@ -337,9 +340,17 @@ if sc_path.exists():
                 "clipped text or accessibility failures.", "ok")))
 
 # ---- step 9 python
-body.append(section("9", "Python analysis", "Five notebooks, generated by <code>analysis/_make_notebooks.py</code> and run with nbconvert.",
-    table(nbs) + f'<div class="two"><img src="{fig("analysis/output/figures/e01_route_quadrants.png")}"><img src="{fig("analysis/output/figures/e02_monthly_trend.png")}"></div>' +
-    callout("Route quadrants.", "Each route is compared with the network average on load factor and RASK: Star, Fill seats, Raise yield, or Review route.")))
+body.append(section("9", "Python analysis and EDA", "Seven notebooks, generated from plain cell files in <code>analysis/_cells/</code> by "
+    "<code>analysis/_make_notebooks.py</code> and executed in about 90 seconds.",
+    table(nbs) +
+    callout("Chart rules.", "Action titles that state the finding with its number; a subtitle saying what is plotted and n; a footnote with the "
+            "source, caveat and the decision the chart caused; zero baselines on bars; brand colours for categories, ColorBrewer Blues for "
+            "magnitudes, RdBu for correlations and changes; intervals on every inferential chart (toolkit <code>viz_style.py</code>).", "ok") +
+    f'<div class="two"><img src="{fig("docs/eda/06_route_quadrants.png")}"><img src="{fig("docs/eda/07_monthly_trend.png")}"></div>'
+    f'<div class="two"><img src="{fig("docs/eda/05_month_weekday_heatmap.png")}"><img src="{fig("docs/eda/08_route_kpi_correlation.png")}"></div>' +
+    "<ul><li><b>Calendar:</b> load factor moves 6 pp across months but 2.5 pp across weekdays.</li>"
+    "<li><b>Distance:</b> route RASK falls with stage length (rank correlation -0.37), so long routes need like-for-like comparisons.</li>"
+    "<li><b>Markets:</b> international flights run 10 pp emptier and earn 30% less per seat-km on stages 2.7x as long.</li></ul>"))
 
 # ---- step 10 forecast & levers
 body.append(section("10", "Forecast and revenue levers", "Revenue = passengers &times; fare, forecast separately because they behave differently.",
@@ -347,8 +358,42 @@ body.append(section("10", "Forecast and revenue levers", "Revenue = passengers &
           ("Fares", "two scenarios after the Nov 2024 step"), ("Bootstrap", "2,000 draws of residuals"), ("Outputs", "P10 / P50 / P90 by month")]) +
     "<div class='two'><div>" + table(btab, cls="small") +
     callout("Backtest.", f"Model {facts['bt_err']} on the 3-month total vs {facts['bt_naive']} for a naive forecast.", "ok") +
-    f"</div><img src='{fig('analysis/output/figures/f01_revenue_forecast.png')}'></div>" +
+    f"</div><img src='{fig('docs/ds/forecast_band.png')}'></div>" +
+    f"<div class='two'><img src='{fig('docs/ds/forecast_backtest.png')}'><img src='{fig('docs/ds/levers_sized.png')}'></div>" +
     "<h3>Revenue levers (sized on Jun 2024 - May 2025)</h3>" + table(lv, cls="small")))
+
+# ---- step 10b data science review
+qa = pd.DataFrame([
+    ("Is revenue concentration more than flight counts explain?", "Gini 0.705 (CI 0.704-0.706) vs fair null 0.709: no; the schedule explains it"),
+    ("Are route quadrant labels stable?", "53% keep their quadrant (kappa 0.36, CI 0.22-0.50): a shortlist"),
+    ("Did load factor fall where fares rose?", "+10% fare ~ -0.19 pp (CI -0.50 to +0.19), 56 routes: null"),
+    ("Does international underperform at equal distance?", "RASK +4% (CI -28% to +51%): null; load factor -10.8 pp (CI -17.0 to -4.5)"),
+    ("Do weekday and month matter?", "Month eta&sup2; 0.57, weekday 0.055: schedule by season"),
+    ("Is the +15% RASK gain real?", "+14.9% (CI +8.4% to +22.1%); yield 88% of it; clears the +5% target"),
+], columns=["Question", "Result (95% CI)"])
+body.append(section("10b", "Data science review", "One chart per question: method, estimate with its interval, and what it changes. "
+    "Notebook <code>05_data_science.ipynb</code>; write-up <code>docs/data_science_review.md</code>.",
+    table(qa, cls="small") +
+    callout("What this changes.", "'Growth is price-led' needs a qualifier: fares within a route are 28% of the revenue growth; new routes and "
+            "volume add more. International's low RASK is mostly stage length; its real gap is load factor. Quadrant labels are a shortlist, "
+            "so the largest lever is the least certain. The RASK target result and the July-October soft season stand.", "warn") +
+    f"<div class='two'><img src='{fig('docs/ds/q4_international_like_for_like.png')}'><img src='{fig('docs/ds/q3_fare_vs_load_factor.png')}'></div>"
+    f"<div class='two'><img src='{fig('docs/ds/q2_quadrant_stability.png')}'><img src='{fig('docs/ds/q6_rask_change_split.png')}'></div>"))
+
+# ---- step 10c deep dives and tests
+rt = pd.read_csv(ROOT / "analysis/output/recommendation_tests.csv")[["rank", "rec", "metric", "baseline", "mde", "n_per_arm", "weeks"]]
+rt.columns = ["#", "Recommendation", "Metric", "Baseline", "MDE", "Per arm", "Weeks"]
+body.append(section("10c", "Deep dives and recommendations as tests", "Notebook <code>06_deep_dives.ipynb</code>: root cause of the growth, "
+    "network economics and the experiment designs.",
+    f"<div class='two'><img src='{fig('docs/ds/rca_revenue_bridge.png')}'><img src='{fig('docs/ds/rca_load_factor_drivers.png')}'></div>"
+    f"<div class='two'><img src='{fig('docs/ds/network_stage_pricing.png')}'><img src='{fig('docs/ds/tests_sample_size.png')}'></div>" +
+    table(rt, cls="small") +
+    callout("Feasibility.", "Weekly route revenue varies by 22% even after route and week effects, so randomising whole routes would need years. "
+            "Randomising departures inside each route-week cancels those shocks (T1 in 10 weeks) at the risk of passengers switching "
+            "departures, so a win is confirmed on whole routes before rollout.", "info") +
+    "<p><b>Considered and rejected:</b> cohorts, RFM and Kaplan-Meier (no passenger IDs), funnel and ROAS (no spend), CASK and profit "
+    "(no costs), on-time analysis (no times), causal elasticity (no randomised prices), STL seasonality (17 months), ML forecasting "
+    "(17 points), O&amp;D flows (no itineraries).</p>"))
 
 # ---- step 11 theme
 body.append(section("11", "The Runway theme", "A template built for airline analysis, kept in one file: <code>_build/airline_theme.py</code>.",
@@ -368,9 +413,8 @@ body.append(section("12", "Publishing", "Every finished project goes to LinkedIn
 # ---- reproduce
 body.append(section("&#8635;", "How to reproduce", "From a fresh clone, in this order.",
     code("# 1. Python environment\npip install -r requirements.txt\n\n# 2. Put the source file in place\nRaw Data\\Flight Data Assessment 2025.csv\n\n"
-         "# 3. Rebuild the notebooks and run them (00 asserts the totals)\ncd analysis\npython _make_notebooks.py\n"
-         "jupyter nbconvert --to notebook --execute --inplace 00_load_clean.ipynb 01_audit.ipynb 02_eda.ipynb 03_forecast.ipynb 04_levers.ipynb\n\n"
-         "# 4. Rebuild the model (Power BI Desktop closed) and the pages\ncd ..\npython _build/make_semantic_model.py\npython _build/build_report.py\n\n"
+         "# 3. Build and execute the notebooks from analysis/_cells (00 asserts the totals; about 90 s)\npython analysis/_make_notebooks.py\n\n"
+         "# 4. Rebuild the model (Power BI Desktop closed) and the pages\npython _build/make_semantic_model.py\npython _build/build_report.py\n\n"
          "# 5. Open AirlineDataAnalysis-PBI.pbip, set ProjectFolder and SourceFile, click Refresh\n\n"
          "# 6. LinkedIn visuals and this guide\npython _build/make_approach_diagram.py\npython _build/make_insights_card.py\npython _build/make_project_guide.py")))
 
@@ -383,6 +427,9 @@ body.append(section("&#9733;", "Lessons learned", "What to carry into the next p
     "<li><b>Price can move without volume falling.</b> Fares rose 39% and load factor still rose: test elasticity before assuming it.</li>"
     "<li><b>Generate, don't click.</b> Model, pages, notebooks, visuals and this guide are scripts, so the next project starts from them.</li>"
     "<li><b>Change model queries with Desktop closed;</b> measures can be changed live; pages go in through <i>Apply external changes</i>.</li>"
+    "<li><b>Choose a fair null.</b> Route concentration looked large (Gini 0.70) until the null kept the schedule: it gives 0.71.</li>"
+    "<li><b>Check that a test is feasible before proposing it.</b> Whole-route fare tests would need years here; departure-level ones need weeks.</li>"
+    "<li><b>Bridge before you headline.</b> 'Price-led growth' was half the story: new routes and volume added more than fares.</li>"
     "<li><b>Say what the data can't support.</b> Load factor tops out at 66.7% and fares average &#8377;293: comparisons hold, rupees are illustrative.</li></ol>"))
 
 # ---- appendix

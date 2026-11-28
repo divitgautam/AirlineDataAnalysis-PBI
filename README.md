@@ -19,8 +19,8 @@ route and network performance, demand trends, a revenue-per-seat-km KPI, a 2025 
 
 ![Key insights](docs/key_insights.png)
 
-- **Price-led growth.** Revenue rose almost three times faster than passengers, and demand did not fall when fares rose.
-- **International underperforms.** It's 4% of flights and 7% of revenue, but load factor is 49% vs 59% domestic and RASK is ₹0.114 vs ₹0.162. Its stages are much longer, so compare like with like.
+- **Price-led growth, with a qualifier.** Revenue rose almost three times faster than passengers, and demand did not fall when fares rose. The revenue bridge shows fares within a route are 28% of the growth; 62 new routes and more passengers add more ([analysis](#analysis)).
+- **International underperforms on load factor.** It's 4% of flights and 7% of revenue, but load factor is 49% vs 59% domestic and RASK is ₹0.114 vs ₹0.162. At equal stage length the RASK gap disappears (+4%, 95% CI -28% to +51%); the load-factor gap stays (-10.8 pp, CI -17.0 to -4.5).
 - **2025 forecast:**
   - About ₹63.9 Cr revenue if fares hold (80% range ₹62.0–66.1 Cr), or ₹60.2 Cr if they settle at the Mar–May level, against ₹40.1 Cr in 2024.
   - About 1.86 M passengers (+25%).
@@ -36,6 +36,37 @@ route and network performance, demand trends, a revenue-per-seat-km KPI, a 2025 
 | Fill seats on high-RASK, low-load routes to the network average | +₹0.32 Cr (0.6%) |
 
 ---
+
+## Analysis
+
+Beyond the dashboard: a data audit, EDA, reconciliation, a rolling forecast backtest, a data-science review of the brief's questions with
+confidence intervals and stated nulls, deep dives and recommendations framed as tests. Full write-up: [data science review](docs/data_science_review.md);
+all 25 charts with one-line findings: [analysis gallery](docs/analysis_gallery.md); [data audit](docs/audit.md); [reconciliation](docs/reconciliation.md).
+
+**Read this first.** The data keep real airline structure (fares rise with distance, strong seasons) but the levels look scaled: no flight is
+more than 66.7% full and fares average ₹293. Comparisons hold; rupee sizes are illustrative.
+
+| | |
+|---|---|
+| ![Revenue bridge](docs/ds/rca_revenue_bridge.png) | ![International at equal stage](docs/ds/q4_international_like_for_like.png) |
+| **Where growth came from.** Revenue +71% (Jan-May): new routes +₹3.41 Cr, volume +₹3.03 Cr, like-for-like fares +₹2.93 Cr (28%), route mix +₹1.57 Cr. | **International.** At equal stage length the RASK gap goes from -30% to +4% (CI -28% to +51%); the -10.8 pp load-factor gap is real. |
+| ![Fare vs load factor](docs/ds/q3_fare_vs_load_factor.png) | ![Quadrant stability](docs/ds/q2_quadrant_stability.png) |
+| **The null that de-risks a fare test.** Across 56 routes, +10% fare goes with -0.19 pp load factor (95% CI -0.50 to +0.19). | **Route labels are a shortlist.** Only 53% of routes keep their quadrant between half-years (kappa 0.36). |
+| ![RASK change](docs/ds/q6_rask_change_split.png) | |
+| **The KPI result is real.** RASK +14.9% (95% CI +8.4% to +22.1%) clears the +5% target; yield supplies 88% of the gain. | |
+
+**Recommendations as tests** (alpha 0.05, power 0.8, observed variance after route and week effects; [details](docs/data_science_review.md#5-experiment-design-for-the-top-tests)):
+
+| # | Recommendation | Unit | Metric (baseline) | MDE | Per arm | Weeks | Decision rule |
+|---|---|---|---|---|---|---|---|
+| 0 | Fix the distance field and PNQ-BOM's fare basis | - | Flights with a wrong distance (5,660) | - | - | - | Done when every distance passes the great-circle check |
+| 1 | 5% fare rise on "Raise yield" routes | Departure, alternate days (35 routes) | Revenue per seat (₹189) | +3% | 680 | 10 | Roll out if the CI excludes 0 and load factor holds; confirm on whole routes |
+| 2 | International load-factor push | Departure (12 routes) | Load factor (49.6%) | +3 pp | 240 | 17 | Scale if +3 pp with the CI above 0; else stop |
+| 3 | 10% promotion on "Fill seats" routes | Departure (33 routes) | Load factor (57.6%) | +2 pp | 170 | 4 | Keep only where load factor rises 2 pp and revenue per seat holds |
+| 4 | Capacity pilot on the 12 weakest routes | Route, matched pairs | RASK | +24% achievable | 72 route-weeks | 12 | Go/no-go only |
+
+Randomising whole routes would need years (weekly route revenue varies by 22%); randomising departures inside each route-week cancels the
+shared shocks, at the risk of passengers switching departures, hence the confirmation step.
 
 ## Power BI report
 
@@ -76,7 +107,7 @@ The same theme module styles the LinkedIn visuals.
 - `Flights` fact table with role-playing `Origin Airport` and `Destination Airport` dimensions (from [reference/airports.csv](reference/airports.csv)) and a `Date` table.
 - 119 DAX measures in `_Measures`, organised in 8 display folders.
 - Every visible table, column and measure has a description.
-- Best Practice Analyzer: 27 of 27 rules pass ([results](docs/review/bpa_results.json)).
+- Best Practice Analyzer: 27 of 27 rules pass ([results](docs/review/bpa_results.json)), and Tabular Editor's 71 Microsoft rules report 0 errors. Layout check items are reviewed in [docs/review/preflight_layout.md](docs/review/preflight_layout.md).
 - Folder 7 holds the display measures: card text, change lines and colours, and the footer.
 - Forecast and lever tables are loaded from the notebooks' output.
 
@@ -89,13 +120,17 @@ The same theme module styles the LinkedIn visuals.
 
 | Notebook | Purpose |
 |---|---|
-| `00_load_clean` | Applies the rules and **asserts every total matches Power BI** (flights, passengers, seats, revenue, ASK, RPK) |
-| `01_audit` | 14 data-quality checks: 6 pass, 7 warn, 1 fail (distances) |
-| `02_eda` | The brief's three questions: route quadrants, hubs, trends, seasonality, RASK decomposition |
-| `03_forecast` | Passengers (trend + seasonality, backtested) × fare scenarios → Jun–Dec 2025 with bands |
-| `04_levers` | Four revenue levers, plus the facts that feed the report's text |
+| `00_load_clean` | Applies the rules, **asserts every total matches Power BI** and writes [docs/reconciliation.md](docs/reconciliation.md) |
+| `01_audit` | 14 data-quality checks (6 pass, 7 warn, 1 fail: distances), each with a decision; writes [docs/audit.md](docs/audit.md) |
+| `02_eda` | Distributions, month x weekday heatmap, route quadrants, trends, route KPI correlations, markets |
+| `03_forecast` | Passengers (trend + seasonality) × fare scenarios → Jun–Dec 2025 with bands; rolling-origin backtest against simple models |
+| `04_levers` | Four revenue levers (illustrative), plus the facts that feed the report's text |
+| `05_data_science` | The brief's questions with intervals: concentration vs a fair null, quadrant stability, fare vs load factor, international at equal stage, weekday vs month, RASK change |
+| `06_deep_dives` | Revenue bridge, fare contribution by route, load-factor drivers, stage-length pricing, season repeat, tests with sample sizes, considered and rejected |
 
-The notebooks are generated by `analysis/_make_notebooks.py`. The model and pages are generated by `_build/make_semantic_model.py` and `_build/build_report.py`.
+The notebooks are generated from plain cell files in `analysis/_cells/` by `analysis/_make_notebooks.py` (the toolkit generator) and executed
+in about 90 seconds; charts use the toolkit's `viz_style.py` with the Runway palette (`analysis/config.json`). The model and pages are
+generated by `_build/make_semantic_model.py` and `_build/build_report.py`.
 
 ---
 
@@ -106,9 +141,9 @@ AirlineDataAnalysis-PBI.pbip            Power BI project (open in Power BI Deskt
 AirlineDataAnalysis-PBI.SemanticModel/  Model as TMDL: tables, DAX, Power Query, relationships
 AirlineDataAnalysis-PBI.Report/         Report as PBIR JSON
 reference/airports.csv                  38 airports: city, state, country, region, coordinates
-analysis/                               Notebooks, shared metrics module, outputs and figures
+analysis/                               Notebooks, their cell files (_cells), metrics module, outputs
 _build/                                 Generators for the model, pages and LinkedIn visuals
-docs/                                   Approach diagram, insights card, dashboard images, LinkedIn post
+docs/                                   Audit, reconciliation, data science review, gallery (eda/, ds/), dashboard images, guide, LinkedIn post
 ```
 
 ## How to run
@@ -124,8 +159,8 @@ docs/                                   Approach diagram, insights card, dashboa
 
 ```bash
 pip install -r requirements.txt
-cd analysis
-jupyter nbconvert --to notebook --execute --inplace 00_load_clean.ipynb 01_audit.ipynb 02_eda.ipynb 03_forecast.ipynb 04_levers.ipynb
+python analysis/_make_notebooks.py          # builds and executes notebooks 00-06; charts to docs/eda and docs/ds
+python analysis/_make_notebooks.py 05 06    # only some notebooks
 ```
 
 ## Caveats

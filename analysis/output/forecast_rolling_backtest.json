@@ -1,0 +1,10 @@
+{
+ "mape": {
+  "Log-linear trend": 0.03852414473257657,
+  "Trend + seasonal (used)": 0.04229936654689948,
+  "Naive (last month)": 0.05369948929124396,
+  "Mean of last 3 months": 0.06242532611683552
+ },
+ "winner": "Log-linear trend",
+ "holdout_err": -0.005486889087542579
+}

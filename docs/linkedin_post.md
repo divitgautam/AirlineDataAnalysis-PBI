@@ -1,5 +1,44 @@
 # LinkedIn post: AirlineDataAnalysis-PBI
 
+## Update post (Nov 2026 revisit: the full analysis behind the dashboard)
+
+**Attach, in this order:**
+1. `docs/ds/rca_revenue_bridge.png` (the surprise)
+2. `docs/ds/q4_international_like_for_like.png` (the like-for-like correction)
+3. `docs/ds/q3_fare_vs_load_factor.png` (the null that de-risks a fare test)
+4. `docs/ds/tests_sample_size.png` (the feasibility check)
+
+Replace `<GitHub link>` before posting. About 1,700 characters.
+
+### Post text (copy from here)
+
+I went back to my airline dashboard and asked it harder questions. Two of its headlines needed a qualifier.
+
+The dashboard said growth was "price-led": revenue +71%, passengers +25%. A revenue bridge splits that +₹10.3 Cr (Jan-May, illustrative rupees) into:
+→ 62 new routes: +₹3.4 Cr
+→ more passengers: +₹3.0 Cr
+→ higher fares on the same routes: +₹2.9 Cr (28%)
+→ route mix: +₹1.6 Cr
+Fares mattered, but network expansion mattered more.
+
+It also said international routes earn 30% less per seat-km. They fly 2.7x as far, and longer flights usually earn less per km. At equal distance the gap is +4% (95% CI -28% to +51%): no evidence of a price problem. The real gap is load factor: -10.8 pp (CI -17 to -4.5).
+
+Two more results, both with intervals:
+📉 Did routes that raised fares lose passengers? +10% fare went with -0.19 pp load factor (CI -0.50 to +0.19) across 56 routes. That's a null, and it makes a 5% fare test low-risk.
+🔁 Are the "star / review" route labels stable? Only 53% of routes kept theirs from one half-year to the next (kappa 0.36). They're a shortlist, not a verdict.
+
+Then I turned each lever into a test with a sample size, and found the obvious design doesn't work. Weekly route revenue is so noisy that randomising whole routes would need years to detect +3%. Randomising departures within each route-week cancels that noise: 4 to 17 weeks per test.
+
+Lessons: bridge before you headline, compare like with like, and check that a test is feasible before you recommend it.
+
+Seven notebooks, 25 charts, every number reconciled to Power BI: <GitHub link>
+
+#PowerBI #DataScience #Python #ExperimentDesign #AviationAnalytics #DataAnalytics
+
+---
+
+## Original launch post (Nov 2026)
+
 **Attach, in this order:**
 1. `docs/key_insights.png` (portrait, shows best in the feed)
 2. `docs/approach_diagram.png`

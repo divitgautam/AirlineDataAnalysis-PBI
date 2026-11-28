@@ -1,0 +1,13 @@
+{
+  "project": "AirlineDataAnalysis-PBI",
+  "data_dir": "data",
+  "docs_dir": "../docs",
+  "fact_table": "flights",
+  "pii": [],
+  "brand": "#1673C8",
+  "accent": "#F5A623",
+  "cat": ["#1673C8", "#F5A623", "#0A2540", "#9AA59E", "#5BC0EB", "#B9790F"],
+  "ink": "#0A2540",
+  "sequential": "Blues",
+  "currency": "₹"
+}
