@@ -1,29 +1,37 @@
-# Preflight layout check: item-by-item verdicts (28 Nov 2026)
+# Preflight layout check: item-by-item verdicts
 
 `python D:\Wolf\PBI\powerbi-modelling-mcp\toolkit\preflight.py D:\Wolf\PBI\AirlineDataAnalysis-PBI`: model lint, BPA (27 rules), Tabular Editor
-BPA (71 Microsoft rules, 0 errors) and the cache check pass. `check_report` fails. Its rules were extended after this report was scored 10/10
-(card padding, colour contrast and title-width rules, plus an uncommitted change to `check_report.py` in the toolkit), so every item was checked
-against the last PDF export (`docs/dashboard/*.png`, 24 Nov 2026). The report layout has not changed since then: commit e584c6a touched only the
-model and `report.json`.
+BPA (71 Microsoft rules, 0 errors) and the cache check pass. The report layout check (`check_report`) was extended after this report scored
+10/10, so each item was judged against the last PDF export (`docs/dashboard/*.png`, 24 Nov 2026; the layout had not changed since).
 
-| Item | Pages | Verdict | Evidence |
+## Round 1 (28-29 Nov 2026): fixed in the generators
+
+| Item | Fix |
+|---|---|
+| Header image without alt text (all pages) | `alt="Decorative header: flight-path band with a plane emblem"` in `_build/pbir_kit.py` |
+| `Title RASK Market` wrapped to two lines | Shortened to "RASK 2025: domestic ₹0.184, international ₹0.116, both up" (57 characters max) |
+| International 2025 bar lost its data label (₹0.116 next to ₹0.112) | Wider bars: `categoryAxis.innerPadding` 10 on `col_rask_market` |
+| `Title LF Months` wrapped to two lines; `Title Weekday` could reach 76 characters under a filter | Shortened to 46 and 49 characters max |
+| Status colours: green `#1E7F4B` 4.49:1 and amber `#B26B00` 3.77:1 on the page background | Darker green `#1B7A47` (4.80:1) and amber `#9A5C00` (4.82:1) |
+| Grey "mixed" scatter markers `#A7B4C4` 2.11:1 (below 3:1 for graphics) | `#7F8C9D` (3.42:1 on white, 3.06:1 on the page) |
+| Bar charts and matrices without row counts | `_build/row_hints.json` (levers 4, top routes 8, regions 6, weak routes 5, market matrix 3) |
+
+## Checker calibration (`_build/check_config.json`), measured on the 24 Nov export
+
+| Key | Default | Set | Evidence |
 |---|---|---|---|
-| Card bottom padding 0 "leaves the value under the change line" (9 cards) | kpi_rask, forecast | False positive | Every change line sits below its value with clear space (page 3 and page 5 exports) |
-| Navigator 30 px "labels clip below 32" | all | False positive | Pill labels render in full at 30 px on every page |
-| Footer "ends 2 px above page bottom, needs 4" | all | False positive | Footer text fully visible on every export |
-| `insights/txt_findings` needs ~603 px of 592 | insights | False positive | All eight findings fit with about 60 px spare; no scrollbar |
-| `forecast/bar_levers` has no row hint | forecast | Checker gap, not a defect | Four bars, all labels visible; add `hint()` when the report is next rebuilt |
-| Change-line colours `#1E7F4B` on `#EEF3F8` = 4.49:1 | cards | False positive | The text sits on white cards: 5.01:1 |
-| `RASK Status Color` `#B26B00` = 4.20:1 on white | kpi_rask | Passes as large text | Shown only as the large bold status value ("Watch", e.g. Market = International); large text needs 3:1 |
-| `Route Quadrant Color` `#E4572E` = 3.68:1 | network | Passes | Scatter markers are graphics (WCAG 1.4.11 needs 3:1) |
-| `Route Quadrant Color` grey `#A7B4C4` = 2.11:1 | network | **Real, minor** | Grey "mixed" markers fall below 3:1 for graphics; darken to about `#7F8C9D` |
-| `hdr_art` has no alt text | all | **Real, minor** | Decorative header image; give it alt text ("Decorative header: flight path") in `_build/pbir_kit.py` |
-| `col_rask_market` title needs 539 px of 446 | kpi_rask | **Real** | The title wraps to two lines and crowds the subtitle; shorten `Title RASK Market` to about 57 characters |
-| (not flagged) international 2025 bar has no data label | kpi_rask | **Real** | `₹0.116` label is missing on the export; the checker does not see label collisions |
+| `title_px` | 7.7 | 7.0 | A 54-character title fills ~359 px (6.65 px per character) in Bahnschrift |
+| `sub_px` | 6.3 | 5.6 | The 123-character scatter subtitle fills ~652 px (5.3 px per character) on one line |
+| `bar_row` | 26 | 23 | Bars are 20-22 px apart on the network page; neither bar chart scrolls |
+| `nav_min_h` | 32 | 30 | Navigator labels render in full at 30 px on every page |
+| `foot_bottom` | 4 | 2 | Footer text fully visible 2 px above the page bottom |
+| `delta_default_chars` | 27 | 21 | Longest change line is "▲ 100.0% vs last year" (21); period text is 19 |
+| `title_chars` | 70 | per measure | Longest text each title measure can produce (the hub is Pune under every slicer state) |
 
-## Fix plan (one Desktop export round)
+## Still flagged, judged false positives (confirm in the export round)
 
-The four real items need a model and report regeneration (`make_semantic_model.py`, `build_report.py`) with Desktop closed, then one export
-round (PDF plus the Market slicer test on page 3). Bundle it with the dashboard wording change from the data science review, section 3
-(Key Insights item 1: growth came from new routes, volume and fares together). Until then the report stays as scored (10/10 on 24 Nov 2026)
-and these items are known.
+| Item | Why it is not a defect |
+|---|---|
+| Card bottom padding 0 (21 cards) | Every value sits above its change line on the export; 24 px padding would push labels to the card's top edge. The rule has no config key |
+| `Route Quadrant Color` blue `#1673C8` / coral `#E4572E` / grey below 4.5:1 | Scatter markers are graphics (WCAG 1.4.11, 3:1), not text; all pass 3:1 on white. The rule tests every colour measure as text |
+| `insights/txt_findings` ~603 px of 592 | The export had about 60 px spare under the last finding; item 1's text was kept to the same length |

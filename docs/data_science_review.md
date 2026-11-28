@@ -95,8 +95,9 @@ within their bootstrap intervals; the single Mar-May 2025 holdout was -0.5% on t
 - **Quadrants** are a shortlist (kappa 0.36), so the largest lever (re-deploying weak-route capacity) is the least certain.
 - The RASK target result, the July-October soft season and "no weekday effect worth scheduling around" all stand.
 
-Report text change proposed (needs one Desktop export round): Key Insights item 1 to read "Growth came from new routes, volume and fares
-together; like-for-like fares added 28% of it".
+Report text changed in the generators (29 Nov 2026, pending the Desktop export check): Key Insights item 1 now reads "Growth came from
+routes, volume and fares: new routes 33% of the gain, more passengers 29%, same-route fares 28%"; item 5 "International flies emptier ...
+its lower RASK is mostly longer stages"; the page 2 headline says "Revenue outgrew passengers" instead of "Growth is price-led".
 
 ## 4. Recommendations (illustrative sizing)
 

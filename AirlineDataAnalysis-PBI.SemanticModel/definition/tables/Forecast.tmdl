@@ -1,12 +1,12 @@
 /// From analysis/output/pbi_forecast.csv. Re-run the notebooks, then refresh.
 table Forecast
-	lineageTag: 8fef733c-23c8-41f0-aa6a-41f443172fc9
+	lineageTag: c418b701-725b-4dbd-bc0d-5708faf9a31e
 
 	column Scenario
-		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 86f592ce-1b65-47f7-a2f7-16938059e575
+		dataType: string
+		lineageTag: 061c9875-f85f-4f25-9226-ed0f45462ac3
 		summarizeBy: none
 		sourceColumn: Scenario
 
@@ -16,18 +16,16 @@ table Forecast
 	column Month
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: d7fd53b1-3acd-4c3b-b068-beaaa7495976
+		lineageTag: ea1880d4-700c-48a7-8001-7e2e67da6871
 		summarizeBy: none
 		sourceColumn: Month
 
 		annotation SummarizationSetBy = User
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	/// Revenue or Passengers.
 	column Metric
 		dataType: string
-		lineageTag: 917ad359-2bbf-475d-8228-9f442736f37c
+		lineageTag: 3eb608fc-5774-49cf-865e-243ef38c7142
 		summarizeBy: none
 		sourceColumn: Metric
 
@@ -36,7 +34,7 @@ table Forecast
 	/// Actual or Forecast row.
 	column Kind
 		dataType: string
-		lineageTag: 3b6c5ab2-063a-4cb4-b739-87a3005b0707
+		lineageTag: 24086a1c-c931-4b4f-a661-d600b9248a95
 		summarizeBy: none
 		sourceColumn: Kind
 
@@ -44,11 +42,11 @@ table Forecast
 
 	/// Actual monthly value (history rows).
 	column Actual
-		dataType: decimal
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: c4087aaf-3256-49a4-a74c-d5a0380941cd
+		dataType: decimal
+		formatString: #,##0
+		isHidden
+		lineageTag: 616d9b7c-1391-4ce7-89b3-1c9106199e4a
 		summarizeBy: none
 		sourceColumn: Actual
 
@@ -56,11 +54,11 @@ table Forecast
 
 	/// Forecast low case (10th percentile).
 	column P10
-		dataType: decimal
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: c4b3c9a0-3849-466f-a61c-c81be4824a14
+		dataType: decimal
+		formatString: #,##0
+		isHidden
+		lineageTag: 0b65815f-f8fa-48f4-aa35-740fc8a55b1d
 		summarizeBy: none
 		sourceColumn: P10
 
@@ -68,11 +66,11 @@ table Forecast
 
 	/// Forecast median.
 	column P50
-		dataType: decimal
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 77d37636-7cf7-4d8f-ae87-8aa76f8dc90d
+		dataType: decimal
+		formatString: #,##0
+		isHidden
+		lineageTag: af0061fb-7914-4642-a06b-eeb96b485b00
 		summarizeBy: none
 		sourceColumn: P50
 
@@ -80,11 +78,11 @@ table Forecast
 
 	/// Forecast high case (90th percentile).
 	column P90
-		dataType: decimal
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 3a064b6a-d182-4eee-9ac4-37fdd25684b9
+		dataType: decimal
+		formatString: #,##0
+		isHidden
+		lineageTag: 7cfc5c5c-98e4-405f-8ce8-3cfcdd316e68
 		summarizeBy: none
 		sourceColumn: P90
 
@@ -93,7 +91,7 @@ table Forecast
 	/// Month label for the forecast axis, e.g. Jun 25.
 	column 'Month Label' = FORMAT ( Forecast[Month], "MMM yy" )
 		dataType: string
-		lineageTag: 76fee091-c439-4317-9ccd-578caa9d085a
+		lineageTag: 7f6fe9f2-e20a-489a-8d09-980419bf134e
 		summarizeBy: none
 		sortByColumn: Month
 
@@ -112,4 +110,3 @@ table Forecast
 				    Renamed
 
 	annotation PBI_ResultType = Table
-

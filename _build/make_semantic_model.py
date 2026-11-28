@@ -253,14 +253,14 @@ MEASURES = [
      "VAR v = [RASK] VAR t = [RASK Target] RETURN SWITCH ( TRUE (), ISBLANK ( t ), \"No target\", v >= t, \"On target\", "
      "v >= t * 0.95, \"Watch\", \"Below\" )", None, "5 KPI", "Traffic-light status of RASK vs target."),
     ("RASK Status Color",
-     "VAR v = [RASK] VAR t = [RASK Target] RETURN SWITCH ( TRUE (), ISBLANK ( t ), \"#5B6B7F\", v >= t, \"#1E7F4B\", "
-     "v >= t * 0.95, \"#B26B00\", \"#C0392B\" )", None, "5 KPI", ""),
+     "VAR v = [RASK] VAR t = [RASK Target] RETURN SWITCH ( TRUE (), ISBLANK ( t ), \"#5B6B7F\", v >= t, \"#1B7A47\", "
+     "v >= t * 0.95, \"#9A5C00\", \"#C0392B\" )", None, "5 KPI", ""),
     ("Seat-km Load Factor PY", "CALCULATE ( [Seat-km Load Factor %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )", PCT, "5 KPI", ""),
     ("Yield per RPK PY", "CALCULATE ( [Yield per RPK], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )", R3, "5 KPI", ""),
 ]
 # ---- 7 Display: card text in ₹ Cr / M, change lines with arrows, index and unit measures (scorecard review, Nov 2026)
 UP, DOWN = "▲ ", "▼ "
-GOOD, BAD, NEUTRAL = "#1E7F4B", "#C0392B", "#5B6B7F"      # WCAG AA (≥4.5:1) on white for small text
+GOOD, BAD, NEUTRAL = "#1B7A47", "#C0392B", "#5B6B7F"      # WCAG AA (≥4.5:1) on white for small text
 CR = f"{RUPEE}#,##0.00 \\C\\r"
 PERIOD = "Jan 2024 – May 2025"
 
@@ -313,7 +313,7 @@ MEASURES += [
     ("Yield Index", f"DIVIDE ( [Yield per RPK], {base24.format(m='[Yield per RPK]')} ) * 100", "0", "5 KPI", "Yield per RPK indexed to the 2024 average (= 100)."),
     ("Seat-km LF Index", f"DIVIDE ( [Seat-km Load Factor %], {base24.format(m='[Seat-km Load Factor %]')} ) * 100", "0", "5 KPI",
      "Seat-km load factor indexed to the 2024 average (= 100)."),
-    ("Route Quadrant Color", f'SWITCH ( [Route Quadrant], "Star", "#1673C8", "Review route", "#E4572E", "#A7B4C4" )', None, "3 Network",
+    ("Route Quadrant Color", f'SWITCH ( [Route Quadrant], "Star", "#1673C8", "Review route", "#E4572E", "#7F8C9D" )', None, "3 Network",
      "Scatter colour: blue star routes, red review routes, grey mixed."),
     ("Selected Route", 'SELECTEDVALUE ( Flights[Route], "All routes" )', None, "7 Display", "Route in the current filter context (drillthrough title)."),
     ("Footer Text", '"Source: Flight Data Assessment 2025 (" & "' + PERIOD + '" & ")  ·  Refreshed " & '
@@ -503,7 +503,7 @@ TITLE_MEASURES = [
      "Region chart title: top departure region, its share and its top city."),
     ("Title Demand",
      f"VAR r = CALCULATE ( [Revenue YoY %], {Y25} ) VAR p = CALCULATE ( [Passengers YoY %], {Y25} ) "
-     "RETURN IF ( r > p, \"Growth is price-led: \", \"Growth is volume-led: \" ) & \"revenue \" & FORMAT ( r, \"+0%;-0%\" ) & "
+     "RETURN IF ( r > p, \"Revenue outgrew passengers: \", \"Passengers outgrew revenue: \" ) & \"revenue \" & FORMAT ( r, \"+0%;-0%\" ) & "
      "\" on passengers \" & FORMAT ( p, \"+0%;-0%\" ) & \" (Jan–May 2025 vs 2024)\"",
      "Page 2 headline: revenue vs passenger growth, Jan–May 2025 vs 2024."),
     ("Title Pax Months",
@@ -513,12 +513,12 @@ TITLE_MEASURES = [
      'VAR b = CALCULATE ( [Avg Fare], DATESBETWEEN ( \'Date\'[Date], DATE ( 2024, 1, 1 ), DATE ( 2024, 10, 31 ) ) ) VAR a = CALCULATE ( [Avg Fare], DATESBETWEEN ( \'Date\'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 5, 31 ) ) ) VAR d = DIVIDE ( a - b, b ) VAR lo = MINX ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), DATESBETWEEN ( \'Date\'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 5, 31 ) ) ), [Avg Fare] ) RETURN SWITCH ( TRUE (), ISBLANK ( d ), "Average fare by month", d >= 0.05, "Fares stepped up " & FORMAT ( d, "0%" ) & " from Nov 2024" & IF ( lo > b, " and stayed up", "" ), d <= -0.05, "Fares are " & FORMAT ( -d, "0%" ) & " lower since Nov 2024 than in Jan–Oct 2024", "Fares held level after Nov 2024 (" & FORMAT ( d, "+0%;-0%" ) & " vs Jan–Oct 2024)" )',
      "Fare chart title: average fare Nov 2024–May 2025 vs Jan–Oct 2024."),
     ("Title LF Months",
-     'VAR m = FILTER ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ), NOT ISBLANK ( [Load Factor PY] ) ) VAR n = COUNTROWS ( FILTER ( m, [Load Factor %] > [Load Factor PY] ) ) VAR k = COUNTROWS ( m ) RETURN SWITCH ( TRUE (), k = 0, "Load factor by month: no 2024 flights to compare with", n = k && k = COUNTROWS ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ) ), "Load factor beat 2024 in every month of 2025", n = k, "Load factor beat 2024 in all " & k & " comparable months of 2025", "Load factor beat 2024 in " & n & " of " & k & " comparable months of 2025" )',
+     'VAR m = FILTER ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ), NOT ISBLANK ( [Load Factor PY] ) ) VAR n = COUNTROWS ( FILTER ( m, [Load Factor %] > [Load Factor PY] ) ) VAR k = COUNTROWS ( m ) RETURN SWITCH ( TRUE (), k = 0, "Load factor by month: no 2024 to compare", n = k && k = COUNTROWS ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ) ), "Load factor beat 2024 in every 2025 month", n = k, "Load factor beat 2024 in all " & k & " months of 2025", "Load factor beat 2024 in " & n & " of " & k & " months of 2025" )',
      "Load-factor chart title: months of 2025 above the same month of 2024."),
     ("Title Weekday",
      "VAR t = VALUES ( 'Date'[Weekday] ) VAR mn = MINX ( t, [Avg Passengers per Flight] ) VAR mx = MAXX ( t, [Avg Passengers per Flight] ) "
-     "RETURN IF ( DIVIDE ( mx - mn, mn ) < 0.05, \"No weekday peak: \" & FORMAT ( mn, \"0\" ) & \"–\" & FORMAT ( mx, \"0\" ) & \" passengers per flight every day\", "
-     f"\"The busiest weekday carries \" & {pct('DIVIDE ( mx - mn, mn )')} & \" more passengers per flight than the quietest\" )",
+     "RETURN IF ( DIVIDE ( mx - mn, mn ) < 0.05, \"No weekday peak: \" & FORMAT ( mn, \"0\" ) & \"–\" & FORMAT ( mx, \"0\" ) & \" passengers per flight\", "
+     f"\"Busiest weekday: \" & {pct('DIVIDE ( mx - mn, mn )')} & \" more passengers per flight\" )",
      "Weekday chart title: spread of passengers per flight across weekdays."),
     ("Title RASK",
      f"VAR v = CALCULATE ( [RASK], {Y25} ) VAR y = CALCULATE ( [RASK YoY %], {Y25} ) VAR t = CALCULATE ( [RASK Target], {Y25} ) "
@@ -530,8 +530,8 @@ TITLE_MEASURES = [
      "VAR d0 = CALCULATE ( [RASK], 'Date'[Year] = 2024, Flights[Market] = \"Domestic\" ) VAR i0 = CALCULATE ( [RASK], 'Date'[Year] = 2024, Flights[Market] = \"International\" ) "
      f"VAR one = SELECTEDVALUE ( Flights[Market] ) VAR v = CALCULATE ( [RASK], {Y25} ) VAR v0 = CALCULATE ( [RASK], 'Date'[Year] = 2024 ) "
      f"RETURN IF ( NOT ISBLANK ( one ), one & \" RASK \" & FORMAT ( v, \"{RUPEE}0.000\" ) & \" in 2025 vs \" & FORMAT ( v0, \"{RUPEE}0.000\" ) & \" in 2024\", "
-     f"\"Domestic RASK \" & FORMAT ( d, \"{RUPEE}0.000\" ) & \" vs international \" & FORMAT ( i, \"{RUPEE}0.000\" ) & \" in 2025\" & "
-     "IF ( d > d0 && i > i0, \"; both up on 2024\", \"\" ) )",
+     f"\"RASK 2025: domestic \" & FORMAT ( d, \"{RUPEE}0.000\" ) & \", international \" & FORMAT ( i, \"{RUPEE}0.000\" ) & "
+     "IF ( d > d0 && i > i0, \", both up\", \"\" ) )",
      "RASK-by-market chart title: 2025 RASK by market and whether both improved on 2024."),
     ("Title Market Gap",
      "VAR d = CALCULATE ( [RASK], Flights[Market] = \"Domestic\" ) VAR i = CALCULATE ( [RASK], Flights[Market] = \"International\" ) "

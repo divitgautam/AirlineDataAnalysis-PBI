@@ -23,17 +23,7 @@ RES = json.load(open(DOCS / "ds" / "results.json"))
 # routes enter whole. The parts add exactly to the change. Whiskers: 95% week-block bootstrap (300 draws).
 # %%
 J = f[f.date.dt.month <= 5].assign(y=lambda x: x.date.dt.year)
-def bridge(a, b):
-    """a = 2024 flights, b = 2025 flights -> dict of bridge parts (rupees)."""
-    pa, pb = a.groupby("route").PaxCount.sum(), b.groupby("route").PaxCount.sum()
-    ra, rb = a.groupby("route").Revenue.sum(), b.groupby("route").Revenue.sum()
-    cont = pa.index.intersection(pb.index); fa, fb = ra[cont] / pa[cont], rb[cont] / pb[cont]
-    avg_a = ra[cont].sum() / pa[cont].sum(); Pb = pb[cont].sum()
-    vol = (Pb - pa[cont].sum()) * avg_a
-    mix = Pb * ((pb[cont] * fa).sum() / Pb - avg_a)
-    price = (pb[cont] * (fb - fa)).sum()
-    new = rb[pb.index.difference(pa.index)].sum(); drop = -ra[pa.index.difference(pb.index)].sum()
-    return dict(volume=vol, mix=mix, price=price, new=new, dropped=drop, start=ra.sum(), end=rb.sum())
+# bridge() lives in airline_common.py (notebook 04 uses it for the report's Key Insights text)
 a24, a25 = J[J.y == 2024], J[J.y == 2025]
 BR = bridge(a24, a25)
 assert abs(BR["start"] + BR["volume"] + BR["mix"] + BR["price"] + BR["new"] + BR["dropped"] - BR["end"]) < 1

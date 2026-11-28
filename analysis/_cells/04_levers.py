@@ -48,6 +48,8 @@ fb = FA[(FA.metric == "Revenue 2025 full year") & FA.scenario.str.startswith("B"
 Q = pd.DataFrame(E["quadrants"]); Mk = pd.DataFrame(E["market"])
 BT = pd.read_csv(OUTPUT_DIR / "forecast_backtest.csv")
 chg = lambda a, b: f"{a / b - 1:+.0%}"
+J = f[f.date.dt.month <= 5]
+BR = bridge(J[J.date.dt.year == 2024], J[J.date.dt.year == 2025]); dR = BR["end"] - BR["start"]
 facts = {
     "pax_yoy": chg(Y25["pax"], Y24["pax"]), "rev_yoy": chg(Y25["revenue"], Y24["revenue"]),
     "fare_step": f"{E['post']['fare'] / E['pre']['fare'] - 1:.0%}", "lf_yoy_pp": f"{(Y25['lf'] - Y24['lf']) * 100:+.1f}",
@@ -56,12 +58,12 @@ facts = {
     "f25_a": f"Rs {fa.p50 / 1e7:.1f} Cr", "f25_b": f"Rs {fb.p50 / 1e7:.1f} Cr",
     "bt_err": f"{BT.model.sum() / BT.actual.sum() - 1:+.1%}", "bt_naive": f"{BT.naive_last3.sum() / BT.actual.sum() - 1:+.1%}",
     "findings": [
-        ["1. Growth is price-led. ", f"Jan to May 2025 vs 2024: passengers {chg(Y25['pax'], Y24['pax'])}, revenue {chg(Y25['revenue'], Y24['revenue'])}. "
-         f"Fares rose {E['post']['fare'] / E['pre']['fare'] - 1:.0%} from Nov 2024 and load factor still went up."],
+        ["1. Growth came from routes, volume and fares. ", f"Revenue {chg(Y25['revenue'], Y24['revenue'])} on passengers {chg(Y25['pax'], Y24['pax'])}: "
+         f"new routes {BR['new'] / dR:.0%} of the gain, more passengers {BR['volume'] / dR:.0%}, same-route fares {BR['price'] / dR:.0%}."],
         ["2. Pune is the network. ", "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes make 80% of revenue."],
         ["3. 53 star routes carry 40% of revenue. ", f"48 routes sit below the network on both load factor and RASK (19% of revenue), led by BLR-BOM and DEL-GOX."],
         ["4. RASK is on target. ", f"Rs {Y25['rask']:.3f} per seat-km in 2025, {chg(Y25['rask'], Y24['rask'])} vs last year; yield explains almost 90% of the gain."],
-        ["5. International underperforms. ", f"4% of flights, 7% of revenue, but load factor {Mk['lf']['International']:.0%} vs {Mk['lf']['Domestic']:.0%} domestic."],
+        ["5. International flies emptier. ", f"Load factor {Mk['lf']['International']:.0%} vs {Mk['lf']['Domestic']:.0%} domestic; its lower RASK is mostly longer stages."],
         ["6. Summer is the soft spot. ", "Jul to Oct 2024 ran at 55.9% load factor and the lowest RASK; there is no weekday pattern."],
         ["7. 2025 outlook: ", f"about Rs {fa.p50 / 1e7:.1f} Cr revenue if fares hold, Rs {fb.p50 / 1e7:.1f} Cr if they settle, vs Rs 40.1 Cr in 2024."],
         ["8. Biggest lever: ", f"move capacity off the weakest routes (+Rs {LV.uplift.iloc[2] / 1e7:.2f} Cr a year), then a 5% fare rise on full, low-RASK routes (+Rs {LV.uplift.iloc[1] / 1e7:.2f} Cr)."],

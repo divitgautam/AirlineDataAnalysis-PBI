@@ -1,19 +1,17 @@
 /// Shared scenario list so one slicer filters both forecast tables.
 table Scenario
-	lineageTag: 43e57d49-b530-442f-97b8-3aa28391ec88
+	lineageTag: 8d3da369-a176-4703-9bbb-6d312bfec0fa
 
 	/// Fare scenario (A: fares hold, B: fares settle).
 	column Scenario
-		dataType: string
 		isKey
-		lineageTag: 6eecf4a1-93d8-4a3b-a895-92e9e34ad85b
+		dataType: string
+		lineageTag: b864724d-43ad-448f-a1b0-c04cbca1e08d
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Scenario]
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
-
 	partition Scenario = calculated
 		mode: import
 		source = DISTINCT ( SELECTCOLUMNS ( 'Forecast 2025', "Scenario", 'Forecast 2025'[Scenario] ) )
-

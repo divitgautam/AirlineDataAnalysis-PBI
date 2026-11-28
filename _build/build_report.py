@@ -133,7 +133,7 @@ pages.append(p)
 # PAGE 2 - Demand trends  (brief Q2)
 # =====================================================================
 p = Page("trends", "2 Demand")
-p.header("Growth is price-led: revenue +71% on passengers +25% (Jan–May 2025 vs 2024)",
+p.header("Revenue outgrew passengers: revenue +71% on passengers +25% (Jan–May 2025 vs 2024)",
          "Cards: Jan to May 2025 vs Jan to May 2024 (like-for-like)  |  Load factor = passengers / seats", title_measure=mea("Title Demand"), title_w=998)
 p.slicer("slc_market", MARKET, "Market", 1086, 178)
 p.cards([
@@ -207,7 +207,9 @@ lw = round((W - 2 * M - G) * 0.38)
 p.add("col_rask_market", "clusteredColumnChart", M, row2_y, lw, r2h,
       roles={"Category": [MARKET], "Y": [(mea("RASK"), "RASK")], "Series": [YEAR]},
       title=mea("Title RASK Market"), subtitle="RASK (₹ per seat-km) by market, 2024 (grey) vs 2025 YTD (blue)",
-      objects={**NO_AXIS_TITLES, **LABELS, **LEGEND_TOP, "dataPoint": YEAR_COLORS, "valueAxis": [{"properties": {"show": L(False)}}]},
+      objects={**NO_AXIS_TITLES, **LABELS, **LEGEND_TOP, "dataPoint": YEAR_COLORS, "valueAxis": [{"properties": {"show": L(False)}}],
+               # wider bars (smaller category gap) so the near-equal international labels (₹0.112 / ₹0.116) both fit
+               "categoryAxis": [{"properties": {"showAxisTitle": L(False), "innerPadding": L(10)}}]},
       sort=[(MARKET, "Ascending")])
 RI, YI, SI = mea("RASK Index"), mea("Yield Index"), mea("Seat-km LF Index")
 p.add("line_rask_index", "lineChart", M + lw + G, row2_y, W - 2 * M - lw - G, r2h,

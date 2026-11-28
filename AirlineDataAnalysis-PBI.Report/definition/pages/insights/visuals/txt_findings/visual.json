@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "1. Growth is price-led. ",
+                    "value": "1. Growth came from routes, volume and fares. ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt",
@@ -41,7 +41,7 @@
                     }
                   },
                   {
-                    "value": "Jan to May 2025 vs 2024: passengers +25%, revenue +71%. Fares rose 39% from Nov 2024 and load factor still went up.",
+                    "value": "Revenue +71% on passengers +25%: new routes 33% of the gain, more passengers 29%, same-route fares 28%.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#0B1B2E"
@@ -149,7 +149,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "5. International underperforms. ",
+                    "value": "5. International flies emptier. ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt",
@@ -157,7 +157,7 @@
                     }
                   },
                   {
-                    "value": "4% of flights, 7% of revenue, but load factor 49% vs 59% domestic.",
+                    "value": "Load factor 49% vs 59% domestic; its lower RASK is mostly longer stages.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#0B1B2E"

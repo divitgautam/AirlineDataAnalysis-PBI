@@ -1,12 +1,12 @@
 expression ProjectFolder = "D:\Wolf\PBI\AirlineDataAnalysis-PBI" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 263ce000-6eaf-42f9-b5ae-4c2f435e1655
+	lineageTag: 2cc70172-2d4f-4a67-a9c1-06b1ded5a987
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
 
 expression SourceFile = "D:\Wolf\PBI\AirlineDataAnalysis-PBI\Raw Data\Flight Data Assessment 2025.csv" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 411d1421-f4ad-4cf4-965f-57c98cc5a5f9
+	lineageTag: eacbb0d5-763e-4130-a820-6ad5770f2a32
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -14,13 +14,12 @@ expression SourceFile = "D:\Wolf\PBI\AirlineDataAnalysis-PBI\Raw Data\Flight Dat
 
 /// Airport reference list (not loaded): feeds Flights and both airport tables.
 expression AirportsRef =
-		let
-		    Source = Csv.Document(File.Contents(ProjectFolder & "\reference\airports.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-		    Typed = Table.TransformColumnTypes(Promoted, {{"IATA", type text}, {"Airport", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Region", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
-		in
-		    Typed
-	lineageTag: 196fb402-bc9f-4030-9713-9ab99f103176
+			let
+			    Source = Csv.Document(File.Contents(ProjectFolder & "\reference\airports.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"IATA", type text}, {"Airport", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Region", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
+			in
+			    Typed
+	lineageTag: 4e3389ff-0a46-48c3-adc7-7856b8c87cbe
 
 	annotation PBI_ResultType = Table
-

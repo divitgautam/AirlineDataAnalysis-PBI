@@ -1,14 +1,14 @@
 /// When the model was last refreshed (calculated at refresh time), for the report footer.
 table 'Refresh Info'
 	isHidden
-	lineageTag: 19256eaa-e2ca-436a-9021-255a29f2dfc2
+	lineageTag: f0c7ccf5-9ed7-41cc-ad3f-97eb152f56d0
 
 	column Refreshed
-		dataType: dateTime
-		isHidden
-		formatString: dd-mmm-yyyy
 		isAvailableInMdx: false
-		lineageTag: c2dbacf0-0287-46b8-a974-aabc8502790a
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		isHidden
+		lineageTag: b7ecf395-431d-4c29-b412-b4dcc06b2620
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Refreshed]
@@ -18,4 +18,3 @@ table 'Refresh Info'
 		source = ROW ( "Refreshed", NOW () )
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
-

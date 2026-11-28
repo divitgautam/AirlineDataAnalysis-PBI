@@ -54,7 +54,21 @@ def quadrant(R, net):
                       (R.lf >= net.lf) & (R.rask < net.rask)], ["Star", "Fill seats", "Raise yield"], "Review route")
 
 
-QUAD_ORDER = ["Star", "Fill seats", "Raise yield", "Review route"]
+def bridge(a, b):
+    """Revenue bridge from flights a (earlier) to flights b (later): volume, route mix and like-for-like fare on routes flown in
+    both, plus new and dropped routes; the parts add exactly to the change (rupees)."""
+    pa, pb = a.groupby("route").PaxCount.sum(), b.groupby("route").PaxCount.sum()
+    ra, rb = a.groupby("route").Revenue.sum(), b.groupby("route").Revenue.sum()
+    cont = pa.index.intersection(pb.index); fa, fb = ra[cont] / pa[cont], rb[cont] / pb[cont]
+    avg_a = ra[cont].sum() / pa[cont].sum(); Pb = pb[cont].sum()
+    vol = (Pb - pa[cont].sum()) * avg_a
+    mix = Pb * ((pb[cont] * fa).sum() / Pb - avg_a)
+    price = (pb[cont] * (fb - fa)).sum()
+    new = rb[pb.index.difference(pa.index)].sum(); drop = -ra[pa.index.difference(pb.index)].sum()
+    return dict(volume=vol, mix=mix, price=price, new=new, dropped=drop, start=ra.sum(), end=rb.sum())
+
+
+QUAD_ORDER =["Star", "Fill seats", "Raise yield", "Review route"]
 
 
 def flights():

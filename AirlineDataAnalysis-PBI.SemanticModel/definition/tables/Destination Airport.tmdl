@@ -1,12 +1,12 @@
 /// Arrival airport dimension (role-playing copy of reference/airports.csv).
 table 'Destination Airport'
-	lineageTag: c4fb253a-3ab8-4e6d-a91a-ddbdbac530bb
+	lineageTag: 4cde84a5-f14f-4139-827e-7124bf71874b
 
 	/// Three-letter airport code (key).
 	column IATA
-		dataType: string
 		isKey
-		lineageTag: 1a5cbb8a-630c-4192-beb5-ac19c0a96b30
+		dataType: string
+		lineageTag: b99b945e-efab-4ba7-ace6-32ca38c6d846
 		summarizeBy: none
 		sourceColumn: IATA
 
@@ -15,7 +15,7 @@ table 'Destination Airport'
 	/// Airport name.
 	column Airport
 		dataType: string
-		lineageTag: 03e8d4d8-c2a8-4a74-a479-ffca64734ab0
+		lineageTag: c6d17dd9-6ddc-4293-8ed7-afeb80afe0e1
 		summarizeBy: none
 		sourceColumn: Airport
 
@@ -23,9 +23,9 @@ table 'Destination Airport'
 
 	/// City served.
 	column City
-		dataType: string
-		lineageTag: 80fa1536-5225-4f04-8395-c8dfaf873672
 		dataCategory: City
+		dataType: string
+		lineageTag: e9ccc7a7-e303-4e05-b30e-0f4e2030b460
 		summarizeBy: none
 		sourceColumn: City
 
@@ -33,9 +33,9 @@ table 'Destination Airport'
 
 	/// State or province.
 	column State
-		dataType: string
-		lineageTag: a714a5f7-8cf3-44b4-a312-ad07809cc34e
 		dataCategory: StateOrProvince
+		dataType: string
+		lineageTag: f7fa2b29-4afb-4111-9f3a-1bf569636c65
 		summarizeBy: none
 		sourceColumn: State
 
@@ -43,9 +43,9 @@ table 'Destination Airport'
 
 	/// Country.
 	column Country
-		dataType: string
-		lineageTag: 375dc5df-1ea5-4000-9d8b-a68054bb0fd1
 		dataCategory: Country
+		dataType: string
+		lineageTag: 47ac35ff-0fd1-44cd-9c0d-56e3e9508f0e
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -54,7 +54,7 @@ table 'Destination Airport'
 	/// Region of India, or International.
 	column Region
 		dataType: string
-		lineageTag: 7ef6b430-549b-4040-8185-63f6e2f39568
+		lineageTag: 7b9e3b54-e449-4ca3-be7a-ddfd5479d8ca
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -63,7 +63,7 @@ table 'Destination Airport'
 	/// Code and city, e.g. PNQ · Pune.
 	column 'Airport Label'
 		dataType: string
-		lineageTag: 5b213d2d-712f-4a94-a49c-5a61e2e24c29
+		lineageTag: 5d66f288-aeb6-41f4-b25f-184a2f7a200f
 		summarizeBy: none
 		sourceColumn: Airport Label
 
@@ -80,4 +80,3 @@ table 'Destination Airport'
 				    Trimmed
 
 	annotation PBI_ResultType = Table
-

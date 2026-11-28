@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -32,25 +33,6 @@
             }
           ]
         },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Revenue"
-                }
-              },
-              "queryRef": "_Measures.Revenue",
-              "nativeQueryRef": "Revenue",
-              "displayName": "Revenue"
-            }
-          ]
-        },
         "X": {
           "projections": [
             {
@@ -66,7 +48,6 @@
               },
               "queryRef": "_Measures.Load Factor %",
               "nativeQueryRef": "Load Factor %",
-              "active": true,
               "displayName": "Load factor"
             }
           ]
@@ -87,6 +68,25 @@
               "queryRef": "_Measures.RASK",
               "nativeQueryRef": "RASK",
               "displayName": "RASK"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "_Measures.Revenue",
+              "nativeQueryRef": "Revenue",
+              "displayName": "Revenue"
             }
           ]
         }
@@ -344,8 +344,7 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "filterConfig": {
     "filters": [
@@ -362,6 +361,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "filter": {
           "Version": 2,
           "From": [
@@ -404,8 +404,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       }
     ]
   }

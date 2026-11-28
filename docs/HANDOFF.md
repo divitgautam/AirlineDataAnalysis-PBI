@@ -1,5 +1,16 @@
 # Handoff: AirlineDataAnalysis-PBI
 
+## 29 Nov 2026: report fix round (generated, awaiting the Desktop export)
+
+- **Done:** header alt text, shorter RASK-market / LF-month / weekday titles, wider RASK-market bars (missing ₹0.116 label), darker
+  status green and amber, darker grey scatter markers, Key Insights items 1 and 5 and the page 2 headline reworded from the data science
+  review; checker calibrated on the 24 Nov export (`_build/check_config.json`, `_build/row_hints.json`). Model and report regenerated.
+- **Preflight:** lint, BPA, TE BPA, cache pass; `check_report` keeps three documented false positives (card padding, scatter-marker
+  colours tested as text, insights text estimate); see `docs/review/preflight_layout.md`.
+- **Next step:** user opens the .pbip, Refresh All, Ctrl+S, Ctrl+0, exports the PDF and tests the Market slicer on page 3; render with
+  `_build/pdf_to_png.ps1`, check pages 2-4, re-score, then push after the user's yes.
+- **Tokens:** this round about 60K main context, 0 subagents, about 30 minutes, 1 user round so far.
+
 ## 28 Nov 2026: complete-analysis revisit (ANALYSIS.md standard)
 
 - **Done:** notebooks rebuilt from cell files (`analysis/_cells`, template generator `_make_notebooks.py`, `_setup.py`, `config.json`

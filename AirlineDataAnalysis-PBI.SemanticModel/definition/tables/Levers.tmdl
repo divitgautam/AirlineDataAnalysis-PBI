@@ -1,11 +1,11 @@
 /// From analysis/output/pbi_levers.csv. Re-run the notebooks, then refresh.
 table Levers
-	lineageTag: 6fcf3b7b-01e3-43ea-ad8e-1c81a96b586a
+	lineageTag: 06d503df-c2d6-405b-8283-888074df2631
 
 	/// Revenue lever.
 	column Lever
 		dataType: string
-		lineageTag: a3b78f68-c2c3-46b5-93f7-b7bc20918da8
+		lineageTag: 55d93527-9855-41aa-ba9b-9a4aa53f13a4
 		summarizeBy: none
 		sourceColumn: Lever
 
@@ -13,11 +13,11 @@ table Levers
 
 	/// Annual revenue uplift in rupees.
 	column Uplift
-		dataType: decimal
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: c3d09d29-00bc-4dfc-a911-e4cefee2bcd9
+		dataType: decimal
+		formatString: #,##0
+		isHidden
+		lineageTag: e4a68701-d204-4216-94fd-024829db37d5
 		summarizeBy: none
 		sourceColumn: Uplift
 
@@ -26,7 +26,7 @@ table Levers
 	/// How the lever was sized.
 	column Basis
 		dataType: string
-		lineageTag: 3c32161a-27ec-400e-8e57-c74393b425d0
+		lineageTag: d3d7b198-badf-47b4-a4b2-91033b899d08
 		summarizeBy: none
 		sourceColumn: Basis
 
@@ -35,31 +35,31 @@ table Levers
 	/// Confidence in the sizing.
 	column Confidence
 		dataType: string
-		lineageTag: c93618c4-898d-4de9-8fa4-6be50d330f1f
+		lineageTag: aed17ad9-75c6-499a-ae8d-20e0e76de115
 		summarizeBy: none
 		sourceColumn: Confidence
+
+		annotation SummarizationSetBy = User
+
+	/// Uplift as a share of annual revenue.
+	column 'Uplift % of Revenue'
+		isAvailableInMdx: false
+		dataType: decimal
+		formatString: 0.0%
+		isHidden
+		lineageTag: 16fdac73-46b7-4c78-a0ae-021768817c49
+		summarizeBy: none
+		sourceColumn: Uplift % of Revenue
 
 		annotation SummarizationSetBy = User
 
 	/// Lever name with its confidence, for charts.
 	column 'Lever Label' = Levers[Lever] & " (" & LOWER ( Levers[Confidence] ) & ")"
 		dataType: string
-		lineageTag: 0c53564d-8ca4-44d5-8303-cbdac3e1a970
+		lineageTag: 2d0c7ca6-13df-4f2d-a674-4106cd1cab32
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
-
-	/// Uplift as a share of annual revenue.
-	column 'Uplift % of Revenue'
-		dataType: decimal
-		isHidden
-		formatString: 0.0%
-		isAvailableInMdx: false
-		lineageTag: 6567b9b8-9267-490f-a0eb-06a78155b187
-		summarizeBy: none
-		sourceColumn: Uplift % of Revenue
-
-		annotation SummarizationSetBy = User
 
 	partition Levers = m
 		mode: import
@@ -76,4 +76,3 @@ table Levers
 	annotation PBI_ResultType = Table
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
-

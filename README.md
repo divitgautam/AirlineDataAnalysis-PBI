@@ -89,7 +89,7 @@ The same theme module styles the LinkedIn visuals.
 | Route tooltip | Report-page tooltip on the route visuals: position, revenue, load factor, RASK and a mini trend |
 
 **Report design (v2, scored 10/10 on [a 10-point dashboard scorecard](docs/review/scorecard.md)):**
-- Every page and chart title states its finding ("Growth is price-led: revenue +71% on passengers +25%").
+- Every page and chart title states its finding ("Revenue outgrew passengers: revenue +71% on passengers +25%").
 - 14 title measures build these titles, so the numbers follow the Market, Year and Scenario slicers.
 - Units are consistent: ₹ Cr for revenue, M for passengers.
 - KPI cards show a ▲▼ change line in green or red.
