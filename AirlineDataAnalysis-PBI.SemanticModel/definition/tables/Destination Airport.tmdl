@@ -1,12 +1,12 @@
 /// Arrival airport dimension (role-playing copy of reference/airports.csv).
 table 'Destination Airport'
-	lineageTag: a26c7ae6-16fd-471d-8d9d-de262bf831c9
+	lineageTag: c4fb253a-3ab8-4e6d-a91a-ddbdbac530bb
 
 	/// Three-letter airport code (key).
 	column IATA
 		dataType: string
 		isKey
-		lineageTag: 5c437246-106c-474f-a345-a6d7272af3bf
+		lineageTag: 1a5cbb8a-630c-4192-beb5-ac19c0a96b30
 		summarizeBy: none
 		sourceColumn: IATA
 
@@ -15,7 +15,7 @@ table 'Destination Airport'
 	/// Airport name.
 	column Airport
 		dataType: string
-		lineageTag: 849afe89-153c-4640-bcc9-6b5bc9080c05
+		lineageTag: 03e8d4d8-c2a8-4a74-a479-ffca64734ab0
 		summarizeBy: none
 		sourceColumn: Airport
 
@@ -24,7 +24,7 @@ table 'Destination Airport'
 	/// City served.
 	column City
 		dataType: string
-		lineageTag: d927623f-df9f-4440-81dc-5fa6e98588b6
+		lineageTag: 80fa1536-5225-4f04-8395-c8dfaf873672
 		dataCategory: City
 		summarizeBy: none
 		sourceColumn: City
@@ -34,7 +34,7 @@ table 'Destination Airport'
 	/// State or province.
 	column State
 		dataType: string
-		lineageTag: d969a0c5-277d-4924-8ae5-743571260985
+		lineageTag: a714a5f7-8cf3-44b4-a312-ad07809cc34e
 		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: State
@@ -44,7 +44,7 @@ table 'Destination Airport'
 	/// Country.
 	column Country
 		dataType: string
-		lineageTag: 79d4697c-9d11-42e3-9683-1ce11e4c34bd
+		lineageTag: 375dc5df-1ea5-4000-9d8b-a68054bb0fd1
 		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Country
@@ -54,7 +54,7 @@ table 'Destination Airport'
 	/// Region of India, or International.
 	column Region
 		dataType: string
-		lineageTag: 5d2c9300-01ff-41d4-bad4-43abdc99ebd5
+		lineageTag: 7ef6b430-549b-4040-8185-63f6e2f39568
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -63,7 +63,7 @@ table 'Destination Airport'
 	/// Code and city, e.g. PNQ · Pune.
 	column 'Airport Label'
 		dataType: string
-		lineageTag: 413e1fa6-8544-44f0-a73a-164d5f0803ca
+		lineageTag: 5b213d2d-712f-4a94-a49c-5a61e2e24c29
 		summarizeBy: none
 		sourceColumn: Airport Label
 

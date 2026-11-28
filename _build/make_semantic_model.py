@@ -13,6 +13,8 @@ FACTS = json.loads(_facts.read_text(encoding="utf-8")) if _facts.exists() else {
 RPT, SM = ROOT / f"{NAME}.Report", ROOT / f"{NAME}.SemanticModel"
 DEFN = SM / "definition"
 T = "\t"
+# per-object Best Practice Analyzer exception (Tabular Editor reads it); the comment next to each use gives the reason
+BPA_IGNORE = lambda ids: "annotation BestPracticeAnalyzer_IgnoreRules = " + json.dumps({"RuleIDs": ids})
 RUPEE = "\u20b9"
 
 
@@ -135,7 +137,8 @@ def column(name, dtype, fmt=None, hidden=False, summarize="none", folder=None, s
 
 fcols = [("FlightID", "int64", "0", False), ("Origin", "string", None, False), ("Destination", "string", None, False),
          ("FlightNumber", "int64", "0", False),
-         ("Capacity", "int64", "#,##0", False), ("PaxCount", "int64", "#,##0", False), ("Revenue", "int64", "#,##0", False),
+         # summed by measures (Seats, Passengers, Revenue): hidden, so reports use the measures (BPA HIDE_FACT_TABLE_COLUMNS)
+         ("Capacity", "int64", "#,##0", True), ("PaxCount", "int64", "#,##0", True), ("Revenue", "int64", "#,##0", True),
          ("Departure Date", "dateTime", "dd-mmm-yyyy", False),
          ("Distance Corrected", "boolean", None, False), ("Distance Km", "int64", "#,##0", False), ("Route", "string", None, False),
          ("Market", "string", None, False), ("ASK", "int64", "#,##0", True), ("RPK", "int64", "#,##0", True),
@@ -179,6 +182,7 @@ for n, d, f, sb in dcols:
     if n == "Date": s += f"{T * 2}isKey\n"
     if f: s += f"{T * 2}formatString: {f}\n"
     if sb: s += f"{T * 2}sortByColumn: {q(sb)}\n"
+    if n == "Year Month Key": s += f"{T * 2}isHidden\n"   # sort key only; stays available in MDX (sort-by target)
     s += f"{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [{n}]\n\n"
     ds += s
 ds += f"{T}partition Date = calculated\n{T * 2}mode: import\n{T * 2}source = {date_dax}\n"
@@ -336,6 +340,8 @@ for n, e, f, folder, desc in MEASURES:
     if f: ms += f"{T * 2}formatString: {f}\n"
     ms += f"{T * 2}displayFolder: {folder}\n{T * 2}{lt()}\n\n"
 ms += (f"{T}column Hidden\n{T * 2}isHidden\n{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [Hidden]\n\n"
+       # placeholder that makes _Measures a table; Tabular Editor applies ignores per object, not from the table
+       f"{T * 2}{BPA_IGNORE(['UNNECESSARY_COLUMNS'])}\n\n"
        f"{T}partition _Measures = calculated\n{T * 2}mode: import\n{T * 2}source = ROW ( \"Hidden\", BLANK () )\n")
 w(DEFN / "tables" / "_Measures.tmdl", ms)
 
@@ -366,7 +372,8 @@ def csv_table(name, file, cols, blanks=()):
          f'    Typed = Table.TransformColumnTypes(Blanks, {{{types}}}, "en-US"),\n'
          '    Renamed = Table.RenameColumns(Typed, {%s})\nin\n    Renamed' % ", ".join('{"%s", "%s"}' % (c, RENAME[c]) for c, _, _ in cols))
     s = f"/// From analysis/output/{file}. Re-run the notebooks, then refresh.\ntable {q(name)}\n{T}{lt()}\n\n"
-    s += "".join(column(RENAME[c], "decimal" if d == "double" else d, f_) for c, d, f_ in cols)
+    # numeric columns are summed by measures (Fcst P10, Lever Uplift ...): hidden (BPA HIDE_FACT_TABLE_COLUMNS)
+    s += "".join(column(RENAME[c], "decimal" if d == "double" else d, f_, hidden=d == "double") for c, d, f_ in cols)
     s += f"{T}partition {q(name)} = m\n{T * 2}mode: import\n{T * 2}source =\n{ind(m, 4)}\n\n{T}annotation PBI_ResultType = Table\n"
     w(DEFN / "tables" / f"{name}.tmdl", s)
 
@@ -383,6 +390,8 @@ csv_table("Levers", "pbi_levers.csv",
 w(DEFN / "tables" / "Scenario.tmdl",
   f"/// Shared scenario list so one slicer filters both forecast tables.\ntable Scenario\n{T}{lt()}\n\n"
   f"{T}column Scenario\n{T * 2}dataType: string\n{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [Scenario]\n\n"
+  # the slicer column on the one side; BPA HIDE_FOREIGN_KEYS matches it only by name (Forecast[Scenario] is the key)
+  f"{T * 2}{BPA_IGNORE(['HIDE_FOREIGN_KEYS'])}\n"
   f"{T}partition Scenario = calculated\n{T * 2}mode: import\n{T * 2}source = DISTINCT ( SELECTCOLUMNS ( 'Forecast 2025', \"Scenario\", 'Forecast 2025'[Scenario] ) )\n")
 SC = 'VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" )'
 MT = 'VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" )'
@@ -584,8 +593,13 @@ for side in ("Origin", "Destination"):
 HIDE = {("Flights", "Origin"), ("Flights", "Destination"), ("Flights", "Departure Date"), ("Forecast", "Scenario"), ("Forecast 2025", "Scenario")}
 KEYS = {("Origin Airport", "IATA"), ("Destination Airport", "IATA"), ("Scenario", "Scenario")}
 CATEGORY = {"City": "City", "State": "StateOrProvince", "Country": "Country"}
-NOT_MDX = {("Flights", "ASK"), ("Flights", "RPK"), ("_Measures", "Hidden"), ("Refresh Info", "Refreshed")}
-IGNORE = {"_Measures": ["ENSURE_TABLES_HAVE_RELATIONSHIPS", "REMOVE_UNNECESSARY_COLUMNS"],     # measure-only table, placeholder column
+NOT_MDX = {("Flights", "ASK"), ("Flights", "RPK"), ("_Measures", "Hidden"), ("Refresh Info", "Refreshed"),
+           # hidden value columns (summed by measures), not sort-by targets
+           ("Flights", "Capacity"), ("Flights", "PaxCount"), ("Flights", "Revenue"),
+           ("Forecast", "Actual"), ("Forecast", "P10"), ("Forecast", "P50"), ("Forecast", "P90"),
+           ("Forecast 2025", "P10"), ("Forecast 2025", "P50"), ("Forecast 2025", "P90"),
+           ("Levers", "Uplift"), ("Levers", "Uplift % of Revenue")}
+IGNORE = {"_Measures": ["ENSURE_TABLES_HAVE_RELATIONSHIPS", "REMOVE_UNNECESSARY_COLUMNS"],     # measure-only table; bpa_check.py ID (Microsoft ID is on the column)
           "Levers": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"],                                    # disconnected lever list by design
           "Refresh Info": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}                              # one-row refresh timestamp
 

@@ -1,12 +1,12 @@
 /// Departure airport dimension (role-playing copy of reference/airports.csv).
 table 'Origin Airport'
-	lineageTag: 559b035c-89a3-40b0-b5e2-b5dbf4b32450
+	lineageTag: ef2d1006-485c-473e-9545-bbb27b7dc6f2
 
 	/// Three-letter airport code (key).
 	column IATA
 		dataType: string
 		isKey
-		lineageTag: 300addbc-04a3-4eb7-9f5c-5af554cca110
+		lineageTag: 184e57ef-7666-4ac9-aa20-2a063785a2e6
 		summarizeBy: none
 		sourceColumn: IATA
 
@@ -15,7 +15,7 @@ table 'Origin Airport'
 	/// Airport name.
 	column Airport
 		dataType: string
-		lineageTag: a6799915-7d48-4fb3-a9d6-64bee75105be
+		lineageTag: eafe5cf5-983d-4aab-a82e-e5135aa0b3ac
 		summarizeBy: none
 		sourceColumn: Airport
 
@@ -24,7 +24,7 @@ table 'Origin Airport'
 	/// City served.
 	column City
 		dataType: string
-		lineageTag: 47956344-d1f5-4e08-b92c-e13609a819b4
+		lineageTag: 147d00bd-9b13-4319-bb4c-4ac5b9ada62e
 		dataCategory: City
 		summarizeBy: none
 		sourceColumn: City
@@ -34,7 +34,7 @@ table 'Origin Airport'
 	/// State or province.
 	column State
 		dataType: string
-		lineageTag: 546d17f9-24ef-4848-8029-b547ae131e81
+		lineageTag: 6e4aa658-87ef-4b5b-9888-7fa77ccfd8a7
 		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: State
@@ -44,7 +44,7 @@ table 'Origin Airport'
 	/// Country.
 	column Country
 		dataType: string
-		lineageTag: 060abd46-3da8-4c04-85c4-9989d27fcbb1
+		lineageTag: 7c51a107-c3e2-42fe-93df-083e07c24449
 		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Country
@@ -54,7 +54,7 @@ table 'Origin Airport'
 	/// Region of India, or International.
 	column Region
 		dataType: string
-		lineageTag: 5d0319d9-73c9-4d43-9ea7-fd296945f927
+		lineageTag: ad20ae18-d560-4698-92b2-c62176f91af6
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -63,7 +63,7 @@ table 'Origin Airport'
 	/// Code and city, e.g. PNQ · Pune.
 	column 'Airport Label'
 		dataType: string
-		lineageTag: 80dbc62b-903e-4c9b-9820-819a556921fb
+		lineageTag: a39ef769-89b6-4989-949b-a8a560f68722
 		summarizeBy: none
 		sourceColumn: Airport Label
 

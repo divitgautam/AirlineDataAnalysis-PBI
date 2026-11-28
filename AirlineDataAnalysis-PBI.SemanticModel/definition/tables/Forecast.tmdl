@@ -1,12 +1,12 @@
 /// From analysis/output/pbi_forecast.csv. Re-run the notebooks, then refresh.
 table Forecast
-	lineageTag: 4eedf7e7-905c-430c-a7c7-881bab736c8a
+	lineageTag: 8fef733c-23c8-41f0-aa6a-41f443172fc9
 
 	column Scenario
 		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 2333eba3-5536-4134-89f1-419a55eed194
+		lineageTag: 86f592ce-1b65-47f7-a2f7-16938059e575
 		summarizeBy: none
 		sourceColumn: Scenario
 
@@ -16,7 +16,7 @@ table Forecast
 	column Month
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: f11cc71a-9584-4406-a326-dfe3b2b7bb09
+		lineageTag: d7fd53b1-3acd-4c3b-b068-beaaa7495976
 		summarizeBy: none
 		sourceColumn: Month
 
@@ -27,7 +27,7 @@ table Forecast
 	/// Revenue or Passengers.
 	column Metric
 		dataType: string
-		lineageTag: fb3570d9-4326-41e7-8316-1d9208a8ed93
+		lineageTag: 917ad359-2bbf-475d-8228-9f442736f37c
 		summarizeBy: none
 		sourceColumn: Metric
 
@@ -36,7 +36,7 @@ table Forecast
 	/// Actual or Forecast row.
 	column Kind
 		dataType: string
-		lineageTag: a1b0180a-fb12-445d-a593-cda9a0a6871a
+		lineageTag: 3b6c5ab2-063a-4cb4-b739-87a3005b0707
 		summarizeBy: none
 		sourceColumn: Kind
 
@@ -45,8 +45,10 @@ table Forecast
 	/// Actual monthly value (history rows).
 	column Actual
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: b9caff81-3b60-4424-8a10-14dcbb472886
+		isAvailableInMdx: false
+		lineageTag: c4087aaf-3256-49a4-a74c-d5a0380941cd
 		summarizeBy: none
 		sourceColumn: Actual
 
@@ -55,8 +57,10 @@ table Forecast
 	/// Forecast low case (10th percentile).
 	column P10
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: fd5d5d72-6047-4897-8fed-6eb0eb3c934f
+		isAvailableInMdx: false
+		lineageTag: c4b3c9a0-3849-466f-a61c-c81be4824a14
 		summarizeBy: none
 		sourceColumn: P10
 
@@ -65,8 +69,10 @@ table Forecast
 	/// Forecast median.
 	column P50
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: b457f49d-9828-4878-9fd4-b351682dada0
+		isAvailableInMdx: false
+		lineageTag: 77d37636-7cf7-4d8f-ae87-8aa76f8dc90d
 		summarizeBy: none
 		sourceColumn: P50
 
@@ -75,8 +81,10 @@ table Forecast
 	/// Forecast high case (90th percentile).
 	column P90
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: 41bd4512-f9e1-41c0-998a-a34fd5e25b71
+		isAvailableInMdx: false
+		lineageTag: 3a064b6a-d182-4eee-9ac4-37fdd25684b9
 		summarizeBy: none
 		sourceColumn: P90
 
@@ -85,7 +93,7 @@ table Forecast
 	/// Month label for the forecast axis, e.g. Jun 25.
 	column 'Month Label' = FORMAT ( Forecast[Month], "MMM yy" )
 		dataType: string
-		lineageTag: 7f510b5e-f90e-4200-8c20-90855e249d06
+		lineageTag: 76fee091-c439-4317-9ccd-578caa9d085a
 		summarizeBy: none
 		sortByColumn: Month
 

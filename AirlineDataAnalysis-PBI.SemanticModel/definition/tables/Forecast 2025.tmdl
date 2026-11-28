@@ -1,12 +1,12 @@
 /// From analysis/output/pbi_forecast_2025.csv. Re-run the notebooks, then refresh.
 table 'Forecast 2025'
-	lineageTag: 06541f22-e076-4d35-92df-0d33a460d825
+	lineageTag: 8d95982a-0c69-4c85-bc8a-921747f36162
 
 	column Scenario
 		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: f8abb766-30b2-4246-ab45-6c452f78e198
+		lineageTag: b304f4c4-9e8e-42ff-93f1-bc1470ec6333
 		summarizeBy: none
 		sourceColumn: Scenario
 
@@ -15,7 +15,7 @@ table 'Forecast 2025'
 	/// Full-year or Jun-Dec total being forecast.
 	column Metric
 		dataType: string
-		lineageTag: 1633708c-1869-4bb9-9004-26df64fa324c
+		lineageTag: 2bf8eaeb-484e-43ad-835e-a49ee2c5bf5a
 		summarizeBy: none
 		sourceColumn: Metric
 
@@ -24,8 +24,10 @@ table 'Forecast 2025'
 	/// Low case (10th percentile).
 	column P10
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: 198fbbdd-e0b5-4374-868c-9eedfd07b02a
+		isAvailableInMdx: false
+		lineageTag: 432ffa53-0fe2-454a-8bdd-d860f89327d8
 		summarizeBy: none
 		sourceColumn: P10
 
@@ -34,8 +36,10 @@ table 'Forecast 2025'
 	/// Median.
 	column P50
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: 2e290bd7-7610-4c98-bf7d-d0376ef94b3f
+		isAvailableInMdx: false
+		lineageTag: 30190a1c-0fa6-41ae-bb69-d526555e253e
 		summarizeBy: none
 		sourceColumn: P50
 
@@ -44,8 +48,10 @@ table 'Forecast 2025'
 	/// High case (90th percentile).
 	column P90
 		dataType: decimal
+		isHidden
 		formatString: #,##0
-		lineageTag: e035c105-015a-4733-b1c1-74934151ef23
+		isAvailableInMdx: false
+		lineageTag: 1aaecab0-1097-42b0-9d28-2b090c1c84b7
 		summarizeBy: none
 		sourceColumn: P90
 
