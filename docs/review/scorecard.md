@@ -73,3 +73,19 @@ amber, labels ₹0.112 / ₹0.116), drill-through to Route detail for PNQ-JED ("
 
 **To reach 10:** make the report-page tooltip work (set it once by hand in Desktop on `bar_top_routes`, save, copy Desktop's JSON into
 `pbir_kit.add(..., tooltip_page=)`), and decide whether the phone layout should carry the headline.
+
+## Re-score, 1 Dec 2026, round 5 (after kit v1.4.3, commit e9bdb00)
+
+**Evidence:** PDF exported by Claude in Desktop at 10:27 (File › Export › Export to PDF, project opened from the .pbip after e9bdb00 at
+10:18), copied to `docs/dashboard/AirlineDataAnalysis-PBI.pdf`, pages re-rendered; preflight PASSED with kit v1.4.3 = toolkit v1.4.3.
+Tooltip: in Desktop, Format visual › General › Tooltips on `scatter_routes` (generated, never set by hand) shows Type "Report page",
+Page "Route tooltip"; with the old `'ReportPage'` value Desktop fell back to the default tooltip (Divit's round 4 hover). Desktop's own
+save of a hand-set tooltip uses `'Canvas'` (diff of `bar_top_routes`, 1 Dec). Synthetic hover cannot trigger tooltips, so the tooltip
+page rendering itself still needs one real-mouse hover.
+
+| # | Criterion | Round 4 | Round 5 | Evidence |
+|---|---|---|---|---|
+| 1-7, 9, 10 | (unchanged) | 1.0 each | 1.0 each | All five pages render full-size, nothing clipped (docs/dashboard/0*.png) |
+| 8 | Interaction, navigation, devices | 0.75 | 1.0 (pending one real hover) | Report-page tooltip now recognised by Desktop on all three route visuals; drill-through, slicer state and phone cards verified in round 4. Phone layout still omits the page headline (kit v1.4.3 design; the subtitle band remains) |
+| | Gates applied | none | none | |
+| | **Total** | **9.75 / 10** | **10 / 10, provided the real hover shows the Route tooltip page; otherwise 9.75** | |
