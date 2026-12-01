@@ -71,7 +71,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fares drove it: ",
+                    "value": "Where it came from: ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -79,7 +79,7 @@
                     }
                   },
                   {
-                    "value": "the median fare jumped about 39% in Nov 2024 and has held since.",
+                    "value": "new routes 33% of the revenue gain, more passengers 29%, same-route fares 28% (revenue bridge).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -90,7 +90,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Load factor ",
+                    "value": "Fares ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -98,7 +98,7 @@
                     }
                   },
                   {
-                    "value": "rose +1.9 pp to 60.5%, so higher fares did not empty the planes.",
+                    "value": "stepped up about 39% in Nov 2024 and load factor still rose +1.9 pp to 60.5%.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"

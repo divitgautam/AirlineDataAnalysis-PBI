@@ -1,32 +1,32 @@
 /// One row per flight (Raw Data CSV). Distance and fare-outlier rules: see analysis/src/metrics.py.
 table Flights
-	lineageTag: fe37a139-dc3c-412f-8b34-36ce4be82d1e
+	lineageTag: f4d0fe8f-ecfb-4936-9629-ba36ddd07c2e
 
 	/// Unique flight identifier from the source.
 	column FlightID
 		dataType: int64
 		formatString: 0
-		lineageTag: 524af278-ade6-4c61-a3cc-87c88d34a8db
+		lineageTag: f6da4be8-c10b-408d-8054-a5ec4f9f322a
 		summarizeBy: none
 		sourceColumn: FlightID
 
 		annotation SummarizationSetBy = User
 
 	column Origin
-		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 0c86d1af-b4da-4827-a58f-7ec350f60411
+		dataType: string
+		lineageTag: 1a497cda-3529-4748-a843-17e2b96d705a
 		summarizeBy: none
 		sourceColumn: Origin
 
 		annotation SummarizationSetBy = User
 
 	column Destination
-		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: df013d49-a44d-48c6-8678-c2f6336e9f64
+		dataType: string
+		lineageTag: 4a007f64-af0e-4920-8a38-27613504edd3
 		summarizeBy: none
 		sourceColumn: Destination
 
@@ -36,7 +36,7 @@ table Flights
 	column FlightNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: c429cc2b-6c44-429c-948a-85496b75af34
+		lineageTag: 7683c154-d583-4de6-b135-f035ca5df6e5
 		summarizeBy: none
 		sourceColumn: FlightNumber
 
@@ -44,11 +44,11 @@ table Flights
 
 	/// Seats available on the flight.
 	column Capacity
-		dataType: int64
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: a6b61a31-3b83-4dd6-98d5-98b52f3bc4f5
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		lineageTag: a215339e-5028-4541-8ebc-63c4abf4d46f
 		summarizeBy: none
 		sourceColumn: Capacity
 
@@ -56,11 +56,11 @@ table Flights
 
 	/// Passengers carried.
 	column PaxCount
-		dataType: int64
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 21bdeb43-0697-4c07-99a9-89e12ade056d
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		lineageTag: c369ff00-5753-48ce-81df-b8c515b89180
 		summarizeBy: none
 		sourceColumn: PaxCount
 
@@ -68,33 +68,31 @@ table Flights
 
 	/// Revenue recorded for the flight (looks scaled; compare % changes).
 	column Revenue
-		dataType: int64
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 29055d14-b626-403c-9dff-b47825800147
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		lineageTag: a855419a-825e-4639-b014-3b116d0081f6
 		summarizeBy: none
 		sourceColumn: Revenue
 
 		annotation SummarizationSetBy = User
 
 	column 'Departure Date'
-		dataType: dateTime
 		isHidden
-		formatString: dd-mmm-yyyy
 		isAvailableInMdx: false
-		lineageTag: 9fe2940b-3393-432a-9fa1-fa05179efe21
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 175d0db1-b2d7-458b-b40a-d4f61af7230b
 		summarizeBy: none
 		sourceColumn: Departure Date
 
 		annotation SummarizationSetBy = User
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	/// TRUE when the recorded distance was replaced by the great-circle distance.
 	column 'Distance Corrected'
 		dataType: boolean
-		lineageTag: 9d354b92-a974-4bcd-8c57-2e723ca76155
+		lineageTag: 8439afc3-5359-46a1-b5f5-a0e268df7b7d
 		summarizeBy: none
 		sourceColumn: Distance Corrected
 
@@ -104,7 +102,7 @@ table Flights
 	column 'Distance Km'
 		dataType: int64
 		formatString: #,##0
-		lineageTag: f79ab093-82a5-41ed-8be3-78b7d4c30733
+		lineageTag: 9e09e606-dfd1-43a3-9312-425c3e66204a
 		summarizeBy: none
 		sourceColumn: Distance Km
 
@@ -113,7 +111,7 @@ table Flights
 	/// Origin-destination pair, e.g. PNQ-BLR.
 	column Route
 		dataType: string
-		lineageTag: d51a4d0d-ed29-420c-9d37-8ea920631f52
+		lineageTag: 2dda6da7-3a37-4293-bdd0-45e3246eb287
 		summarizeBy: none
 		sourceColumn: Route
 
@@ -122,29 +120,29 @@ table Flights
 	/// Domestic, or International when either airport is outside India.
 	column Market
 		dataType: string
-		lineageTag: 2fa4dcc9-ffa2-49b6-86de-5ba8fb4c8552
+		lineageTag: 597c578b-884d-4747-b62f-c9392caa6242
 		summarizeBy: none
 		sourceColumn: Market
 
 		annotation SummarizationSetBy = User
 
 	column ASK
-		dataType: int64
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 6b525bf0-a3b9-44f8-b8c9-e21fb96acccb
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		lineageTag: c2974420-8a24-4c1d-94e5-4c3bc061e2fc
 		summarizeBy: none
 		sourceColumn: ASK
 
 		annotation SummarizationSetBy = User
 
 	column RPK
-		dataType: int64
-		isHidden
-		formatString: #,##0
 		isAvailableInMdx: false
-		lineageTag: 134e11fc-3429-4bd2-9ec1-ad88fbb90b52
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		lineageTag: 8c0e6d45-f9c2-4860-a425-c423aef3df8c
 		summarizeBy: none
 		sourceColumn: RPK
 
@@ -153,7 +151,7 @@ table Flights
 	/// TRUE when fare per passenger is above 3x the route median.
 	column 'Fare Outlier'
 		dataType: boolean
-		lineageTag: ed86a9c2-e77c-41c7-aea9-27b06d293c5b
+		lineageTag: 2745c0a8-61ce-4d3f-a670-05ac52e9e288
 		summarizeBy: none
 		sourceColumn: Fare Outlier
 
@@ -195,4 +193,3 @@ table Flights
 				    Cleaned
 
 	annotation PBI_ResultType = Table
-

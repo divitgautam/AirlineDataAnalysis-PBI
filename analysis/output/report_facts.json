@@ -9,6 +9,9 @@
  "rask_status": "on target",
  "f25_a": "Rs 63.9 Cr",
  "f25_b": "Rs 60.2 Cr",
+ "growth_new": "33%",
+ "growth_pax": "29%",
+ "growth_fare": "28%",
  "bt_err": "-0.5%",
  "bt_naive": "-4.9%",
  "findings": [

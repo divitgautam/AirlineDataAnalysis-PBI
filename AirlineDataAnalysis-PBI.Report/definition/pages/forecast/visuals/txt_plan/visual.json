@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Recommended plan (₹2.95 Cr a year, 4.6–4.9% of 2025 revenue)",
+                    "value": "Test before rolling out (levers are illustrative)",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "1. ",
+                    "value": "1. Fare +5% ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -41,7 +41,7 @@
                     }
                   },
                   {
-                    "value": "Move capacity off the 12 weakest review routes: +₹1.42 Cr.",
+                    "value": "on 35 full, low-RASK routes: detects +3% revenue per seat in 10 weeks (+₹0.74 Cr if it holds).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -52,7 +52,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "2. ",
+                    "value": "2. International push: ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -60,7 +60,7 @@
                     }
                   },
                   {
-                    "value": "Raise fares 5% on 35 full, low-RASK routes: +₹0.74 Cr.",
+                    "value": "+3.0 pp load factor in 17 weeks (+₹0.47 Cr).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -71,7 +71,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3. ",
+                    "value": "3. 10% promotion ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -79,7 +79,7 @@
                     }
                   },
                   {
-                    "value": "Lift international load factor from 50% to 54%: +₹0.47 Cr.",
+                    "value": "on 33 fill-seats routes: +2.0 pp load factor in 4 weeks (+₹0.32 Cr).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -90,7 +90,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "4. ",
+                    "value": "4. Capacity pilot ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -98,7 +98,7 @@
                     }
                   },
                   {
-                    "value": "Fill seats on 33 high-RASK routes to the network average: +₹0.32 Cr.",
+                    "value": "on the 12 weakest routes: 12-week go/no-go (+₹1.42 Cr if it holds).",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -109,7 +109,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Caveat: ",
+                    "value": "How: ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "10pt",
@@ -117,7 +117,7 @@
                     }
                   },
                   {
-                    "value": "figures look scaled; decide on the % effects. Re-run notebooks 03 and 04, then refresh, to update.",
+                    "value": "randomise departures on alternate days; confirm a win on whole routes before rollout.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#0B1B2E"
@@ -164,7 +164,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommended plan (₹2.95 Cr a year, 4.6–4.9% of 2025 revenue)'"
+                  "Value": "'Test before rolling out (levers are illustrative)'"
                 }
               }
             }
