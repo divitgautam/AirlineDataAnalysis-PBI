@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "hdr_title",
   "position": {
-    "x": 59,
+    "x": 64,
     "y": 4,
     "z": 2000,
     "height": 38,
-    "width": 702,
+    "width": 697,
     "tabOrder": 2000
   },
   "visual": {
@@ -225,7 +225,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "1D"
                 }
               }
             },

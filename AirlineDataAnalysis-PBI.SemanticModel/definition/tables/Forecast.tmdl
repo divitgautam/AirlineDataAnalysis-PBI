@@ -1,12 +1,12 @@
 /// From analysis/output/pbi_forecast.csv. Re-run the notebooks, then refresh.
 table Forecast
-	lineageTag: c418b701-725b-4dbd-bc0d-5708faf9a31e
+	lineageTag: 45dc8589-8207-44a2-9117-fb8d90d24dbe
 
 	column Scenario
 		isHidden
 		isAvailableInMdx: false
 		dataType: string
-		lineageTag: 061c9875-f85f-4f25-9226-ed0f45462ac3
+		lineageTag: 14b120a7-6ec6-4766-8342-0d4f04f66cba
 		summarizeBy: none
 		sourceColumn: Scenario
 
@@ -16,7 +16,7 @@ table Forecast
 	column Month
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: ea1880d4-700c-48a7-8001-7e2e67da6871
+		lineageTag: d27bcd26-d340-4401-af33-84751472d11e
 		summarizeBy: none
 		sourceColumn: Month
 
@@ -25,7 +25,7 @@ table Forecast
 	/// Revenue or Passengers.
 	column Metric
 		dataType: string
-		lineageTag: 3eb608fc-5774-49cf-865e-243ef38c7142
+		lineageTag: 1e640a4c-1e3e-487c-b1f4-644009c658f4
 		summarizeBy: none
 		sourceColumn: Metric
 
@@ -34,7 +34,7 @@ table Forecast
 	/// Actual or Forecast row.
 	column Kind
 		dataType: string
-		lineageTag: 24086a1c-c931-4b4f-a661-d600b9248a95
+		lineageTag: ac84877e-31e2-4f23-9bf9-2cda31fc1641
 		summarizeBy: none
 		sourceColumn: Kind
 
@@ -46,7 +46,7 @@ table Forecast
 		dataType: decimal
 		formatString: #,##0
 		isHidden
-		lineageTag: 616d9b7c-1391-4ce7-89b3-1c9106199e4a
+		lineageTag: 72ce0de4-fe0f-488f-a534-30e7658b20d4
 		summarizeBy: none
 		sourceColumn: Actual
 
@@ -58,7 +58,7 @@ table Forecast
 		dataType: decimal
 		formatString: #,##0
 		isHidden
-		lineageTag: 0b65815f-f8fa-48f4-aa35-740fc8a55b1d
+		lineageTag: 950b3090-89ff-450a-ae26-68f7e926dd18
 		summarizeBy: none
 		sourceColumn: P10
 
@@ -70,7 +70,7 @@ table Forecast
 		dataType: decimal
 		formatString: #,##0
 		isHidden
-		lineageTag: af0061fb-7914-4642-a06b-eeb96b485b00
+		lineageTag: 0fd30911-250b-4eef-9745-dc5d02a72ad5
 		summarizeBy: none
 		sourceColumn: P50
 
@@ -82,7 +82,7 @@ table Forecast
 		dataType: decimal
 		formatString: #,##0
 		isHidden
-		lineageTag: 7cfc5c5c-98e4-405f-8ce8-3cfcdd316e68
+		lineageTag: d1deaaae-864c-4f5e-8ca0-97fd4c7ad752
 		summarizeBy: none
 		sourceColumn: P90
 
@@ -91,7 +91,7 @@ table Forecast
 	/// Month label for the forecast axis, e.g. Jun 25.
 	column 'Month Label' = FORMAT ( Forecast[Month], "MMM yy" )
 		dataType: string
-		lineageTag: 7f6fe9f2-e20a-489a-8d09-980419bf134e
+		lineageTag: 5546002f-9aa1-42d3-bf4b-c48dc85826c4
 		summarizeBy: none
 		sortByColumn: Month
 

@@ -3,9 +3,9 @@
   "name": "card_flights_d",
   "position": {
     "x": 230,
-    "y": 140,
+    "y": 142,
     "z": 8000,
-    "height": 24,
+    "height": 22,
     "width": 190,
     "tabOrder": 8000
   },

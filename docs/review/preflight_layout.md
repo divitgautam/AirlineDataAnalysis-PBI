@@ -28,10 +28,14 @@ BPA (71 Microsoft rules, 0 errors) and the cache check pass. The report layout c
 | `delta_default_chars` | 27 | 21 | Longest change line is "▲ 100.0% vs last year" (21); period text is 19 |
 | `title_chars` | 70 | per measure | Longest text each title measure can produce (the hub is Pune under every slicer state) |
 
-## Still flagged, judged false positives (confirm in the export round)
+## Round 2 (1 Dec 2026): kit sync and the last three items, preflight PASSED
 
-| Item | Why it is not a defect |
-|---|---|
-| Card bottom padding 0 (21 cards) | Every value sits above its change line on the export; 24 px padding would push labels to the card's top edge. The rule has no config key |
-| `Route Quadrant Color` blue `#1673C8` / coral `#E4572E` / grey below 4.5:1 | Scatter markers are graphics (WCAG 1.4.11, 3:1), not text; all pass 3:1 on white. The rule tests every colour measure as text |
-| `insights/txt_findings` ~603 px of 592 | The export had about 60 px spare under the last finding; item 1's text was kept to the same length |
+- **Kit sync:** `_build/pbir_kit.py` replaced by toolkit v1.4.2 (`cmp` identical; `KIT_VERSION = "1.4.2"`). Identity check in a scratch clone:
+  the report built with the old and the new kit differs only where the kit intends (card container padding top 4 / bottom 26, change
+  line at `y + h - 26`, 22 px; tooltip cards padding 4/4; footer and navigator 32 px ending 6 px above the page; header title inside the
+  page; explicit `subTitle show=false`; phone layout one card per row, so chart phone positions move down). No chart or page geometry moved.
+  This fixes the card-padding item for real, and the `nav_min_h` / `foot_bottom` overrides are removed from `check_config.json`.
+- **Scatter colours:** `Route Quadrant Color` star `#1565B4` (5.30:1 on the page), review `#C2441F` (4.54:1), mixed `#5B6B7F` (4.88:1): AA on both backgrounds.
+- **Insights text:** item 2 trimmed to two checker lines ("45 of 179 routes earn 80%"); item 1 shortened.
+- Evidence: scratch-clone run of `toolkit/preflight.py` printed `PREFLIGHT PASSED` with `kit OK (kit copy v1.4.2 = toolkit v1.4.2)`; the
+  project run is recorded in `docs/HANDOFF.md` after regeneration with Desktop closed. Rendering is confirmed only by the next PDF export.

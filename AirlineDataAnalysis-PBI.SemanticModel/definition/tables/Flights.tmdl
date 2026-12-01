@@ -1,12 +1,12 @@
 /// One row per flight (Raw Data CSV). Distance and fare-outlier rules: see analysis/src/metrics.py.
 table Flights
-	lineageTag: 1e8386ab-f03d-4ca3-a58f-aaa695b15c26
+	lineageTag: fe37a139-dc3c-412f-8b34-36ce4be82d1e
 
 	/// Unique flight identifier from the source.
 	column FlightID
 		dataType: int64
 		formatString: 0
-		lineageTag: 1e0182f1-2f09-43c5-98e7-ad5b77e5aafa
+		lineageTag: 524af278-ade6-4c61-a3cc-87c88d34a8db
 		summarizeBy: none
 		sourceColumn: FlightID
 
@@ -16,7 +16,7 @@ table Flights
 		isHidden
 		isAvailableInMdx: false
 		dataType: string
-		lineageTag: 3fd0ca38-2b64-4368-8183-c66cc35f44f7
+		lineageTag: 0c86d1af-b4da-4827-a58f-7ec350f60411
 		summarizeBy: none
 		sourceColumn: Origin
 
@@ -26,7 +26,7 @@ table Flights
 		isHidden
 		isAvailableInMdx: false
 		dataType: string
-		lineageTag: 90240945-5546-4b22-a1f3-4065cacddee3
+		lineageTag: df013d49-a44d-48c6-8678-c2f6336e9f64
 		summarizeBy: none
 		sourceColumn: Destination
 
@@ -36,7 +36,7 @@ table Flights
 	column FlightNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: 7fd56fbf-39ce-4c84-8a5c-11887f98d176
+		lineageTag: c429cc2b-6c44-429c-948a-85496b75af34
 		summarizeBy: none
 		sourceColumn: FlightNumber
 
@@ -48,7 +48,7 @@ table Flights
 		dataType: int64
 		formatString: #,##0
 		isHidden
-		lineageTag: 74d64bd0-612e-48e2-8cc0-3dffb36fdf90
+		lineageTag: a6b61a31-3b83-4dd6-98d5-98b52f3bc4f5
 		summarizeBy: none
 		sourceColumn: Capacity
 
@@ -60,7 +60,7 @@ table Flights
 		dataType: int64
 		formatString: #,##0
 		isHidden
-		lineageTag: 73ae8b4c-915b-4f5a-80d8-d3ff368c2c52
+		lineageTag: 21bdeb43-0697-4c07-99a9-89e12ade056d
 		summarizeBy: none
 		sourceColumn: PaxCount
 
@@ -72,7 +72,7 @@ table Flights
 		dataType: int64
 		formatString: #,##0
 		isHidden
-		lineageTag: 5f421b7d-edcc-4a1d-ac91-957c276ec146
+		lineageTag: 29055d14-b626-403c-9dff-b47825800147
 		summarizeBy: none
 		sourceColumn: Revenue
 
@@ -83,7 +83,7 @@ table Flights
 		isAvailableInMdx: false
 		dataType: dateTime
 		formatString: dd-mmm-yyyy
-		lineageTag: d5830497-bfe4-49f3-814d-554faea61d40
+		lineageTag: 9fe2940b-3393-432a-9fa1-fa05179efe21
 		summarizeBy: none
 		sourceColumn: Departure Date
 
@@ -92,7 +92,7 @@ table Flights
 	/// TRUE when the recorded distance was replaced by the great-circle distance.
 	column 'Distance Corrected'
 		dataType: boolean
-		lineageTag: 4a5ea107-1f40-4dcd-a9ce-da3be0476b86
+		lineageTag: 9d354b92-a974-4bcd-8c57-2e723ca76155
 		summarizeBy: none
 		sourceColumn: Distance Corrected
 
@@ -102,7 +102,7 @@ table Flights
 	column 'Distance Km'
 		dataType: int64
 		formatString: #,##0
-		lineageTag: 2c5e2535-9c87-4f3b-9739-934a4ec9b9e3
+		lineageTag: f79ab093-82a5-41ed-8be3-78b7d4c30733
 		summarizeBy: none
 		sourceColumn: Distance Km
 
@@ -111,7 +111,7 @@ table Flights
 	/// Origin-destination pair, e.g. PNQ-BLR.
 	column Route
 		dataType: string
-		lineageTag: 8934d534-610c-4b7a-9c97-9924042fac01
+		lineageTag: d51a4d0d-ed29-420c-9d37-8ea920631f52
 		summarizeBy: none
 		sourceColumn: Route
 
@@ -120,7 +120,7 @@ table Flights
 	/// Domestic, or International when either airport is outside India.
 	column Market
 		dataType: string
-		lineageTag: 7b45221c-e333-490a-a617-400d4ceddaa0
+		lineageTag: 2fa4dcc9-ffa2-49b6-86de-5ba8fb4c8552
 		summarizeBy: none
 		sourceColumn: Market
 
@@ -131,7 +131,7 @@ table Flights
 		dataType: int64
 		formatString: #,##0
 		isHidden
-		lineageTag: 47142144-f039-447d-be05-af633e377f02
+		lineageTag: 6b525bf0-a3b9-44f8-b8c9-e21fb96acccb
 		summarizeBy: none
 		sourceColumn: ASK
 
@@ -142,7 +142,7 @@ table Flights
 		dataType: int64
 		formatString: #,##0
 		isHidden
-		lineageTag: 3e65dc1b-527a-4d2d-ae37-fc6a523216cb
+		lineageTag: 134e11fc-3429-4bd2-9ec1-ad88fbb90b52
 		summarizeBy: none
 		sourceColumn: RPK
 
@@ -151,7 +151,7 @@ table Flights
 	/// TRUE when fare per passenger is above 3x the route median.
 	column 'Fare Outlier'
 		dataType: boolean
-		lineageTag: b5a6a9d4-2096-4217-9451-c18cf060e249
+		lineageTag: ed86a9c2-e77c-41c7-aea9-27b06d293c5b
 		summarizeBy: none
 		sourceColumn: Fare Outlier
 

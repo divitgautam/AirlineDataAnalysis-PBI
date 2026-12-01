@@ -1,12 +1,12 @@
 /// Arrival airport dimension (role-playing copy of reference/airports.csv).
 table 'Destination Airport'
-	lineageTag: 4cde84a5-f14f-4139-827e-7124bf71874b
+	lineageTag: 4724a25a-3999-4492-87d1-0e823a63e5b6
 
 	/// Three-letter airport code (key).
 	column IATA
 		isKey
 		dataType: string
-		lineageTag: b99b945e-efab-4ba7-ace6-32ca38c6d846
+		lineageTag: 942caf16-d837-4413-8060-c6075b7a03ec
 		summarizeBy: none
 		sourceColumn: IATA
 
@@ -15,7 +15,7 @@ table 'Destination Airport'
 	/// Airport name.
 	column Airport
 		dataType: string
-		lineageTag: c6d17dd9-6ddc-4293-8ed7-afeb80afe0e1
+		lineageTag: 835b1e5c-a64e-4f07-9356-01ecf9cd1775
 		summarizeBy: none
 		sourceColumn: Airport
 
@@ -25,7 +25,7 @@ table 'Destination Airport'
 	column City
 		dataCategory: City
 		dataType: string
-		lineageTag: e9ccc7a7-e303-4e05-b30e-0f4e2030b460
+		lineageTag: f3b2f6a1-9810-4437-b917-84a3a5928c24
 		summarizeBy: none
 		sourceColumn: City
 
@@ -35,7 +35,7 @@ table 'Destination Airport'
 	column State
 		dataCategory: StateOrProvince
 		dataType: string
-		lineageTag: f7fa2b29-4afb-4111-9f3a-1bf569636c65
+		lineageTag: d8192385-488c-44cc-a938-2b793676f0aa
 		summarizeBy: none
 		sourceColumn: State
 
@@ -45,7 +45,7 @@ table 'Destination Airport'
 	column Country
 		dataCategory: Country
 		dataType: string
-		lineageTag: 47ac35ff-0fd1-44cd-9c0d-56e3e9508f0e
+		lineageTag: 24eb3cfa-c461-481d-a360-7c913c3ccaa6
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -54,7 +54,7 @@ table 'Destination Airport'
 	/// Region of India, or International.
 	column Region
 		dataType: string
-		lineageTag: 7b9e3b54-e449-4ca3-be7a-ddfd5479d8ca
+		lineageTag: 677df90e-115a-40f6-b1dd-3c96683dd1a6
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -63,7 +63,7 @@ table 'Destination Airport'
 	/// Code and city, e.g. PNQ · Pune.
 	column 'Airport Label'
 		dataType: string
-		lineageTag: 5d66f288-aeb6-41f4-b25f-184a2f7a200f
+		lineageTag: 3605bc78-e281-4ae9-a96c-0e98ca2e3558
 		summarizeBy: none
 		sourceColumn: Airport Label
 

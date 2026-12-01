@@ -41,7 +41,7 @@
                     }
                   },
                   {
-                    "value": "Revenue +71% on passengers +25%: new routes 33% of the gain, more passengers 29%, same-route fares 28%.",
+                    "value": "Revenue +71% on passengers +25%: new routes 33% of the gain, passengers 29%, fares 28%.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#0B1B2E"
@@ -70,7 +70,7 @@
                     }
                   },
                   {
-                    "value": "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes make 80% of revenue.",
+                    "value": "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes earn 80%.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#0B1B2E"

@@ -313,7 +313,7 @@ MEASURES += [
     ("Yield Index", f"DIVIDE ( [Yield per RPK], {base24.format(m='[Yield per RPK]')} ) * 100", "0", "5 KPI", "Yield per RPK indexed to the 2024 average (= 100)."),
     ("Seat-km LF Index", f"DIVIDE ( [Seat-km Load Factor %], {base24.format(m='[Seat-km Load Factor %]')} ) * 100", "0", "5 KPI",
      "Seat-km load factor indexed to the 2024 average (= 100)."),
-    ("Route Quadrant Color", f'SWITCH ( [Route Quadrant], "Star", "#1673C8", "Review route", "#E4572E", "#7F8C9D" )', None, "3 Network",
+    ("Route Quadrant Color", f'SWITCH ( [Route Quadrant], "Star", "#1565B4", "Review route", "#C2441F", "#5B6B7F" )', None, "3 Network",
      "Scatter colour: blue star routes, red review routes, grey mixed."),
     ("Selected Route", 'SELECTEDVALUE ( Flights[Route], "All routes" )', None, "7 Display", "Route in the current filter context (drillthrough title)."),
     ("Footer Text", '"Source: Flight Data Assessment 2025 (" & "' + PERIOD + '" & ")  ·  Refreshed " & '

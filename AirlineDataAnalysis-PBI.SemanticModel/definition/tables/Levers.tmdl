@@ -1,11 +1,11 @@
 /// From analysis/output/pbi_levers.csv. Re-run the notebooks, then refresh.
 table Levers
-	lineageTag: 06d503df-c2d6-405b-8283-888074df2631
+	lineageTag: 24ca6a33-277c-4a7c-bd87-204b76738027
 
 	/// Revenue lever.
 	column Lever
 		dataType: string
-		lineageTag: 55d93527-9855-41aa-ba9b-9a4aa53f13a4
+		lineageTag: fe6a77fe-3f69-4b85-9ddd-79b4388ce76e
 		summarizeBy: none
 		sourceColumn: Lever
 
@@ -17,7 +17,7 @@ table Levers
 		dataType: decimal
 		formatString: #,##0
 		isHidden
-		lineageTag: e4a68701-d204-4216-94fd-024829db37d5
+		lineageTag: 976dfb29-9775-4fac-ae2c-9deb69e16942
 		summarizeBy: none
 		sourceColumn: Uplift
 
@@ -26,7 +26,7 @@ table Levers
 	/// How the lever was sized.
 	column Basis
 		dataType: string
-		lineageTag: d3d7b198-badf-47b4-a4b2-91033b899d08
+		lineageTag: c8f5832d-29ed-4f96-b31f-8556d6b0c962
 		summarizeBy: none
 		sourceColumn: Basis
 
@@ -35,7 +35,7 @@ table Levers
 	/// Confidence in the sizing.
 	column Confidence
 		dataType: string
-		lineageTag: aed17ad9-75c6-499a-ae8d-20e0e76de115
+		lineageTag: e376e2be-453e-4d3a-8b25-bde08911cf1d
 		summarizeBy: none
 		sourceColumn: Confidence
 
@@ -47,7 +47,7 @@ table Levers
 		dataType: decimal
 		formatString: 0.0%
 		isHidden
-		lineageTag: 16fdac73-46b7-4c78-a0ae-021768817c49
+		lineageTag: 6a4ff737-281b-4e2c-8d1c-5450501c3370
 		summarizeBy: none
 		sourceColumn: Uplift % of Revenue
 
@@ -56,7 +56,7 @@ table Levers
 	/// Lever name with its confidence, for charts.
 	column 'Lever Label' = Levers[Lever] & " (" & LOWER ( Levers[Confidence] ) & ")"
 		dataType: string
-		lineageTag: 2d0c7ca6-13df-4f2d-a674-4106cd1cab32
+		lineageTag: 70f651c4-2347-49a4-8bf0-3196f75de250
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

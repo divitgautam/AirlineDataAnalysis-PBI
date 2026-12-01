@@ -1,12 +1,12 @@
 /// Departure airport dimension (role-playing copy of reference/airports.csv).
 table 'Origin Airport'
-	lineageTag: 58de2c05-20ec-4975-b52e-ed1498a1c89d
+	lineageTag: 5aa7c20e-c1db-4adf-bbc1-c3181a1ed53d
 
 	/// Three-letter airport code (key).
 	column IATA
 		isKey
 		dataType: string
-		lineageTag: 323e69f8-f887-401a-a45a-74b1e0cd2187
+		lineageTag: dbbed557-686b-4311-b3a9-3a463af3cd51
 		summarizeBy: none
 		sourceColumn: IATA
 
@@ -15,7 +15,7 @@ table 'Origin Airport'
 	/// Airport name.
 	column Airport
 		dataType: string
-		lineageTag: 9b782b42-71ee-45c0-a526-6ea408d9feb6
+		lineageTag: 53df12d1-7544-4fb7-9657-a8a31ae2856f
 		summarizeBy: none
 		sourceColumn: Airport
 
@@ -25,7 +25,7 @@ table 'Origin Airport'
 	column City
 		dataCategory: City
 		dataType: string
-		lineageTag: 66ddf023-7273-4e60-b17c-e82ae1bd5ab7
+		lineageTag: 7cb52bdf-1c8a-4c5f-8c18-9aec0d345463
 		summarizeBy: none
 		sourceColumn: City
 
@@ -35,7 +35,7 @@ table 'Origin Airport'
 	column State
 		dataCategory: StateOrProvince
 		dataType: string
-		lineageTag: 9a024b90-a7ee-4c97-8ddf-a514bde57cf0
+		lineageTag: 9976ede3-44a0-4f0b-aada-7ee050f111a5
 		summarizeBy: none
 		sourceColumn: State
 
@@ -45,7 +45,7 @@ table 'Origin Airport'
 	column Country
 		dataCategory: Country
 		dataType: string
-		lineageTag: 68d8f9a4-af0e-405a-aab5-76335ac19d62
+		lineageTag: 53afb62e-d528-4f94-9a11-eab0b651ce9a
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -54,7 +54,7 @@ table 'Origin Airport'
 	/// Region of India, or International.
 	column Region
 		dataType: string
-		lineageTag: 11b621dd-295e-41a9-a3d6-63b7919ad49e
+		lineageTag: 61729abc-de12-4bb3-b4d7-cdad507dab96
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -63,7 +63,7 @@ table 'Origin Airport'
 	/// Code and city, e.g. PNQ · Pune.
 	column 'Airport Label'
 		dataType: string
-		lineageTag: 8d73b252-a62e-49c6-be24-e5834d84d23a
+		lineageTag: 75f27a41-4678-4b87-9af0-eb2ec6a34e64
 		summarizeBy: none
 		sourceColumn: Airport Label
 

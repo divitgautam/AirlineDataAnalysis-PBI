@@ -59,8 +59,8 @@ facts = {
     "bt_err": f"{BT.model.sum() / BT.actual.sum() - 1:+.1%}", "bt_naive": f"{BT.naive_last3.sum() / BT.actual.sum() - 1:+.1%}",
     "findings": [
         ["1. Growth came from routes, volume and fares. ", f"Revenue {chg(Y25['revenue'], Y24['revenue'])} on passengers {chg(Y25['pax'], Y24['pax'])}: "
-         f"new routes {BR['new'] / dR:.0%} of the gain, more passengers {BR['volume'] / dR:.0%}, same-route fares {BR['price'] / dR:.0%}."],
-        ["2. Pune is the network. ", "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes make 80% of revenue."],
+         f"new routes {BR['new'] / dR:.0%} of the gain, passengers {BR['volume'] / dR:.0%}, fares {BR['price'] / dR:.0%}."],
+        ["2. Pune is the network. ", "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes earn 80%."],
         ["3. 53 star routes carry 40% of revenue. ", f"48 routes sit below the network on both load factor and RASK (19% of revenue), led by BLR-BOM and DEL-GOX."],
         ["4. RASK is on target. ", f"Rs {Y25['rask']:.3f} per seat-km in 2025, {chg(Y25['rask'], Y24['rask'])} vs last year; yield explains almost 90% of the gain."],
         ["5. International flies emptier. ", f"Load factor {Mk['lf']['International']:.0%} vs {Mk['lf']['Domestic']:.0%} domestic; its lower RASK is mostly longer stages."],
