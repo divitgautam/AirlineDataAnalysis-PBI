@@ -3,37 +3,37 @@ table _Measures
 	lineageTag: bbca1a5d-cdfc-4c57-af93-d4c0deaaa5cf
 
 	/// Number of flights.
-	measure 'Flights' = COUNTROWS ( Flights )
+	measure Flights = COUNTROWS ( Flights )
 		formatString: #,##0
 		displayFolder: 1 Volume
 		lineageTag: fd691332-6ae2-4bc1-a547-955018988a93
 
 	/// Passengers carried.
-	measure 'Passengers' = SUM ( Flights[PaxCount] )
+	measure Passengers = SUM ( Flights[PaxCount] )
 		formatString: #,##0
 		displayFolder: 1 Volume
 		lineageTag: 41831587-3546-490f-87d2-28b05ab89de4
 
 	/// Seats flown.
-	measure 'Seats' = SUM ( Flights[Capacity] )
+	measure Seats = SUM ( Flights[Capacity] )
 		formatString: #,##0
 		displayFolder: 1 Volume
 		lineageTag: 048d65ac-6f9e-4fa9-8ba3-2b0b689cd446
 
 	/// Revenue as recorded.
-	measure 'Revenue' = SUM ( Flights[Revenue] )
+	measure Revenue = SUM ( Flights[Revenue] )
 		formatString: ₹#,##0
 		displayFolder: 1 Volume
 		lineageTag: 57c9a33c-123b-40be-b3dd-33ac29da1021
 
 	/// Available seat-km: seats x distance (corrected).
-	measure 'ASK' = SUM ( Flights[ASK] )
+	measure ASK = SUM ( Flights[ASK] )
 		formatString: #,##0
 		displayFolder: 1 Volume
 		lineageTag: ff04919a-8f27-475b-83ec-07a8f6897dcd
 
 	/// Revenue passenger-km: passengers x distance (corrected).
-	measure 'RPK' = SUM ( Flights[RPK] )
+	measure RPK = SUM ( Flights[RPK] )
 		formatString: #,##0
 		displayFolder: 1 Volume
 		lineageTag: 3e91d09e-105a-4fed-b4e5-14e68983c888
@@ -87,7 +87,7 @@ table _Measures
 		lineageTag: ee81c2a8-ee92-4ecd-b127-c47fba857495
 
 	/// HEADLINE KPI. Revenue per available seat-km = Seat-km load factor x Yield per RPK.
-	measure 'RASK' = DIVIDE ( [Revenue], [ASK] )
+	measure RASK = DIVIDE ( [Revenue], [ASK] )
 		formatString: ₹0.000
 		displayFolder: 2 Efficiency
 		lineageTag: ec13eb77-a0ac-4f41-937c-8c34a1373061
@@ -103,12 +103,6 @@ table _Measures
 		formatString: 0.0%
 		displayFolder: 3 Network
 		lineageTag: 31556d92-50e5-4c1c-8011-39f1c1f9c009
-
-	/// Revenue of routes below the network on both load factor and RASK.
-	measure 'Review Route Revenue' = IF ( [Route Quadrant] = "Review route", [Revenue] )
-		formatString: ₹#,##0
-		displayFolder: 3 Network
-		lineageTag: 1e727d55-5e8e-4920-b61c-012802cef07d
 
 	/// Dense rank of a route by revenue within the selection.
 	measure 'Route Revenue Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( Flights[Route] ), [Revenue], , DESC, DENSE ) )
@@ -269,22 +263,97 @@ table _Measures
 		displayFolder: 5 KPI
 		lineageTag: 2666db93-6e85-4e7a-9eb7-11d749c0eec2
 
+	/// History rows of the forecast table (defaults: scenario A, Revenue).
+	measure 'Fcst Actual' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) RETURN DIVIDE ( CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), IF ( mt = "Revenue", 10000000, 1000 ) )
+		formatString: #,##0.0
+		displayFolder: 6 Forecast
+		lineageTag: e7b50d23-5c47-45ea-ba23-67e052230a5b
+
+	/// Forecast median.
+	measure 'Fcst P50' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P50] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
+		formatString: #,##0.0
+		displayFolder: 6 Forecast
+		lineageTag: 6e6d5688-26a0-44bd-8a08-93c700f46183
+
+	/// Low case.
+	measure 'Fcst P10' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P10] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
+		formatString: #,##0.0
+		displayFolder: 6 Forecast
+		lineageTag: f8c2dd2d-2b20-44cd-9cb1-d34d233822f8
+
+	/// High case.
+	measure 'Fcst P90' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P90] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
+		formatString: #,##0.0
+		displayFolder: 6 Forecast
+		lineageTag: d307ee7b-2960-4f46-a92d-5dda3cf38c0a
+
+	/// Full-year 2025 revenue: actual Jan-May + forecast median Jun-Dec.
+	measure 'F25 Revenue' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
+		formatString: ₹#,##0
+		displayFolder: 6 Forecast
+		lineageTag: 7b916794-92e3-466d-af24-88ebf8f46f32
+
+	/// Full-year 2025 revenue forecast as text, in crore.
+	measure 'F25 Revenue (Cr)' = "₹" & FORMAT ( DIVIDE ( [F25 Revenue], 10000000 ), "0.0" ) & " Cr"
+		displayFolder: 6 Forecast
+		lineageTag: ddd5a354-5a8d-4d01-b8b4-213c2a9b285a
+
+	/// 80% range of 2025 revenue.
+	measure 'F25 Revenue Range' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR lo = CALCULATE ( SUM ( 'Forecast 2025'[P10] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) VAR hi = CALCULATE ( SUM ( 'Forecast 2025'[P90] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) RETURN "₹" & FORMAT ( DIVIDE ( lo, 10000000 ), "0.0" ) & "–" & FORMAT ( DIVIDE ( hi, 10000000 ), "0.0" ) & " Cr"
+		displayFolder: 6 Forecast
+		lineageTag: 1e613cd7-b5e6-43ad-a3bb-ed4c56cacf60
+
+	/// 2025 revenue forecast vs 2024 actual.
+	measure 'F25 Revenue vs 2024 %' = VAR b = CALCULATE ( [Revenue], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Revenue] - b, b )
+		formatString: 0.0%
+		displayFolder: 6 Forecast
+		lineageTag: b4750968-6c1e-4485-9c17-ec35c5dc4333
+
+	/// Full-year 2025 passengers (median).
+	measure 'F25 Passengers' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Passengers 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
+		formatString: #,##0
+		displayFolder: 6 Forecast
+		lineageTag: 9de2f804-e5bc-45e7-8f3d-49f4b510c1b3
+
+	/// 2025 passenger forecast vs 2024 actual.
+	measure 'F25 Passengers vs 2024 %' = VAR b = CALCULATE ( [Passengers], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Passengers] - b, b )
+		formatString: 0.0%
+		displayFolder: 6 Forecast
+		lineageTag: 9e22f344-86f0-42f0-b154-c61285d1c42b
+
+	/// Annual revenue uplift, sized on Jun 2024-May 2025.
+	measure 'Lever Uplift' = SUM ( Levers[Uplift] )
+		formatString: ₹#,##0
+		displayFolder: 6 Forecast
+		lineageTag: bba33a1e-9c25-4a01-9ff0-17cd60ea0756
+
+	/// Lever uplift as a share of annual revenue.
+	measure 'Lever Uplift %' = SUM ( Levers[Uplift % of Revenue] )
+		formatString: 0.0%
+		displayFolder: 6 Forecast
+		lineageTag: 63b82ce0-0cb2-4be5-bc64-03fd2bc6f438
+
+	/// Revenue of routes below the network on both load factor and RASK.
+	measure 'Review Route Revenue' = IF ( [Route Quadrant] = "Review route", [Revenue] )
+		formatString: ₹#,##0
+		displayFolder: 3 Network
+		lineageTag: 1e727d55-5e8e-4920-b61c-012802cef07d
+
+	/// Total lever uplift per year, in crore.
+	measure 'Lever Uplift (Cr)' = "₹" & FORMAT ( DIVIDE ( [Lever Uplift], 10000000 ), "0.00" ) & " Cr"
+		displayFolder: 6 Forecast
+		lineageTag: 52f3b12b-dfe8-4521-99ff-c4fa3edf5280
+
+	/// Full-year 2025 passengers, in millions.
+	measure 'F25 Passengers (M)' = FORMAT ( DIVIDE ( [F25 Passengers], 1000000 ), "0.00" ) & " M"
+		displayFolder: 6 Forecast
+		lineageTag: 0c0c6361-df5b-43a0-858d-9fce6e50f79b
+
 	/// Revenue in crore, for charts and tables.
 	measure 'Revenue ₹ Cr' = DIVIDE ( [Revenue], 10000000 )
 		formatString: ₹#,##0.00 \C\r
 		displayFolder: 7 Display
 		lineageTag: fd4e8f5f-9a14-47a4-a21e-2d4431b590bc
-
-	/// Review-route revenue in crore.
-	measure 'Review Route Revenue ₹ Cr' = DIVIDE ( [Review Route Revenue], 10000000 )
-		formatString: ₹#,##0.00 \C\r
-		displayFolder: 7 Display
-		lineageTag: 5b95d090-b4d7-4431-ae01-40b11bad3451
-
-	/// Card line: load factor gap to the network, in points.
-	measure 'Δ LF vs Network' = VAR d = [LF vs Network (pp)] RETURN IF ( ISBLANK ( d ), BLANK (), FORMAT ( d, "+0.0;-0.0;0.0" ) & " pp vs network" )
-		displayFolder: 7 Display
-		lineageTag: 1f72ada7-1e14-421c-9224-8ec2315b5bcb
 
 	/// Passengers in thousands, for monthly charts.
 	measure 'Passengers (K)' = DIVIDE ( [Passengers], 1000 )
@@ -460,86 +529,6 @@ table _Measures
 		displayFolder: 7 Display
 		lineageTag: e48c657f-e0a7-4748-8a89-6de4ffe35beb
 
-	/// History rows of the forecast table (defaults: scenario A, Revenue).
-	measure 'Fcst Actual' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) RETURN DIVIDE ( CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), IF ( mt = "Revenue", 10000000, 1000 ) )
-		formatString: #,##0.0
-		displayFolder: 6 Forecast
-		lineageTag: e7b50d23-5c47-45ea-ba23-67e052230a5b
-
-	/// Forecast median.
-	measure 'Fcst P50' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P50] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
-		formatString: #,##0.0
-		displayFolder: 6 Forecast
-		lineageTag: 6e6d5688-26a0-44bd-8a08-93c700f46183
-
-	/// Low case.
-	measure 'Fcst P10' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P10] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
-		formatString: #,##0.0
-		displayFolder: 6 Forecast
-		lineageTag: f8c2dd2d-2b20-44cd-9cb1-d34d233822f8
-
-	/// High case.
-	measure 'Fcst P90' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P90] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
-		formatString: #,##0.0
-		displayFolder: 6 Forecast
-		lineageTag: d307ee7b-2960-4f46-a92d-5dda3cf38c0a
-
-	/// Full-year 2025 revenue: actual Jan-May + forecast median Jun-Dec.
-	measure 'F25 Revenue' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
-		formatString: ₹#,##0
-		displayFolder: 6 Forecast
-		lineageTag: 7b916794-92e3-466d-af24-88ebf8f46f32
-
-	/// Full-year 2025 revenue forecast as text, in crore.
-	measure 'F25 Revenue (Cr)' = "₹" & FORMAT ( DIVIDE ( [F25 Revenue], 10000000 ), "0.0" ) & " Cr"
-		displayFolder: 6 Forecast
-		lineageTag: ddd5a354-5a8d-4d01-b8b4-213c2a9b285a
-
-	/// 80% range of 2025 revenue.
-	measure 'F25 Revenue Range' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR lo = CALCULATE ( SUM ( 'Forecast 2025'[P10] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) VAR hi = CALCULATE ( SUM ( 'Forecast 2025'[P90] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) RETURN "₹" & FORMAT ( DIVIDE ( lo, 10000000 ), "0.0" ) & "–" & FORMAT ( DIVIDE ( hi, 10000000 ), "0.0" ) & " Cr"
-		displayFolder: 6 Forecast
-		lineageTag: 1e613cd7-b5e6-43ad-a3bb-ed4c56cacf60
-
-	/// 2025 revenue forecast vs 2024 actual.
-	measure 'F25 Revenue vs 2024 %' = VAR b = CALCULATE ( [Revenue], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Revenue] - b, b )
-		formatString: 0.0%
-		displayFolder: 6 Forecast
-		lineageTag: b4750968-6c1e-4485-9c17-ec35c5dc4333
-
-	/// Full-year 2025 passengers (median).
-	measure 'F25 Passengers' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Passengers 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
-		formatString: #,##0
-		displayFolder: 6 Forecast
-		lineageTag: 9de2f804-e5bc-45e7-8f3d-49f4b510c1b3
-
-	/// 2025 passenger forecast vs 2024 actual.
-	measure 'F25 Passengers vs 2024 %' = VAR b = CALCULATE ( [Passengers], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Passengers] - b, b )
-		formatString: 0.0%
-		displayFolder: 6 Forecast
-		lineageTag: 9e22f344-86f0-42f0-b154-c61285d1c42b
-
-	/// Annual revenue uplift, sized on Jun 2024-May 2025.
-	measure 'Lever Uplift' = SUM ( Levers[Uplift] )
-		formatString: ₹#,##0
-		displayFolder: 6 Forecast
-		lineageTag: bba33a1e-9c25-4a01-9ff0-17cd60ea0756
-
-	/// Lever uplift as a share of annual revenue.
-	measure 'Lever Uplift %' = SUM ( Levers[Uplift % of Revenue] )
-		formatString: 0.0%
-		displayFolder: 6 Forecast
-		lineageTag: 63b82ce0-0cb2-4be5-bc64-03fd2bc6f438
-
-	/// Total lever uplift per year, in crore.
-	measure 'Lever Uplift (Cr)' = "₹" & FORMAT ( DIVIDE ( [Lever Uplift], 10000000 ), "0.00" ) & " Cr"
-		displayFolder: 6 Forecast
-		lineageTag: 52f3b12b-dfe8-4521-99ff-c4fa3edf5280
-
-	/// Full-year 2025 passengers, in millions.
-	measure 'F25 Passengers (M)' = FORMAT ( DIVIDE ( [F25 Passengers], 1000000 ), "0.00" ) & " M"
-		displayFolder: 6 Forecast
-		lineageTag: 0c0c6361-df5b-43a0-858d-9fce6e50f79b
-
 	/// Annual lever uplift in crore, for the lever chart.
 	measure 'Lever Uplift ₹ Cr' = DIVIDE ( [Lever Uplift], 10000000 )
 		formatString: ₹#,##0.00 \C\r
@@ -585,6 +574,17 @@ table _Measures
 	measure 'Δ Range' = "80% of simulated outcomes"
 		displayFolder: 7 Display
 		lineageTag: 6c0f9457-b4ec-44b5-81f1-c270497bc9bd
+
+	/// Review-route revenue in crore.
+	measure 'Review Route Revenue ₹ Cr' = DIVIDE ( [Review Route Revenue], 10000000 )
+		formatString: ₹#,##0.00 \C\r
+		displayFolder: 7 Display
+		lineageTag: 5b95d090-b4d7-4431-ae01-40b11bad3451
+
+	/// Card line: load factor gap to the network, in points.
+	measure 'Δ LF vs Network' = VAR d = [LF vs Network (pp)] RETURN IF ( ISBLANK ( d ), BLANK (), FORMAT ( d, "+0.0;-0.0;0.0" ) & " pp vs network" )
+		displayFolder: 7 Display
+		lineageTag: 1f72ada7-1e14-421c-9224-8ec2315b5bcb
 
 	/// Page 1 headline: busiest departure city, its revenue share and the routes below the network.
 	measure 'Title Network' = VAR city = MAXX ( TOPN ( 1, VALUES ( 'Origin Airport'[City] ), [Revenue], DESC ), 'Origin Airport'[City] ) VAR share = DIVIDE ( CALCULATE ( [Revenue], 'Origin Airport'[City] = city ), [Revenue] ) RETURN city & " is the hub (" & FORMAT ( share, "0%" ) & " of revenue); " & [Underperforming Routes] & " routes trail the network"
@@ -657,8 +657,8 @@ table _Measures
 		lineageTag: a4924d7e-12be-4725-97d9-73f24744deb2
 
 	column Hidden
-		isAvailableInMdx: false
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: 4372d118-90c1-4244-916c-02501c12bd33
 		summarizeBy: none
 		isNameInferred
@@ -671,3 +671,4 @@ table _Measures
 		source = ROW ( "Hidden", BLANK () )
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS", "REMOVE_UNNECESSARY_COLUMNS"]}
+

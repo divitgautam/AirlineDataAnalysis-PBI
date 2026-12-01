@@ -4,14 +4,16 @@ table Scenario
 
 	/// Fare scenario (A: fares hold, B: fares settle).
 	column Scenario
-		isKey
 		dataType: string
+		isKey
 		lineageTag: 67322325-0954-419a-a170-8056f3966d6e
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Scenario]
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
 	partition Scenario = calculated
 		mode: import
 		source = DISTINCT ( SELECTCOLUMNS ( 'Forecast 2025', "Scenario", 'Forecast 2025'[Scenario] ) )
+

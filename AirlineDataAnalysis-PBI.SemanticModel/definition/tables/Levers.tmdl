@@ -13,10 +13,10 @@ table Levers
 
 	/// Annual revenue uplift in rupees.
 	column Uplift
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 976dfb29-9775-4fac-ae2c-9deb69e16942
 		summarizeBy: none
 		sourceColumn: Uplift
@@ -41,18 +41,6 @@ table Levers
 
 		annotation SummarizationSetBy = User
 
-	/// Uplift as a share of annual revenue.
-	column 'Uplift % of Revenue'
-		isAvailableInMdx: false
-		dataType: decimal
-		formatString: 0.0%
-		isHidden
-		lineageTag: 6a4ff737-281b-4e2c-8d1c-5450501c3370
-		summarizeBy: none
-		sourceColumn: Uplift % of Revenue
-
-		annotation SummarizationSetBy = User
-
 	/// Lever name with its confidence, for charts.
 	column 'Lever Label' = Levers[Lever] & " (" & LOWER ( Levers[Confidence] ) & ")"
 		dataType: string
@@ -60,6 +48,18 @@ table Levers
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+	/// Uplift as a share of annual revenue.
+	column 'Uplift % of Revenue'
+		dataType: decimal
+		isHidden
+		formatString: 0.0%
+		isAvailableInMdx: false
+		lineageTag: 6a4ff737-281b-4e2c-8d1c-5450501c3370
+		summarizeBy: none
+		sourceColumn: Uplift % of Revenue
+
+		annotation SummarizationSetBy = User
 
 	partition Levers = m
 		mode: import
@@ -76,3 +76,4 @@ table Levers
 	annotation PBI_ResultType = Table
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

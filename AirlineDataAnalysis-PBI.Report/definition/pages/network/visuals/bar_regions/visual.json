@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bar_regions",
   "position": {
     "x": 16,
@@ -11,7 +11,6 @@
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -30,25 +29,6 @@
               "queryRef": "Origin Airport.Region",
               "nativeQueryRef": "Region",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Revenue ₹ Cr"
-                }
-              },
-              "queryRef": "_Measures.Revenue ₹ Cr",
-              "nativeQueryRef": "Revenue ₹ Cr",
-              "displayName": "Revenue"
             }
           ]
         },
@@ -100,6 +80,25 @@
               "displayName": "RASK"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue ₹ Cr"
+                }
+              },
+              "queryRef": "_Measures.Revenue ₹ Cr",
+              "nativeQueryRef": "Revenue ₹ Cr",
+              "displayName": "Revenue"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -117,8 +116,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -302,7 +300,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
@@ -319,7 +318,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "filter": {
           "Version": 2,
           "From": [
@@ -362,7 +360,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       }
     ]
   }

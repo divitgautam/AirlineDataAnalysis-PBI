@@ -4,10 +4,10 @@ table 'Refresh Info'
 	lineageTag: 40c6aadc-6bdd-4ad6-a584-119c8dac4eb4
 
 	column Refreshed
-		isAvailableInMdx: false
 		dataType: dateTime
-		formatString: dd-mmm-yyyy
 		isHidden
+		formatString: dd-mmm-yyyy
+		isAvailableInMdx: false
 		lineageTag: 3cc38702-4e39-4a34-b25a-ff12db761cce
 		summarizeBy: none
 		isNameInferred
@@ -18,3 +18,4 @@ table 'Refresh Info'
 		source = ROW ( "Refreshed", NOW () )
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

@@ -4,8 +4,8 @@ table 'Destination Airport'
 
 	/// Three-letter airport code (key).
 	column IATA
-		isKey
 		dataType: string
+		isKey
 		lineageTag: 942caf16-d837-4413-8060-c6075b7a03ec
 		summarizeBy: none
 		sourceColumn: IATA
@@ -23,9 +23,9 @@ table 'Destination Airport'
 
 	/// City served.
 	column City
-		dataCategory: City
 		dataType: string
 		lineageTag: f3b2f6a1-9810-4437-b917-84a3a5928c24
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: City
 
@@ -33,9 +33,9 @@ table 'Destination Airport'
 
 	/// State or province.
 	column State
-		dataCategory: StateOrProvince
 		dataType: string
 		lineageTag: d8192385-488c-44cc-a938-2b793676f0aa
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: State
 
@@ -43,9 +43,9 @@ table 'Destination Airport'
 
 	/// Country.
 	column Country
-		dataCategory: Country
 		dataType: string
 		lineageTag: 24eb3cfa-c461-481d-a360-7c913c3ccaa6
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -80,3 +80,4 @@ table 'Destination Airport'
 				    Trimmed
 
 	annotation PBI_ResultType = Table
+

@@ -14,12 +14,13 @@ expression SourceFile = "D:\Wolf\PBI\AirlineDataAnalysis-PBI\Raw Data\Flight Dat
 
 /// Airport reference list (not loaded): feeds Flights and both airport tables.
 expression AirportsRef =
-			let
-			    Source = Csv.Document(File.Contents(ProjectFolder & "\reference\airports.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    Typed = Table.TransformColumnTypes(Promoted, {{"IATA", type text}, {"Airport", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Region", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
-			in
-			    Typed
+		let
+		    Source = Csv.Document(File.Contents(ProjectFolder & "\reference\airports.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Typed = Table.TransformColumnTypes(Promoted, {{"IATA", type text}, {"Airport", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Region", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
+		in
+		    Typed
 	lineageTag: 9fa0728c-7316-4c7d-ad01-11311c413010
 
 	annotation PBI_ResultType = Table
+

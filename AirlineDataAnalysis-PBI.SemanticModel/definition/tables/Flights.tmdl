@@ -13,9 +13,9 @@ table Flights
 		annotation SummarizationSetBy = User
 
 	column Origin
+		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		dataType: string
 		lineageTag: 0c86d1af-b4da-4827-a58f-7ec350f60411
 		summarizeBy: none
 		sourceColumn: Origin
@@ -23,9 +23,9 @@ table Flights
 		annotation SummarizationSetBy = User
 
 	column Destination
+		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		dataType: string
 		lineageTag: df013d49-a44d-48c6-8678-c2f6336e9f64
 		summarizeBy: none
 		sourceColumn: Destination
@@ -44,10 +44,10 @@ table Flights
 
 	/// Seats available on the flight.
 	column Capacity
-		isAvailableInMdx: false
 		dataType: int64
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: a6b61a31-3b83-4dd6-98d5-98b52f3bc4f5
 		summarizeBy: none
 		sourceColumn: Capacity
@@ -56,10 +56,10 @@ table Flights
 
 	/// Passengers carried.
 	column PaxCount
-		isAvailableInMdx: false
 		dataType: int64
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 21bdeb43-0697-4c07-99a9-89e12ade056d
 		summarizeBy: none
 		sourceColumn: PaxCount
@@ -68,10 +68,10 @@ table Flights
 
 	/// Revenue recorded for the flight (looks scaled; compare % changes).
 	column Revenue
-		isAvailableInMdx: false
 		dataType: int64
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 29055d14-b626-403c-9dff-b47825800147
 		summarizeBy: none
 		sourceColumn: Revenue
@@ -79,15 +79,17 @@ table Flights
 		annotation SummarizationSetBy = User
 
 	column 'Departure Date'
-		isHidden
-		isAvailableInMdx: false
 		dataType: dateTime
+		isHidden
 		formatString: dd-mmm-yyyy
+		isAvailableInMdx: false
 		lineageTag: 9fe2940b-3393-432a-9fa1-fa05179efe21
 		summarizeBy: none
 		sourceColumn: Departure Date
 
 		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	/// TRUE when the recorded distance was replaced by the great-circle distance.
 	column 'Distance Corrected'
@@ -127,10 +129,10 @@ table Flights
 		annotation SummarizationSetBy = User
 
 	column ASK
-		isAvailableInMdx: false
 		dataType: int64
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 6b525bf0-a3b9-44f8-b8c9-e21fb96acccb
 		summarizeBy: none
 		sourceColumn: ASK
@@ -138,10 +140,10 @@ table Flights
 		annotation SummarizationSetBy = User
 
 	column RPK
-		isAvailableInMdx: false
 		dataType: int64
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 134e11fc-3429-4bd2-9ec1-ad88fbb90b52
 		summarizeBy: none
 		sourceColumn: RPK
@@ -193,3 +195,4 @@ table Flights
 				    Cleaned
 
 	annotation PBI_ResultType = Table
+
