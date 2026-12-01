@@ -3,9 +3,9 @@ table Forecast
 	lineageTag: 9705fb65-5b77-4b37-8b83-0bea0b1d33c3
 
 	column Scenario
+		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		dataType: string
 		lineageTag: a24bf533-da91-428d-813c-aa8e5f9490fd
 		summarizeBy: none
 		sourceColumn: Scenario
@@ -21,6 +21,8 @@ table Forecast
 		sourceColumn: Month
 
 		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	/// Revenue or Passengers.
 	column Metric
@@ -42,10 +44,10 @@ table Forecast
 
 	/// Actual monthly value (history rows).
 	column Actual
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 49b86b1d-889e-447d-a68b-ddf9e545709d
 		summarizeBy: none
 		sourceColumn: Actual
@@ -54,10 +56,10 @@ table Forecast
 
 	/// Forecast low case (10th percentile).
 	column P10
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 327b2177-cec1-490b-8bd4-0299ae84e55f
 		summarizeBy: none
 		sourceColumn: P10
@@ -66,10 +68,10 @@ table Forecast
 
 	/// Forecast median.
 	column P50
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 4427fd8f-c636-4696-9bec-5296df5e9750
 		summarizeBy: none
 		sourceColumn: P50
@@ -78,10 +80,10 @@ table Forecast
 
 	/// Forecast high case (90th percentile).
 	column P90
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 1ee19915-7ec4-4725-b456-43a621ac31f8
 		summarizeBy: none
 		sourceColumn: P90
@@ -110,3 +112,4 @@ table Forecast
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

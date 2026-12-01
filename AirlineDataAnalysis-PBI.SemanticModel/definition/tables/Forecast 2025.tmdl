@@ -3,9 +3,9 @@ table 'Forecast 2025'
 	lineageTag: 80034124-ab05-4e3e-9db2-b460f6a4b04f
 
 	column Scenario
+		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		dataType: string
 		lineageTag: a575faab-7d3c-48b7-8691-0f4aaebbd63a
 		summarizeBy: none
 		sourceColumn: Scenario
@@ -23,10 +23,10 @@ table 'Forecast 2025'
 
 	/// Low case (10th percentile).
 	column P10
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: c961af71-d72d-422d-b657-740af933a6f8
 		summarizeBy: none
 		sourceColumn: P10
@@ -35,10 +35,10 @@ table 'Forecast 2025'
 
 	/// Median.
 	column P50
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 69c87ebf-e371-464c-ab24-aa8acf0c59cd
 		summarizeBy: none
 		sourceColumn: P50
@@ -47,10 +47,10 @@ table 'Forecast 2025'
 
 	/// High case (90th percentile).
 	column P90
-		isAvailableInMdx: false
 		dataType: decimal
-		formatString: #,##0
 		isHidden
+		formatString: #,##0
+		isAvailableInMdx: false
 		lineageTag: 75e7deb8-e50f-42a6-9aac-73bb4a41cb9e
 		summarizeBy: none
 		sourceColumn: P90
@@ -70,3 +70,4 @@ table 'Forecast 2025'
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

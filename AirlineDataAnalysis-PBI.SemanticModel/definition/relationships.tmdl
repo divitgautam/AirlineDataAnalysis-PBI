@@ -17,3 +17,4 @@ relationship Forecast_Scenario
 relationship Forecast2025_Scenario
 	fromColumn: 'Forecast 2025'.Scenario
 	toColumn: Scenario.Scenario
+

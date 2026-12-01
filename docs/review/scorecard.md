@@ -56,3 +56,20 @@ with the export, so criterion 8 rests on the 24 Nov tests; the interaction setti
 **To reach 10 again (one more export round):** page 2 panel `_build/build_report.py:176` ("Fares drove it" → growth came from new routes,
 volume and fares) and page 5 `txt_plan` `_build/build_report.py:305` (plan as tests: T1 fare test 10 weeks, T4 international, T2 promotion,
 T3 capacity pilot). Then re-run the interaction checks.
+
+## Re-score, 1 Dec 2026, round 4 (after commit 733da7c)
+
+**Evidence:** PDF `docs/dashboard/AirlineDataAnalysis-PBI.pdf` (10:04, after 733da7c at 10:01), pages re-rendered to `docs/dashboard/0*.png`;
+preflight PASSED incl. kit v1.4.2; Divit's Desktop screenshots, 1 Dec ~10:03: page 3 with Market = International (status "Watch" in
+amber, labels ₹0.112 / ₹0.116), drill-through to Route detail for PNQ-JED ("a star route"), hover on the page 1 top-routes bar, phone layout of page 1.
+
+| # | Criterion | Round 3 | Round 4 | Evidence |
+|---|---|---|---|---|
+| 1-7, 10 | (unchanged) | 1.0 each | 1.0 each | Page 5 headline now on one line: "2025 revenue ₹63.9 Cr; tested levers could add ₹2.95 Cr a year" (05_forecast_levers.png) |
+| 8 | Interaction, navigation, devices | 1.0 (not re-tested) | 0.75 | Slicer state, drill-through and phone cards work. **The route tooltip page does not show on a real hover**: the top-routes bar shows Power BI's default tooltip although `visualTooltip` (type ReportPage, section route_tip) is in visual.json and Desktop keeps it on save. It was never verified (24 Nov note: synthetic hover could not trigger it). The phone layout also leaves out the page headline (kit v1.4.2 drops `hdr_title` from phone layouts). |
+| 9 | Insight and action | 0.75 | 1.0 | Page 2 panel shows the revenue-bridge split; page 5 shows the levers as tests with MDE and weeks |
+| | Gates applied | none | none | No clipped text (the round 3 page 5 headline clip is fixed), misleading encodings or unreconciled numbers |
+| | **Total** | **9.75 / 10** | **9.75 / 10** | |
+
+**To reach 10:** make the report-page tooltip work (set it once by hand in Desktop on `bar_top_routes`, save, copy Desktop's JSON into
+`pbir_kit.add(..., tooltip_page=)`), and decide whether the phone layout should carry the headline.

@@ -65,14 +65,14 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Runway.json",
-          "path": "Runway.json",
-          "type": "CustomTheme"
-        },
-        {
           "name": "header_runway.svg",
           "path": "header_runway.svg",
           "type": "Image"
+        },
+        {
+          "name": "Runway.json",
+          "path": "Runway.json",
+          "type": "CustomTheme"
         }
       ]
     }
