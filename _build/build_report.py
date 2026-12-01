@@ -4,6 +4,7 @@ Run: python _build/build_report.py   (then "Apply external changes" in Power BI 
 v2 (Nov 2026, after the dashboard scorecard review): action titles, ₹ Cr / M units everywhere, change lines (▲▼) on every
 KPI card, no dual-axis charts (index chart instead), route tooltip + drillthrough pages, footer with source/refresh/caveat,
 page navigator, alt text on every visual."""
+import csv
 import json
 import sys
 from pathlib import Path
@@ -173,8 +174,9 @@ p.add("col_weekday", "clusteredColumnChart", x2, row3_y, round(c3), row3_h,
 p.textbox("txt_trends", x3, row3_y, round(c3), row3_h, "What this tells us (all flights)", [
     (f"{fx('pax_yoy')} ", "more passengers and "),
     (f"{fx('rev_yoy')} ", "more revenue in Jan to May 2025 than a year earlier."),
-    ("Fares drove it: ", f"the median fare jumped about {fx('fare_step', '35%')} in Nov 2024 and has held since."),
-    ("Load factor ", f"rose {fx('lf_yoy_pp')} pp to {fx('lf_2025')}, so higher fares did not empty the planes."),
+    ("Where it came from: ", f"new routes {fx('growth_new')} of the revenue gain, more passengers {fx('growth_pax')}, "
+                             f"same-route fares {fx('growth_fare')} (revenue bridge)."),
+    ("Fares ", f"stepped up about {fx('fare_step', '35%')} in Nov 2024 and load factor still rose {fx('lf_yoy_pp')} pp to {fx('lf_2025')}."),
     ("Action: ", "schedule by route and month (July–October is the soft season), not by day of week."),
 ])
 p.footer(FOOTER)
@@ -269,7 +271,7 @@ def default_slicer(pg, name, t, c, label, x, w, value):
 
 
 p = Page("forecast", "5 Forecast")
-p.header("2025 revenue heads for ₹63.9 Cr; levers add ₹2.95 Cr a year",
+p.header("2025 revenue heads for ₹63.9 Cr; tested levers could add ₹2.95 Cr a year",
          "Passengers: trend + seasonality, backtested  |  Fares: two scenarios after the Nov 2024 step  |  Median with 80% range", title_measure=mea("Title Forecast"), title_w=702)
 default_slicer(p, "slc_scenario", "Scenario", "Scenario", "Fare scenario", 790, 280, "A · Fares hold (post-Nov 2024 level)")
 default_slicer(p, "slc_metric", "Forecast", "Metric", "Chart metric", 1086, 178, "Revenue")
@@ -302,12 +304,14 @@ p.add("bar_levers", "clusteredBarChart", M, row3_y, lw, row3_h,
       objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(AMBER)}}],
                "valueAxis": [{"properties": {"show": L(False)}}]},
       sort=[(mea("Lever Uplift ₹ Cr"), "Descending")])
-p.textbox("txt_plan", M + lw + G, row3_y, W - 2 * M - lw - G, row3_h, "Recommended plan (₹2.95 Cr a year, 4.6–4.9% of 2025 revenue)", [
-    ("1. ", "Move capacity off the 12 weakest review routes: +₹1.42 Cr."),
-    ("2. ", "Raise fares 5% on 35 full, low-RASK routes: +₹0.74 Cr."),
-    ("3. ", "Lift international load factor from 50% to 54%: +₹0.47 Cr."),
-    ("4. ", "Fill seats on 33 high-RASK routes to the network average: +₹0.32 Cr."),
-    ("Caveat: ", "figures look scaled; decide on the % effects. Re-run notebooks 03 and 04, then refresh, to update."),
+# tests come from notebook 06 (recommendation_tests.csv): rank, rec, mde, weeks
+T = {r["rec"].split(" ")[0]: r for r in csv.DictReader(open(OUT / "recommendation_tests.csv", encoding="utf-8"))}
+p.textbox("txt_plan", M + lw + G, row3_y, W - 2 * M - lw - G, row3_h, "Test before rolling out (levers are illustrative)", [
+    ("1. Fare +5% ", f"on 35 full, low-RASK routes: detects {T['T1']['mde']} revenue per seat in {T['T1']['weeks']} weeks (+₹0.74 Cr if it holds)."),
+    ("2. International push: ", f"{T['T4']['mde']} load factor in {T['T4']['weeks']} weeks (+₹0.47 Cr)."),
+    ("3. 10% promotion ", f"on 33 fill-seats routes: {T['T2']['mde']} load factor in {T['T2']['weeks']} weeks (+₹0.32 Cr)."),
+    ("4. Capacity pilot ", f"on the 12 weakest routes: {T['T3']['weeks']}-week go/no-go (+₹1.42 Cr if it holds)."),
+    ("How: ", "randomise departures on alternate days; confirm a win on whole routes before rollout."),
 ])
 p.footer(FOOTER)
 pages.append(p)

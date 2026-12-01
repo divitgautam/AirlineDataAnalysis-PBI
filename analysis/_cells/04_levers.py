@@ -56,6 +56,7 @@ facts = {
     "lf_2025": f"{Y25['lf']:.1%}", "rask_2025": f"Rs {Y25['rask']:.3f}", "rask_yoy": chg(Y25["rask"], Y24["rask"]),
     "rask_status": "on target" if Y25["rask"] >= Y24["rask"] * 1.05 else "below target",
     "f25_a": f"Rs {fa.p50 / 1e7:.1f} Cr", "f25_b": f"Rs {fb.p50 / 1e7:.1f} Cr",
+    "growth_new": f"{BR['new'] / dR:.0%}", "growth_pax": f"{BR['volume'] / dR:.0%}", "growth_fare": f"{BR['price'] / dR:.0%}",
     "bt_err": f"{BT.model.sum() / BT.actual.sum() - 1:+.1%}", "bt_naive": f"{BT.naive_last3.sum() / BT.actual.sum() - 1:+.1%}",
     "findings": [
         ["1. Growth came from routes, volume and fares. ", f"Revenue {chg(Y25['revenue'], Y24['revenue'])} on passengers {chg(Y25['pax'], Y24['pax'])}: "

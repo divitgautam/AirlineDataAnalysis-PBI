@@ -539,7 +539,7 @@ TITLE_MEASURES = [
      f"RETURN IF ( NOT ISBLANK ( one ), one & \" earns \" & FORMAT ( [RASK], \"{RUPEE}0.000\" ) & \" per seat-km on \" & FORMAT ( [Avg Stage Length Km], \"#,##0\", \"en-US\" ) & \" km stages\", "
      f"\"International earns \" & FORMAT ( i, \"{RUPEE}0.000\" ) & \" per seat-km vs \" & FORMAT ( d, \"{RUPEE}0.000\" ) & \" domestic\" )",
      "Market table title: RASK gap between international and domestic."),
-    ("Title Forecast", '"2025 revenue heads for " & [F25 Revenue (Cr)] & "; levers add " & [Lever Uplift (Cr)] & " a year"',
+    ("Title Forecast", '"2025 revenue heads for " & [F25 Revenue (Cr)] & "; tested levers could add " & [Lever Uplift (Cr)] & " a year"',
      "Page 5 headline: 2025 revenue for the selected fare scenario and the lever total."),
     ("Title Route Detail",
      "VAR q = [Route Quadrant] RETURN \"Route detail: \" & [Selected Route] & IF ( HASONEVALUE ( Flights[Route] ), \", \" & "
