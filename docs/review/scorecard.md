@@ -89,3 +89,5 @@ page rendering itself still needs one real-mouse hover.
 | 8 | Interaction, navigation, devices | 0.75 | 1.0 (pending one real hover) | Report-page tooltip now recognised by Desktop on all three route visuals; drill-through, slicer state and phone cards verified in round 4. Phone layout still omits the page headline (kit v1.4.3 design; the subtitle band remains) |
 | | Gates applied | none | none | |
 | | **Total** | **9.75 / 10** | **10 / 10, provided the real hover shows the Route tooltip page; otherwise 9.75** | |
+
+**Confirmed 1 Dec 2026:** Divit hovered a route on page 1 with a real mouse and the Route tooltip page appeared. Round 5 total: **10 / 10**, gates none.
