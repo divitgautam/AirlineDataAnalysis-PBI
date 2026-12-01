@@ -3,7 +3,7 @@ Usage: import pbir_kit as k; k.init(report_folder); build Page objects; k.finish
 import json, os, shutil, sys
 from pathlib import Path
 
-KIT_VERSION = "1.4.2"   # project copies keep this stamp so preflight can spot drift from the toolkit
+KIT_VERSION = "1.4.3"   # project copies keep this stamp so preflight can spot drift from the toolkit
 
 REPORT = DEF = PAGES = None
 
@@ -141,7 +141,8 @@ class Page:
         if alt:   # screen-reader text (accessibility)
             vco.setdefault("general", []).append({"properties": {"altText": L(alt[:250])}})
         if tooltip_page:
-            vco["visualTooltip"] = [{"properties": {"show": L(True), "type": L("ReportPage"), "section": L(tooltip_page),
+            # Desktop's value for "Type: Report page" is 'Canvas'; 'ReportPage' is ignored and the default tooltip shows (Airline, 1 Dec 2026)
+            vco["visualTooltip"] = [{"properties": {"show": L(True), "type": L("Canvas"), "section": L(tooltip_page),
                                                     "showChartSpecificTooltips": L(False)}}]
         if vco:
             vis["visualContainerObjects"] = vco

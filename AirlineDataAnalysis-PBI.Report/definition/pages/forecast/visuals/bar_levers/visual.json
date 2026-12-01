@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "bar_levers",
   "position": {
     "x": 16,
@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -32,25 +33,6 @@
             }
           ]
         },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Lever Uplift %"
-                }
-              },
-              "queryRef": "_Measures.Lever Uplift %",
-              "nativeQueryRef": "Lever Uplift %",
-              "displayName": "% of revenue"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -67,6 +49,25 @@
               "queryRef": "_Measures.Lever Uplift ₹ Cr",
               "nativeQueryRef": "Lever Uplift ₹ Cr",
               "displayName": "Revenue uplift per year"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lever Uplift %"
+                }
+              },
+              "queryRef": "_Measures.Lever Uplift %",
+              "nativeQueryRef": "Lever Uplift %",
+              "displayName": "% of revenue"
             }
           ]
         }
@@ -86,7 +87,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -251,7 +253,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

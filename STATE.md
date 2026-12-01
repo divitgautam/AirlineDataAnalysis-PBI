@@ -4,9 +4,9 @@
 **Writer:** Claude / session local_409d4e37 "airline-revisit" (until the export is scored and pushed)
 **Score / gates:** 9.75 / 10 after gates (none) on the round 4 export - evidence: docs/review/scorecard.md, section 'round 4'
 **Preflight:** PASSED incl. kit check - evidence: `python D:\Wolf\PBI\powerbi-modelling-mcp\toolkit\preflight.py D:\Wolf\PBI\AirlineDataAnalysis-PBI` (1 Dec, after regeneration)
-**Toolkit:** powerbi-modelling-mcp v1.4.2 (kit copy stamp: 1.4.2; `cmp` identical to toolkit/pbir_kit.py)
+**Toolkit:** powerbi-modelling-mcp v1.4.3 (kit copy stamp: 1.4.3; `cmp` identical; tooltip type 'Canvas' fix, toolkit commit 4e06a8e)
 **Approved by Divit:** continue the Airline revisit in this session ("Yes, continue there", relayed 1 Dec); push NOT yet approved
 **Open:**
 1. Claude: optional round 3 - page 2 panel (build_report.py:176) and page 5 plan as tests (:305); then push after Divit's yes (-)
-**Next step:** Divit decides: fix the route tooltip page (one Desktop step) or push at 9.75.
+**Next step:** Divit: export round 5 (Refresh, Ctrl+S, Ctrl+0, PDF) + hover a route on page 1 for the Route tooltip page; then re-score, ask to push.
 **Links:** repo https://github.com/divitgautam/AirlineDataAnalysis-PBI · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project
