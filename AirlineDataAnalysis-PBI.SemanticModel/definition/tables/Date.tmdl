@@ -1,6 +1,6 @@
 /// Calendar from 1 Jan 2024 to the last flight date (31 May 2025); marked date table.
 table Date
-	lineageTag: d77bef00-3b71-4412-82e2-76c9706a3f7d
+	lineageTag: c7ef25c9-9a85-47c9-9b73-e6d8e891d908
 	dataCategory: Time
 
 	/// Calendar date (key).
@@ -8,7 +8,7 @@ table Date
 		dataType: dateTime
 		isKey
 		formatString: dd-mmm-yyyy
-		lineageTag: 9ee060e7-a2ee-4f25-ba91-c074f1518253
+		lineageTag: 17c790c3-09b5-4e90-8d1d-0e401282bb55
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
@@ -17,7 +17,7 @@ table Date
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: 11b6f7a5-e2a8-4899-afc3-5e98222293b7
+		lineageTag: 0edd0c72-f503-4ec9-bbf5-da73a4af06ca
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year]
@@ -25,7 +25,7 @@ table Date
 	/// Calendar quarter, Q1-Q4.
 	column Quarter
 		dataType: string
-		lineageTag: 5789c48b-32d1-480a-9f66-05afb2168101
+		lineageTag: 16687673-8684-4b94-930f-a5472e060dbf
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Quarter]
@@ -34,7 +34,7 @@ table Date
 	column 'Month No'
 		dataType: int64
 		formatString: 0
-		lineageTag: 4ffe593d-4276-4b16-888d-8db7468fca88
+		lineageTag: 5dee7cf0-4850-49cf-9a59-a7aeecdd6a16
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month No]
@@ -43,7 +43,7 @@ table Date
 	column Month
 		dataType: string
 		sortByColumn: 'Month No'
-		lineageTag: e0584e10-4243-44f1-9e91-d77d064992f5
+		lineageTag: 9348e8d0-a07b-49ea-9369-e63389282dc8
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month]
@@ -52,7 +52,7 @@ table Date
 	column 'Month Start'
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: 5db15cf6-79aa-4a6c-afe9-756997cb03ea
+		lineageTag: d7ca4e21-3316-40cb-9e94-c257655eb0c3
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Start]
@@ -61,7 +61,7 @@ table Date
 	column 'Year Month'
 		dataType: string
 		sortByColumn: 'Year Month Key'
-		lineageTag: a8e0ec9f-afcc-4a43-a0e5-dbca1c939b08
+		lineageTag: fa656083-e015-412d-821f-8ab0da88db82
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month]
@@ -71,7 +71,7 @@ table Date
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 1def44ed-a709-4846-a64f-8f73b42ff9f1
+		lineageTag: c26956f1-0b0a-40a1-acec-9895e95e4dab
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month Key]
@@ -80,7 +80,7 @@ table Date
 	column 'Weekday No'
 		dataType: int64
 		formatString: 0
-		lineageTag: 731cd3db-ba67-497e-ba68-cd9a1e0e71de
+		lineageTag: c5a9549c-a5c0-4661-81f5-a3fcfb8bc2b2
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Weekday No]
@@ -89,7 +89,7 @@ table Date
 	column Weekday
 		dataType: string
 		sortByColumn: 'Weekday No'
-		lineageTag: d3fbd958-083b-42a6-8059-0db530144056
+		lineageTag: ec4b63e7-732d-4354-b9dc-033cf1533f60
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Weekday]

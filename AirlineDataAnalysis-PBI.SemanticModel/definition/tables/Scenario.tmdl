@@ -1,12 +1,12 @@
 /// Shared scenario list so one slicer filters both forecast tables.
 table Scenario
-	lineageTag: 9abafe8b-6438-446d-baed-68e24e3a6698
+	lineageTag: 70472186-cd3f-422d-aef4-5a03bf9e08c3
 
 	/// Fare scenario (A: fares hold, B: fares settle).
 	column Scenario
 		isKey
 		dataType: string
-		lineageTag: da75b375-a394-4148-8d57-cd4aa21c6c47
+		lineageTag: 705aeda4-1eb2-4066-95cd-1730177292b4
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Scenario]

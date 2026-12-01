@@ -8,5 +8,5 @@
 **Approved by Divit:** continue the Airline revisit in this session ("Yes, continue there", relayed 1 Dec); push NOT yet approved
 **Open:**
 1. Claude: optional round 3 - page 2 panel (build_report.py:176) and page 5 plan as tests (:305); then push after Divit's yes (-)
-**Next step:** Divit: export round 3 (Refresh, Ctrl+S, Ctrl+0, PDF + interaction checks); then re-score and ask to push.
+**Next step:** Divit: export round 4 (page 5 headline was clipped in round 3, fixed in the generator) + interaction checks; then re-score, ask to push.
 **Links:** repo https://github.com/divitgautam/AirlineDataAnalysis-PBI · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project

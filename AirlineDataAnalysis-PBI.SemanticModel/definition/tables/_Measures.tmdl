@@ -1,665 +1,665 @@
 /// Central home for report measures
 table _Measures
-	lineageTag: 84b3bd20-80c6-4358-aff4-4b459a0dadf1
+	lineageTag: 16291994-f708-4b49-8e50-3e5f3e4187ae
 
 	/// Number of flights.
 	measure 'Flights' = COUNTROWS ( Flights )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 29ab2900-2488-42ec-a6c4-8453c23894f8
+		lineageTag: 0f362115-dcc8-499b-b4f3-8c2870f6bba0
 
 	/// Passengers carried.
 	measure 'Passengers' = SUM ( Flights[PaxCount] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 3c7e07e7-afc9-4dc3-8569-6b3c26705b45
+		lineageTag: d5f2c278-40a8-4025-83e9-d97de0bf3c1c
 
 	/// Seats flown.
 	measure 'Seats' = SUM ( Flights[Capacity] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 8f304a6e-c98b-45ad-9bbf-d189b069030f
+		lineageTag: 7dd9d67a-647e-498f-9719-b47e60cd06ba
 
 	/// Revenue as recorded.
 	measure 'Revenue' = SUM ( Flights[Revenue] )
 		formatString: ₹#,##0
 		displayFolder: 1 Volume
-		lineageTag: 31ff114f-f451-43b2-98fa-a63341fd942c
+		lineageTag: 96fe8f95-3a1c-4c05-ab02-d576624b24d6
 
 	/// Available seat-km: seats x distance (corrected).
 	measure 'ASK' = SUM ( Flights[ASK] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 27ccbed8-a959-4595-a698-4fb96c186b27
+		lineageTag: b015db46-03f0-4d62-8515-2b76a3ea0d12
 
 	/// Revenue passenger-km: passengers x distance (corrected).
 	measure 'RPK' = SUM ( Flights[RPK] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 43e7d95a-2a6e-4350-a6cf-68d2167d91fd
+		lineageTag: b2a64a8b-a26f-4591-9c40-1c4e20a64407
 
 	/// Distinct origin-destination routes.
 	measure 'Routes Served' = DISTINCTCOUNT ( Flights[Route] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: c58d89ef-ac75-4f48-b6e5-e78c00c3c6b0
+		lineageTag: 58913969-28ed-4318-8be7-86f6bd02bab1
 
 	/// Distinct departure airports.
 	measure 'Airports Served' = DISTINCTCOUNT ( Flights[Origin] )
 		formatString: #,##0
 		displayFolder: 1 Volume
-		lineageTag: 1961e855-6acb-4676-9320-62a3fae314d9
+		lineageTag: 652faf8d-907f-4d2a-9cf3-3fb73ce29a0b
 
 	/// Passengers / seats.
 	measure 'Load Factor %' = DIVIDE ( [Passengers], [Seats] )
 		formatString: 0.0%
 		displayFolder: 2 Efficiency
-		lineageTag: c68698d7-3d74-46b2-a962-be3350f2bd36
+		lineageTag: 43a69c1c-771a-4ad8-b6ab-25a37a044ca9
 
 	/// RPK / ASK: load factor weighted by distance.
 	measure 'Seat-km Load Factor %' = DIVIDE ( [RPK], [ASK] )
 		formatString: 0.0%
 		displayFolder: 2 Efficiency
-		lineageTag: 565ce370-8331-478e-9f3a-bc100a75cb2b
+		lineageTag: c7ede414-690f-4c83-a3c2-968d0be51158
 
 	/// Revenue per passenger.
 	measure 'Avg Fare' = DIVIDE ( [Revenue], [Passengers] )
 		formatString: ₹#,##0
 		displayFolder: 2 Efficiency
-		lineageTag: 5e851435-6e82-443b-a17d-777b05e4d298
+		lineageTag: 7e2d3140-b23e-44b6-a9a5-8a4d38965438
 
 	/// Revenue per flight.
 	measure 'Revenue per Flight' = DIVIDE ( [Revenue], [Flights] )
 		formatString: ₹#,##0
 		displayFolder: 2 Efficiency
-		lineageTag: 50838d1e-bf9b-4f0f-a6c8-66f987880c13
+		lineageTag: e8b11b0f-c306-408b-a45d-8929221449b1
 
 	/// Passengers / flights.
 	measure 'Avg Passengers per Flight' = DIVIDE ( [Passengers], [Flights] )
 		formatString: #,##0.0
 		displayFolder: 2 Efficiency
-		lineageTag: c7d61283-d806-4281-a362-2c5700bb99f2
+		lineageTag: 78d10d07-f832-47c4-9dd9-4dc684860ea1
 
 	/// Revenue per revenue passenger-km.
 	measure 'Yield per RPK' = DIVIDE ( [Revenue], [RPK] )
 		formatString: ₹0.000
 		displayFolder: 2 Efficiency
-		lineageTag: bcef9454-067e-4d15-9d01-35b6745e4d95
+		lineageTag: 336d6edb-fda8-4eea-912a-a6867a779121
 
 	/// HEADLINE KPI. Revenue per available seat-km = Seat-km load factor x Yield per RPK.
 	measure 'RASK' = DIVIDE ( [Revenue], [ASK] )
 		formatString: ₹0.000
 		displayFolder: 2 Efficiency
-		lineageTag: 69e14c37-ebdd-412f-89a9-0a1f769b1ed6
+		lineageTag: 9cfecb2a-64e8-44be-a593-1fdcf3e419fa
 
 	/// Average distance per seat flown.
 	measure 'Avg Stage Length Km' = DIVIDE ( [ASK], [Seats] )
 		formatString: #,##0
 		displayFolder: 2 Efficiency
-		lineageTag: c2a17aa8-c5d8-43c6-84d1-ef6d73268514
+		lineageTag: 321a90d9-6d61-4d61-b4b5-e6d5cec56980
 
 	/// Share of the revenue in the current selection (works for routes, airports and markets).
 	measure 'Revenue Share %' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
 		formatString: 0.0%
 		displayFolder: 3 Network
-		lineageTag: 73cfc6ae-42ae-4e60-a9cd-a805473b4e00
+		lineageTag: be662e3f-2687-41ac-9ef0-8989986fbdba
 
 	/// Revenue of routes below the network on both load factor and RASK.
 	measure 'Review Route Revenue' = IF ( [Route Quadrant] = "Review route", [Revenue] )
 		formatString: ₹#,##0
 		displayFolder: 3 Network
-		lineageTag: 1a7d3548-c6ef-49d3-a3e5-e4871dd0e292
+		lineageTag: 9985eec7-7fd5-42b4-8dfd-01b9a9103716
 
 	/// Dense rank of a route by revenue within the selection.
 	measure 'Route Revenue Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( Flights[Route] ), [Revenue], , DESC, DENSE ) )
 		formatString: 0
 		displayFolder: 3 Network
-		lineageTag: 680403e0-d623-4779-be31-a96e09792aad
+		lineageTag: 4324352e-70d5-4139-9d3f-acbb556ee827
 
 	/// Whole-network benchmark: ignores route filters, keeps market/year/date slicers.
 	measure 'Network Load Factor %' = CALCULATE ( [Load Factor %], REMOVEFILTERS ( Flights[Route] ) )
 		formatString: 0.0%
 		displayFolder: 3 Network
-		lineageTag: 45a3f371-fe87-4755-bd2d-2b766c904604
+		lineageTag: af46fc34-c7d7-4424-93d9-9d9da1a4b549
 
 	/// Whole-network benchmark: ignores route filters, keeps market/year/date slicers.
 	measure 'Network RASK' = CALCULATE ( [RASK], REMOVEFILTERS ( Flights[Route] ) )
 		formatString: ₹0.000
 		displayFolder: 3 Network
-		lineageTag: b8e0e4a1-cc6e-41bf-8b83-34070d54ee95
+		lineageTag: 5ea4d835-9d30-4f0d-a7d5-6e5ac507b709
 
 	/// Load factor minus the network load factor, in percentage points.
 	measure 'LF vs Network (pp)' = IF ( NOT ISBLANK ( [Flights] ), ( [Load Factor %] - [Network Load Factor %] ) * 100 )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: 3 Network
-		lineageTag: 6e7bf474-9f7e-4ce9-bbf0-ed56da897afb
+		lineageTag: 57c46625-66eb-42d3-9a84-61722eb849cf
 
 	/// Route position vs network: load factor and RASK above or below the network average.
 	measure 'Route Quadrant' = VAR lf = [Load Factor %] VAR r = [RASK] VAR nlf = [Network Load Factor %] VAR nr = [Network RASK] RETURN IF ( NOT ISBLANK ( [Flights] ), SWITCH ( TRUE (), lf >= nlf && r >= nr, "Star", lf < nlf && r >= nr, "Fill seats", lf >= nlf && r < nr, "Raise yield", "Review route" ) )
 		displayFolder: 3 Network
-		lineageTag: 5d2de86f-38e5-472d-8c00-ee9c9dfe6c5c
+		lineageTag: 7f2ea58b-b5d1-4b16-9c4d-eb9737ae5ccc
 
 	/// Routes below the network on both load factor and RASK.
 	measure 'Underperforming Routes' = COUNTROWS ( FILTER ( ALLSELECTED ( Flights[Route] ), NOT ISBLANK ( [Flights] ) && [Load Factor %] < [Network Load Factor %] && [RASK] < [Network RASK] ) )
 		formatString: #,##0
 		displayFolder: 3 Network
-		lineageTag: 5490c294-e7df-498a-a6e9-75cd15e2ef0b
+		lineageTag: aa708d0a-f242-4ece-8746-f54275b893dd
 
 	/// Flights whose recorded distance was replaced by the great-circle distance.
 	measure 'Distance-Corrected Flights' = CALCULATE ( [Flights], Flights[Distance Corrected] = TRUE () )
 		formatString: #,##0
 		displayFolder: 3 Network
-		lineageTag: 491b550a-b5f2-4083-820a-260a3a2ed477
+		lineageTag: 66fe7c67-0ac1-41e8-a71c-dc9d02636235
 
 	/// Flights with fare per passenger above 3x the route median.
 	measure 'Fare Outlier Flights' = CALCULATE ( [Flights], Flights[Fare Outlier] = TRUE () )
 		formatString: #,##0
 		displayFolder: 3 Network
-		lineageTag: e3a02b48-f7a6-42ba-9a8a-498828a8f389
+		lineageTag: 41f571a4-aa7d-47dc-bc01-70a82df90072
 
 	/// Revenue for the same period last year.
 	measure 'Revenue PY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: ₹#,##0
 		displayFolder: 4 Trends
-		lineageTag: 27a4add4-32c2-402b-afd3-4aa6d096231a
+		lineageTag: 087b26b4-73b7-40b1-b1cd-f88d3a78943b
 
 	/// Revenue change vs the same period last year.
 	measure 'Revenue YoY %' = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
 		formatString: 0.0%
 		displayFolder: 4 Trends
-		lineageTag: 905d45f4-506e-4fa0-9792-5ffd63c7212f
+		lineageTag: 107e94dd-5aee-442a-9409-325ced6ff9c0
 
 	/// Passengers for the same period last year.
 	measure 'Passengers PY' = CALCULATE ( [Passengers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: #,##0
 		displayFolder: 4 Trends
-		lineageTag: 6eca6ba7-f15f-4bd0-a4f8-c55ebcae1b9e
+		lineageTag: df891463-d2cd-4b10-a5ab-88a7c1b453ed
 
 	/// Passenger change vs the same period last year.
 	measure 'Passengers YoY %' = DIVIDE ( [Passengers] - [Passengers PY], [Passengers PY] )
 		formatString: 0.0%
 		displayFolder: 4 Trends
-		lineageTag: 6686f5bd-678c-4a1c-95e0-4eac1cc75d9b
+		lineageTag: 2e67bfa3-563d-44f3-8519-15ce593f1803
 
 	/// Flights for the same period last year.
 	measure 'Flights PY' = CALCULATE ( [Flights], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: #,##0
 		displayFolder: 4 Trends
-		lineageTag: de73da37-e6e6-4524-8762-9c82782de9a5
+		lineageTag: e3304912-bfcb-42db-aeb1-4774ad3b40f2
 
 	/// Flight change vs the same period last year.
 	measure 'Flights YoY %' = DIVIDE ( [Flights] - [Flights PY], [Flights PY] )
 		formatString: 0.0%
 		displayFolder: 4 Trends
-		lineageTag: df119607-51b8-47c2-9712-bbe1959a21b9
+		lineageTag: 8ab6033c-d086-4142-96a1-e544bab320d0
 
 	/// Load factor for the same period last year.
 	measure 'Load Factor PY' = CALCULATE ( [Load Factor %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: 0.0%
 		displayFolder: 4 Trends
-		lineageTag: 1a234839-b24a-43e3-974d-e9d035e29464
+		lineageTag: ba5a274e-2018-46c2-8d08-4256500751de
 
 	/// Load factor change vs last year, in points.
 	measure 'Load Factor YoY (pp)' = IF ( NOT ISBLANK ( [Load Factor PY] ), ( [Load Factor %] - [Load Factor PY] ) * 100 )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: 4 Trends
-		lineageTag: 0231f4b6-601d-4508-aa86-fb02f982286f
+		lineageTag: 4066633a-bdd4-488a-a65f-8b43e4a7e565
 
 	/// Average fare for the same period last year.
 	measure 'Avg Fare PY' = CALCULATE ( [Avg Fare], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: ₹#,##0
 		displayFolder: 4 Trends
-		lineageTag: a3a10dec-2db5-4e9c-9852-8000811cec7e
+		lineageTag: 996f7ac8-1abd-404f-bd6b-ae3cf9bfd6a6
 
 	/// Average fare change vs the same period last year.
 	measure 'Avg Fare YoY %' = DIVIDE ( [Avg Fare] - [Avg Fare PY], [Avg Fare PY] )
 		formatString: 0.0%
 		displayFolder: 4 Trends
-		lineageTag: 1ee8ca9f-80c4-4a2c-a127-271483393c4d
+		lineageTag: 88c10713-9ca6-438e-962d-6e5d62193e30
 
 	/// RASK for the same period last year.
 	measure 'RASK PY' = CALCULATE ( [RASK], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: ₹0.000
 		displayFolder: 5 KPI
-		lineageTag: 1ae22195-74d2-4eb1-9ac9-83cb80daafd4
+		lineageTag: 6b4dd55e-c4fd-4d95-9d9b-24c685ac9932
 
 	/// RASK change vs the same period last year.
 	measure 'RASK YoY %' = DIVIDE ( [RASK] - [RASK PY], [RASK PY] )
 		formatString: 0.0%
 		displayFolder: 5 KPI
-		lineageTag: 15283c23-58f3-4ee4-b550-3e10464045d3
+		lineageTag: ea535ce4-20ff-4e00-86bc-10814abf946d
 
 	/// Assumed growth target over last year. Edit to change the target.
 	measure 'RASK Target Growth %' = 0.05
 		formatString: 0.0%
 		displayFolder: 5 KPI
-		lineageTag: d105f531-701d-4d30-aafe-8a631cc7fe07
+		lineageTag: 453d5619-7c46-4928-b275-35f5fba50dfd
 
 	/// Last year's RASK plus the target growth.
 	measure 'RASK Target' = [RASK PY] * ( 1 + [RASK Target Growth %] )
 		formatString: ₹0.000
 		displayFolder: 5 KPI
-		lineageTag: 80c14574-688f-4f7a-b957-d74df82c46de
+		lineageTag: 90c69da5-5ea3-4a93-85d4-67137567d5b2
 
 	/// RASK distance from target, as a %.
 	measure 'RASK vs Target %' = DIVIDE ( [RASK] - [RASK Target], [RASK Target] )
 		formatString: 0.0%
 		displayFolder: 5 KPI
-		lineageTag: bb14bf55-c73a-450f-9eba-92425ea189cb
+		lineageTag: 3f57ec25-7cab-4fbd-ae3b-cb7a666cfa37
 
 	/// Traffic-light status of RASK vs target.
 	measure 'RASK Status' = VAR v = [RASK] VAR t = [RASK Target] RETURN SWITCH ( TRUE (), ISBLANK ( t ), "No target", v >= t, "On target", v >= t * 0.95, "Watch", "Below" )
 		displayFolder: 5 KPI
-		lineageTag: 48c799e2-a2d0-4a7d-bba3-8911cf1a4aec
+		lineageTag: 1c677c45-bbec-42e9-9421-9f9062a07c37
 
 	/// Colour for the RASK status: green on target, amber within 5%, red below.
 	measure 'RASK Status Color' = VAR v = [RASK] VAR t = [RASK Target] RETURN SWITCH ( TRUE (), ISBLANK ( t ), "#5B6B7F", v >= t, "#1B7A47", v >= t * 0.95, "#9A5C00", "#C0392B" )
 		displayFolder: 5 KPI
-		lineageTag: ac262155-1dc0-4a77-9dd5-bf42f917cdb4
+		lineageTag: 1f09fca5-fcf1-48c3-8bc3-ae7f77bd52e0
 
 	/// Seat-km load factor for the same period last year.
 	measure 'Seat-km Load Factor PY' = CALCULATE ( [Seat-km Load Factor %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: 0.0%
 		displayFolder: 5 KPI
-		lineageTag: ad9e1241-f96a-49ba-8918-1f580c1be37e
+		lineageTag: 565d37b1-f85e-49e6-923d-c56e0dbc5077
 
 	/// Yield per RPK for the same period last year.
 	measure 'Yield per RPK PY' = CALCULATE ( [Yield per RPK], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
 		formatString: ₹0.000
 		displayFolder: 5 KPI
-		lineageTag: bdbb0f91-2e10-44ec-a275-cb5205f42412
+		lineageTag: fb9de377-6085-4b2a-9dad-4693bbfb3499
 
 	/// Revenue in crore, for charts and tables.
 	measure 'Revenue ₹ Cr' = DIVIDE ( [Revenue], 10000000 )
 		formatString: ₹#,##0.00 \C\r
 		displayFolder: 7 Display
-		lineageTag: 3d770afd-2ea9-409f-9330-e3b619840323
+		lineageTag: 1dccd645-30a6-42de-a1fc-5e70006bc1eb
 
 	/// Review-route revenue in crore.
 	measure 'Review Route Revenue ₹ Cr' = DIVIDE ( [Review Route Revenue], 10000000 )
 		formatString: ₹#,##0.00 \C\r
 		displayFolder: 7 Display
-		lineageTag: f98a59a7-9f2d-46e0-8bda-5e65119c9df1
+		lineageTag: 1b5d672a-22f8-4829-b7ff-e99231f48d82
 
 	/// Card line: load factor gap to the network, in points.
 	measure 'Δ LF vs Network' = VAR d = [LF vs Network (pp)] RETURN IF ( ISBLANK ( d ), BLANK (), FORMAT ( d, "+0.0;-0.0;0.0" ) & " pp vs network" )
 		displayFolder: 7 Display
-		lineageTag: 1f37b070-7c0d-448e-ad9f-5a21a6813aa2
+		lineageTag: b21ca0f5-3b59-4fe8-8864-50f0a995a348
 
 	/// Passengers in thousands, for monthly charts.
 	measure 'Passengers (K)' = DIVIDE ( [Passengers], 1000 )
 		formatString: #,##0
 		displayFolder: 7 Display
-		lineageTag: 4df05ce4-9289-487e-a6ee-b242aac97f6c
+		lineageTag: 36e4af67-a096-43d5-b728-bf627f514dfd
 
 	/// Revenue for cards, in crore.
 	measure 'Card Revenue' = FORMAT ( DIVIDE ( [Revenue], 10000000 ), "₹#,##0.00", "en-US" ) & " Cr"
 		displayFolder: 7 Display
-		lineageTag: 220415ab-c463-4817-87c3-9d31332c5a8b
+		lineageTag: 3081d8e1-0283-48c0-977c-90d9e6427120
 
 	/// Passengers for cards, in millions.
 	measure 'Card Passengers' = FORMAT ( DIVIDE ( [Passengers], 1000000 ), "0.00" ) & " M"
 		displayFolder: 7 Display
-		lineageTag: e86bbafc-055b-4305-93f4-74959f281605
+		lineageTag: 3dbdaaa2-3c0a-485b-a4cd-64d28c2d6687
 
 	/// Flights for cards.
 	measure 'Card Flights' = FORMAT ( [Flights], "#,##0", "en-US" )
 		displayFolder: 7 Display
-		lineageTag: 1e353483-4b53-4525-82f6-1cd153baf942
+		lineageTag: e35f9a1c-dca9-47c5-9d70-616069ab2f0a
 
 	/// Load factor for cards.
 	measure 'Card Load Factor' = FORMAT ( [Load Factor %], "0.0%" )
 		displayFolder: 7 Display
-		lineageTag: a7592b7b-37fc-4412-a599-5215e1b98e65
+		lineageTag: 243bb302-8068-4d24-908b-b1a7297e200b
 
 	/// Average fare for cards.
 	measure 'Card Avg Fare' = FORMAT ( [Avg Fare], "₹#,##0", "en-US" )
 		displayFolder: 7 Display
-		lineageTag: 57c1791d-2bf0-427f-b183-764b07d1fae5
+		lineageTag: 555f09c9-1c8a-4505-b47f-8ca49d394a9a
 
 	/// RASK for cards.
 	measure 'Card RASK' = FORMAT ( [RASK], "₹0.000" )
 		displayFolder: 7 Display
-		lineageTag: 28222527-e823-4dfd-ac91-04bb93c0792e
+		lineageTag: 4e9e3269-7e5a-428a-bbc1-dd951b039bfe
 
 	/// RASK target for cards.
 	measure 'Card RASK Target' = FORMAT ( [RASK Target], "₹0.000" )
 		displayFolder: 7 Display
-		lineageTag: 64471a19-bab9-4eb6-88c8-2db5dad30300
+		lineageTag: ec81cf36-1a58-4c01-987d-340850343fdd
 
 	/// Yield per RPK for cards.
 	measure 'Card Yield' = FORMAT ( [Yield per RPK], "₹0.000" )
 		displayFolder: 7 Display
-		lineageTag: 58e7105c-b5f8-424b-b281-312c3d9ea80a
+		lineageTag: 8630031b-33f7-4e42-acc6-e7da685cd8e6
 
 	/// Seat-km load factor for cards.
 	measure 'Card Seat-km LF' = FORMAT ( [Seat-km Load Factor %], "0.0%" )
 		displayFolder: 7 Display
-		lineageTag: 9e360018-d7a3-428e-a5df-d5dbe0f1b833
+		lineageTag: 9927d7e9-26d3-41de-a77d-c4dd368041b6
 
 	/// Card change line for Revenue: arrow and change vs last year.
 	measure 'Δ Revenue' = VAR p = [Revenue PY] VAR d = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 1ec15328-c204-4cad-ba80-283ea2ec7e19
+		lineageTag: 79d9584a-2ca5-4f42-a6bf-8e7d5121ce83
 
 	/// Colour of the Revenue change line: green up, red down, grey when not comparable.
 	measure 'Δ Revenue Color' = VAR p = [Revenue PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Revenue] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: b70297f2-538b-4b65-b182-f2da75784886
+		lineageTag: 0a01c267-3b45-4ab3-8b67-b650b7a0e199
 
 	/// Card change line for Passengers: arrow and change vs last year.
 	measure 'Δ Passengers' = VAR p = [Passengers PY] VAR d = DIVIDE ( [Passengers] - [Passengers PY], [Passengers PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 4db1dc7f-e488-462f-88bc-4c610b5ed20c
+		lineageTag: dc52ab17-11ac-428f-9c2a-3622fb2205e5
 
 	/// Colour of the Passengers change line: green up, red down, grey when not comparable.
 	measure 'Δ Passengers Color' = VAR p = [Passengers PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Passengers] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: 5bbd9d94-9fbb-4ca8-beb6-14cbab9da0a1
+		lineageTag: a5dd21eb-9a30-4f58-94de-e8bbc9ed87db
 
 	/// Card change line for Flights: arrow and change vs last year.
 	measure 'Δ Flights' = VAR p = [Flights PY] VAR d = DIVIDE ( [Flights] - [Flights PY], [Flights PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 0fef3a7a-bc0b-4c26-8c25-cb975b9410b1
+		lineageTag: 7752556a-bb55-4dff-a088-9b1219e187a3
 
 	/// Colour of the Flights change line: green up, red down, grey when not comparable.
 	measure 'Δ Flights Color' = VAR p = [Flights PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Flights] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: 547b23c7-8eaf-43d6-b4d0-d888ff26b4f3
+		lineageTag: fb9c8f84-a848-4a81-bfbe-a9c30db5c82f
 
 	/// Card change line for Load Factor: arrow and change vs last year.
 	measure 'Δ Load Factor' = VAR p = [Load Factor PY] VAR d = ( [Load Factor %] - [Load Factor PY] ) * 100 RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp" & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 1638b4e9-463c-4d54-92a8-507a3615cb70
+		lineageTag: a8e4d639-47f6-4bea-b130-43b4ef761dab
 
 	/// Colour of the Load Factor change line: green up, red down, grey when not comparable.
 	measure 'Δ Load Factor Color' = VAR p = [Load Factor PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Load Factor %] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: 445f375c-8d1e-4e9f-a17b-a5a1084e1c10
+		lineageTag: 35105cf5-47be-4034-9365-66d7bc7741a7
 
 	/// Card change line for Avg Fare: arrow and change vs last year.
 	measure 'Δ Avg Fare' = VAR p = [Avg Fare PY] VAR d = DIVIDE ( [Avg Fare] - [Avg Fare PY], [Avg Fare PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 32dc77f9-63b6-4685-b481-abf002b02637
+		lineageTag: 6b6e78ce-e834-4637-8dfd-d39e97666438
 
 	/// Colour of the Avg Fare change line: green up, red down, grey when not comparable.
 	measure 'Δ Avg Fare Color' = VAR p = [Avg Fare PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Avg Fare] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: 5b5c4bf4-eaf8-4762-8c7a-af8290855c31
+		lineageTag: 3476b3a6-9d31-448c-bd55-c1240f44dd64
 
 	/// Card change line for RASK: arrow and change vs last year.
 	measure 'Δ RASK' = VAR p = [RASK PY] VAR d = DIVIDE ( [RASK] - [RASK PY], [RASK PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 8c57a6db-8383-4d55-aeca-5f8baddd4107
+		lineageTag: 5588ad47-f41c-4ab5-a081-d655a88ddd3e
 
 	/// Colour of the RASK change line: green up, red down, grey when not comparable.
 	measure 'Δ RASK Color' = VAR p = [RASK PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [RASK] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: d4f5ca57-3c0b-4de6-968c-dafdf6290917
+		lineageTag: 783f7c11-198b-4ec1-97be-38d4358a20e1
 
 	/// Card change line for Yield: arrow and change vs last year.
 	measure 'Δ Yield' = VAR p = [Yield per RPK PY] VAR d = DIVIDE ( [Yield per RPK] - [Yield per RPK PY], [Yield per RPK PY] ) RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0%" ) & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 21163306-5d6f-482a-9a11-e8a56dae6ac3
+		lineageTag: d0809abe-909f-4da2-a020-aa0b2a33d5a9
 
 	/// Colour of the Yield change line: green up, red down, grey when not comparable.
 	measure 'Δ Yield Color' = VAR p = [Yield per RPK PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Yield per RPK] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: cfa5b96f-0523-411b-aaa0-f1adf9b1e2a4
+		lineageTag: aceb8e8d-ab05-4e43-b742-1cfebcb40cbf
 
 	/// Card change line for Seat-km LF: arrow and change vs last year.
 	measure 'Δ Seat-km LF' = VAR p = [Seat-km Load Factor PY] VAR d = ( [Seat-km Load Factor %] - [Seat-km Load Factor PY] ) * 100 RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ), "Jan 2024 – May 2025", IF ( ISBLANK ( p ), "No prior year", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp" & " vs last year" ) )
 		displayFolder: 7 Display
-		lineageTag: 495b42ec-ea70-4b00-b910-08cb97ecf220
+		lineageTag: 7a8b14ea-97ef-422c-b245-9a8add6ffc30
 
 	/// Colour of the Seat-km LF change line: green up, red down, grey when not comparable.
 	measure 'Δ Seat-km LF Color' = VAR p = [Seat-km Load Factor PY] RETURN IF ( NOT HASONEVALUE ( 'Date'[Year] ) || ISBLANK ( p ), "#5B6B7F", IF ( [Seat-km Load Factor %] >= p, "#1B7A47", "#C0392B" ) )
 		displayFolder: 7 Display
-		lineageTag: 5a4e12e8-2a96-4940-9d9d-783c1cc1c95b
+		lineageTag: 414e5080-223d-4240-b6d0-727120bf96b5
 
 	/// Card change line: RASK distance from target.
 	measure 'Δ RASK Target' = VAR v = [RASK] VAR t = [RASK Target] RETURN IF ( ISBLANK ( t ), "No target", FORMAT ( ABS ( DIVIDE ( v - t, t ) ), "0.0%" ) & IF ( v >= t, " ahead of target", " behind target" ) )
 		displayFolder: 7 Display
-		lineageTag: 03513d23-89f3-4d6e-9ee0-2a43db02b6ed
+		lineageTag: 6b8aa560-e455-446e-bfe2-cb6501f6ec5a
 
 	/// Colour of the target line.
 	measure 'Δ RASK Target Color' = IF ( [RASK] >= [RASK Target], "#1B7A47", "#C0392B" )
 		displayFolder: 7 Display
-		lineageTag: 72998f86-c551-47fa-a7d3-6b613b813bf6
+		lineageTag: 80a200a4-b998-4acd-827b-074d51ec53b0
 
 	/// RASK indexed to the 2024 average (= 100).
 	measure 'RASK Index' = DIVIDE ( [RASK], CALCULATE ( [RASK], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024 ) ) * 100
 		formatString: 0
 		displayFolder: 5 KPI
-		lineageTag: 7d780f5b-8551-475b-9352-9b4d2f720850
+		lineageTag: 08ecdc91-a735-4be2-88cc-42b9e345d472
 
 	/// Yield per RPK indexed to the 2024 average (= 100).
 	measure 'Yield Index' = DIVIDE ( [Yield per RPK], CALCULATE ( [Yield per RPK], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024 ) ) * 100
 		formatString: 0
 		displayFolder: 5 KPI
-		lineageTag: acd05d6e-0a07-47f2-b564-f362cc872288
+		lineageTag: feb7db5f-0a9e-4244-a5b2-9a6525e70464
 
 	/// Seat-km load factor indexed to the 2024 average (= 100).
 	measure 'Seat-km LF Index' = DIVIDE ( [Seat-km Load Factor %], CALCULATE ( [Seat-km Load Factor %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024 ) ) * 100
 		formatString: 0
 		displayFolder: 5 KPI
-		lineageTag: d9106fcc-d335-4838-9874-9778b09b0603
+		lineageTag: 905d37f4-2ebe-432b-9e0b-6d08289c9b87
 
 	/// Scatter colour: blue star routes, red review routes, grey mixed.
 	measure 'Route Quadrant Color' = SWITCH ( [Route Quadrant], "Star", "#1565B4", "Review route", "#C2441F", "#5B6B7F" )
 		displayFolder: 3 Network
-		lineageTag: a264bfd8-e994-47a6-bac5-9eb60dfb5d56
+		lineageTag: 05b4774c-514b-4935-b924-cd54c4ee5060
 
 	/// Route in the current filter context (drillthrough title).
 	measure 'Selected Route' = SELECTEDVALUE ( Flights[Route], "All routes" )
 		displayFolder: 7 Display
-		lineageTag: 051abb07-04c5-4129-aa6c-ee8693322a07
+		lineageTag: 6f9b88e6-ac52-4ed8-a0c3-7944b1ef21a1
 
 	/// Footer: source, refresh date and the main caveat.
 	measure 'Footer Text' = "Source: Flight Data Assessment 2025 (" & "Jan 2024 – May 2025" & ")  ·  Refreshed " & FORMAT ( MAX ( 'Refresh Info'[Refreshed] ), "d mmm yyyy" ) & "  ·  Values look scaled: compare % changes"
 		displayFolder: 7 Display
-		lineageTag: 2686a4fe-321c-4eca-88a4-269194ce6690
+		lineageTag: d0b9c538-972f-4b20-8847-ab82b4fe5597
 
 	/// History rows of the forecast table (defaults: scenario A, Revenue).
 	measure 'Fcst Actual' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) RETURN DIVIDE ( CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), IF ( mt = "Revenue", 10000000, 1000 ) )
 		formatString: #,##0.0
 		displayFolder: 6 Forecast
-		lineageTag: f518d192-536a-4cf8-8af1-e85bb4792dc6
+		lineageTag: eb8e3284-6146-4e17-8ca5-4f771de66364
 
 	/// Forecast median.
 	measure 'Fcst P50' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P50] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
 		formatString: #,##0.0
 		displayFolder: 6 Forecast
-		lineageTag: 71a352db-adbb-442f-aabe-ebbe884d2c62
+		lineageTag: e8d62f05-c618-405e-90e6-6ec2b049f576
 
 	/// Low case.
 	measure 'Fcst P10' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P10] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
 		formatString: #,##0.0
 		displayFolder: 6 Forecast
-		lineageTag: c5c352d5-b340-427a-b5dc-8bc6bba63160
+		lineageTag: 5db7ae76-9934-4ef2-b63f-cc938b6c5fae
 
 	/// High case.
 	measure 'Fcst P90' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR mt = SELECTEDVALUE ( Forecast[Metric], "Revenue" ) VAR v = CALCULATE ( SUM ( Forecast[P90] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) VAR lastA = CALCULATE ( MAX ( Forecast[Month] ), REMOVEFILTERS ( Forecast[Month], Forecast[Month Label] ), NOT ISBLANK ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ) RETURN DIVIDE ( IF ( ISBLANK ( v ) && MAX ( Forecast[Month] ) = lastA, CALCULATE ( SUM ( Forecast[Actual] ), TREATAS ( { sc }, Scenario[Scenario] ), TREATAS ( { mt }, Forecast[Metric] ) ), v ), IF ( mt = "Revenue", 10000000, 1000 ) )
 		formatString: #,##0.0
 		displayFolder: 6 Forecast
-		lineageTag: abc4d610-7870-42bf-a873-0e862fec33f6
+		lineageTag: 17a9db08-27dc-41bd-ac2b-45d3b8a1d082
 
 	/// Full-year 2025 revenue: actual Jan-May + forecast median Jun-Dec.
 	measure 'F25 Revenue' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
 		formatString: ₹#,##0
 		displayFolder: 6 Forecast
-		lineageTag: b49a2258-e36e-45f4-894c-ab1859d337ab
+		lineageTag: c231f54d-bf75-41a2-8d76-dc73b80b13f5
 
 	/// Full-year 2025 revenue forecast as text, in crore.
 	measure 'F25 Revenue (Cr)' = "₹" & FORMAT ( DIVIDE ( [F25 Revenue], 10000000 ), "0.0" ) & " Cr"
 		displayFolder: 6 Forecast
-		lineageTag: ad29369e-8bda-4cbd-a27c-9c9ceab39c6f
+		lineageTag: 746a6db8-1c9f-48fa-b140-b9a71c5e147c
 
 	/// 80% range of 2025 revenue.
 	measure 'F25 Revenue Range' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) VAR lo = CALCULATE ( SUM ( 'Forecast 2025'[P10] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) VAR hi = CALCULATE ( SUM ( 'Forecast 2025'[P90] ), 'Forecast 2025'[Metric] = "Revenue 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) ) RETURN "₹" & FORMAT ( DIVIDE ( lo, 10000000 ), "0.0" ) & "–" & FORMAT ( DIVIDE ( hi, 10000000 ), "0.0" ) & " Cr"
 		displayFolder: 6 Forecast
-		lineageTag: 774c98a6-b4cb-4fde-a005-98664b441c3e
+		lineageTag: 894e1ceb-5b12-45b1-b9ec-2c63ae3f51be
 
 	/// 2025 revenue forecast vs 2024 actual.
 	measure 'F25 Revenue vs 2024 %' = VAR b = CALCULATE ( [Revenue], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Revenue] - b, b )
 		formatString: 0.0%
 		displayFolder: 6 Forecast
-		lineageTag: f6aefe95-0d1c-46e8-beef-2c95932cadb3
+		lineageTag: 1fd79530-a086-4faa-838a-32d141b495b3
 
 	/// Full-year 2025 passengers (median).
 	measure 'F25 Passengers' = VAR sc = SELECTEDVALUE ( Scenario[Scenario], "A · Fares hold (post-Nov 2024 level)" ) RETURN CALCULATE ( SUM ( 'Forecast 2025'[P50] ), 'Forecast 2025'[Metric] = "Passengers 2025 full year", TREATAS ( { sc }, Scenario[Scenario] ) )
 		formatString: #,##0
 		displayFolder: 6 Forecast
-		lineageTag: 0a380619-980d-447c-a8e3-731d2533a245
+		lineageTag: 2648579d-fa0a-4e8a-a8b0-3c9b05830c46
 
 	/// 2025 passenger forecast vs 2024 actual.
 	measure 'F25 Passengers vs 2024 %' = VAR b = CALCULATE ( [Passengers], 'Date'[Year] = 2024 ) RETURN DIVIDE ( [F25 Passengers] - b, b )
 		formatString: 0.0%
 		displayFolder: 6 Forecast
-		lineageTag: c04695ef-ee6c-4549-9779-058e7b462d26
+		lineageTag: 52e58b61-c00a-4512-8cb5-8368911b1cf9
 
 	/// Annual revenue uplift, sized on Jun 2024-May 2025.
 	measure 'Lever Uplift' = SUM ( Levers[Uplift] )
 		formatString: ₹#,##0
 		displayFolder: 6 Forecast
-		lineageTag: 2346eb3c-4dc9-4f43-bd48-058714f69e0c
+		lineageTag: 05af3393-fabf-4b69-9e62-e3191bf51547
 
 	/// Lever uplift as a share of annual revenue.
 	measure 'Lever Uplift %' = SUM ( Levers[Uplift % of Revenue] )
 		formatString: 0.0%
 		displayFolder: 6 Forecast
-		lineageTag: b3402753-19ee-4db8-aba8-19da984d16a1
+		lineageTag: 6298f350-515c-4695-9368-e65118d0b6a7
 
 	/// Total lever uplift per year, in crore.
 	measure 'Lever Uplift (Cr)' = "₹" & FORMAT ( DIVIDE ( [Lever Uplift], 10000000 ), "0.00" ) & " Cr"
 		displayFolder: 6 Forecast
-		lineageTag: 91c23dc2-72b6-43a2-9cc4-ecd56b03e161
+		lineageTag: f2ac0660-5a17-44af-8a65-f9b5056c5f13
 
 	/// Full-year 2025 passengers, in millions.
 	measure 'F25 Passengers (M)' = FORMAT ( DIVIDE ( [F25 Passengers], 1000000 ), "0.00" ) & " M"
 		displayFolder: 6 Forecast
-		lineageTag: e1de134d-53f6-463c-a50c-4bf6e8ecd310
+		lineageTag: 01c53f96-2d72-430e-854e-d5e0af9d8a12
 
 	/// Annual lever uplift in crore, for the lever chart.
 	measure 'Lever Uplift ₹ Cr' = DIVIDE ( [Lever Uplift], 10000000 )
 		formatString: ₹#,##0.00 \C\r
 		displayFolder: 6 Forecast
-		lineageTag: b7cac8fd-386f-4a22-800f-8638511bf9c3
+		lineageTag: 2ec50d2a-ad41-4fc2-8bb6-fb3256b3e28a
 
 	/// Card change line: 2025 forecast vs 2024 actual revenue.
 	measure 'Δ F25 Revenue' = "▲ " & FORMAT ( [F25 Revenue vs 2024 %], "0.0%" ) & " vs 2024 (" & FORMAT ( DIVIDE ( CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024 ), 10000000 ), "₹0.0" ) & " Cr)"
 		displayFolder: 7 Display
-		lineageTag: 056ffaeb-b8ca-4b44-9bd8-abceda8e6d74
+		lineageTag: d9d9560f-6a65-4876-8a1d-0e76c1ff9c5e
 
 	/// Card change line: 2025 forecast vs 2024 passengers.
 	measure 'Δ F25 Passengers' = "▲ " & FORMAT ( [F25 Passengers vs 2024 %], "0.0%" ) & " vs 2024"
 		displayFolder: 7 Display
-		lineageTag: aec8234c-d423-4d0d-9d9f-a27ff8c086c2
+		lineageTag: cfed95f0-cfbf-4aba-ae1c-890416fb9307
 
 	/// Card line: lever uplift as a share of forecast 2025 revenue.
 	measure 'Δ Lever Share' = "≈ " & FORMAT ( DIVIDE ( [Lever Uplift], [F25 Revenue] ), "0.0%" ) & " of 2025 revenue"
 		displayFolder: 7 Display
-		lineageTag: 4520d9d9-3d21-4672-94a7-0007c76a50ae
+		lineageTag: cdcf7ba8-cb48-4786-bc1a-4c78ac62cd23
 
 	/// Passenger model error on the held-out Mar–May 2025 (from notebook 03).
 	measure 'Card Backtest' = "-0.5%"
 		displayFolder: 7 Display
-		lineageTag: ff1ed1a6-09bb-409e-9bc4-916188316c5b
+		lineageTag: 472dcdea-88cc-4a1e-b7e9-f6e6534c0257
 
 	/// Card line: the naive benchmark's error.
 	measure 'Δ Backtest' = "Naive forecast: -4.9%"
 		displayFolder: 7 Display
-		lineageTag: 1713f036-b2d0-41c4-accc-614129e4fa7e
+		lineageTag: e4675933-0fdc-4fcd-9393-765e1e8903b2
 
 	/// Grey for card lines that carry context, not a change.
 	measure 'Δ Neutral Color' = "#5B6B7F"
 		displayFolder: 7 Display
-		lineageTag: d04eb1f3-452d-43ec-a364-dcec719669cb
+		lineageTag: a8d29781-d194-417c-8d88-1dc6c25300f6
 
 	/// Green for card lines that are good news.
 	measure 'Δ Good Color' = "#1B7A47"
 		displayFolder: 7 Display
-		lineageTag: 0a8358c3-06d3-4d0e-9c90-d411035702eb
+		lineageTag: 4b777cfc-bcfe-4eb7-ab38-3fac5bc57349
 
 	/// Card line for the forecast range.
 	measure 'Δ Range' = "80% of simulated outcomes"
 		displayFolder: 7 Display
-		lineageTag: 59dd0743-0e88-4956-a4bf-09dc3f9f0ca6
+		lineageTag: 6348c388-468a-443a-a1b8-9a7c27421264
 
 	/// Page 1 headline: busiest departure city, its revenue share and the routes below the network.
 	measure 'Title Network' = VAR city = MAXX ( TOPN ( 1, VALUES ( 'Origin Airport'[City] ), [Revenue], DESC ), 'Origin Airport'[City] ) VAR share = DIVIDE ( CALCULATE ( [Revenue], 'Origin Airport'[City] = city ), [Revenue] ) RETURN city & " is the hub (" & FORMAT ( share, "0%" ) & " of revenue); " & [Underperforming Routes] & " routes trail the network"
 		displayFolder: 8 Titles
-		lineageTag: 9e9c77fe-83b7-462f-a6a2-b4075c577789
+		lineageTag: 94fffb5d-485f-4a43-8bb3-d1199553ce34
 
 	/// Top-routes chart title: revenue share of the top 8 routes and how many touch the hub.
 	measure 'Title Top Routes' = VAR r = CALCULATETABLE ( VALUES ( Flights[Route] ), REMOVEFILTERS ( Flights[Route] ) ) VAR t8 = TOPN ( 8, r, [Revenue], DESC ) VAR s = DIVIDE ( CALCULATE ( [Revenue], t8 ), CALCULATE ( [Revenue], REMOVEFILTERS ( Flights[Route] ) ) ) VAR hub = MAXX ( TOPN ( 1, CALCULATETABLE ( VALUES ( Flights[Origin] ), REMOVEFILTERS ( Flights[Route] ) ), [Revenue], DESC ), Flights[Origin] ) VAR n = COUNTROWS ( FILTER ( t8, CONTAINSSTRING ( Flights[Route], hub ) ) ) VAR city = LOOKUPVALUE ( 'Origin Airport'[City], 'Origin Airport'[IATA], hub ) RETURN "Top 8 routes earn " & FORMAT ( s, "0%" ) & " of revenue; " & n & " of them touch " & city
 		displayFolder: 8 Titles
-		lineageTag: 66968bc7-2846-472c-b8c8-c4c5a0167d53
+		lineageTag: e7441542-bd60-4a2e-8363-3488869ff5d5
 
 	/// Route-map title: star and review route counts and their revenue shares.
 	measure 'Title Route Map' = VAR r = CALCULATETABLE ( VALUES ( Flights[Route] ), REMOVEFILTERS ( Flights[Route] ) ) VAR star = FILTER ( r, [Route Quadrant] = "Star" ) VAR rev = FILTER ( r, [Route Quadrant] = "Review route" ) VAR tot = CALCULATE ( [Revenue], REMOVEFILTERS ( Flights[Route] ) ) RETURN COUNTROWS ( star ) & " star routes (blue) earn " & FORMAT ( DIVIDE ( CALCULATE ( [Revenue], star ), tot ), "0%" ) & " of revenue; " & COUNTROWS ( rev ) & " review routes (red) earn " & FORMAT ( DIVIDE ( CALCULATE ( [Revenue], rev ), tot ), "0%" )
 		displayFolder: 8 Titles
-		lineageTag: 0a24096b-a425-432f-ae78-4991c6550b08
+		lineageTag: a0326fdb-b421-4537-ad47-4bce559f163f
 
 	/// Region chart title: top departure region, its share and its top city.
 	measure 'Title Regions' = VAR regs = CALCULATETABLE ( VALUES ( 'Origin Airport'[Region] ), REMOVEFILTERS ( 'Origin Airport'[Region] ) ) VAR reg = MAXX ( TOPN ( 1, regs, [Revenue], DESC ), 'Origin Airport'[Region] ) VAR share = DIVIDE ( CALCULATE ( [Revenue], 'Origin Airport'[Region] = reg ), CALCULATE ( [Revenue], REMOVEFILTERS ( 'Origin Airport'[Region] ) ) ) VAR city = MAXX ( TOPN ( 1, CALCULATETABLE ( VALUES ( 'Origin Airport'[City] ), 'Origin Airport'[Region] = reg ), [Revenue], DESC ), 'Origin Airport'[City] ) RETURN reg & " departures earn " & FORMAT ( share, "0%" ) & " of revenue, led by " & city
 		displayFolder: 8 Titles
-		lineageTag: 3def9af9-98a4-4555-9ae7-ce34dfcb8c0d
+		lineageTag: c800c148-f268-41b3-bd85-d7e7bba5f05d
 
 	/// Page 2 headline: revenue vs passenger growth, Jan–May 2025 vs 2024.
 	measure 'Title Demand' = VAR r = CALCULATE ( [Revenue YoY %], 'Date'[Year] = 2025 ) VAR p = CALCULATE ( [Passengers YoY %], 'Date'[Year] = 2025 ) RETURN IF ( r > p, "Revenue outgrew passengers: ", "Passengers outgrew revenue: " ) & "revenue " & FORMAT ( r, "+0%;-0%" ) & " on passengers " & FORMAT ( p, "+0%;-0%" ) & " (Jan–May 2025 vs 2024)"
 		displayFolder: 8 Titles
-		lineageTag: 0165d6ba-94fb-47ec-b843-e27e08aafa3e
+		lineageTag: 66ac8c96-753c-4a46-8dc7-2784287e5afc
 
 	/// Monthly passenger chart title: months of 2025 that beat the same month of 2024.
 	measure 'Title Pax Months' = VAR m = FILTER ( CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), 'Date'[Year] = 2025 ), NOT ISBLANK ( [Passengers PY] ) ) VAR n = COUNTROWS ( FILTER ( m, [Passengers] > [Passengers PY] ) ) VAR k = COUNTROWS ( m ) RETURN SWITCH ( TRUE (), k = 0, "Passengers per month: no 2024 flights to compare with", n = k && k = COUNTROWS ( CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), 'Date'[Year] = 2025 ) ), "Passengers grew steadily: every 2025 month beat the same month of 2024", n = k, "Passengers beat 2024 in all " & k & " comparable months of 2025", "Passengers beat 2024 in " & n & " of " & k & " comparable months of 2025" )
 		displayFolder: 8 Titles
-		lineageTag: 92830b10-35a9-48dc-b111-24f9a9242545
+		lineageTag: 0085b780-5465-4f3f-9978-21ff9b64c0fa
 
 	/// Fare chart title: average fare Nov 2024–May 2025 vs Jan–Oct 2024.
 	measure 'Title Fare Step' = VAR b = CALCULATE ( [Avg Fare], DATESBETWEEN ( 'Date'[Date], DATE ( 2024, 1, 1 ), DATE ( 2024, 10, 31 ) ) ) VAR a = CALCULATE ( [Avg Fare], DATESBETWEEN ( 'Date'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 5, 31 ) ) ) VAR d = DIVIDE ( a - b, b ) VAR lo = MINX ( CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), DATESBETWEEN ( 'Date'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 5, 31 ) ) ), [Avg Fare] ) RETURN SWITCH ( TRUE (), ISBLANK ( d ), "Average fare by month", d >= 0.05, "Fares stepped up " & FORMAT ( d, "0%" ) & " from Nov 2024" & IF ( lo > b, " and stayed up", "" ), d <= -0.05, "Fares are " & FORMAT ( -d, "0%" ) & " lower since Nov 2024 than in Jan–Oct 2024", "Fares held level after Nov 2024 (" & FORMAT ( d, "+0%;-0%" ) & " vs Jan–Oct 2024)" )
 		displayFolder: 8 Titles
-		lineageTag: 7ac6fbac-94af-47f7-9a6f-ba7a9368ecd1
+		lineageTag: 8813ba71-d214-4c4a-bdaf-41b6432ddb6f
 
 	/// Load-factor chart title: months of 2025 above the same month of 2024.
 	measure 'Title LF Months' = VAR m = FILTER ( CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), 'Date'[Year] = 2025 ), NOT ISBLANK ( [Load Factor PY] ) ) VAR n = COUNTROWS ( FILTER ( m, [Load Factor %] > [Load Factor PY] ) ) VAR k = COUNTROWS ( m ) RETURN SWITCH ( TRUE (), k = 0, "Load factor by month: no 2024 to compare", n = k && k = COUNTROWS ( CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), 'Date'[Year] = 2025 ) ), "Load factor beat 2024 in every 2025 month", n = k, "Load factor beat 2024 in all " & k & " months of 2025", "Load factor beat 2024 in " & n & " of " & k & " months of 2025" )
 		displayFolder: 8 Titles
-		lineageTag: 97489a78-b552-41ae-9a6e-f1b9500471b3
+		lineageTag: f94fcae9-cf42-492f-a7ff-9fdbdabbe3c7
 
 	/// Weekday chart title: spread of passengers per flight across weekdays.
 	measure 'Title Weekday' = VAR t = VALUES ( 'Date'[Weekday] ) VAR mn = MINX ( t, [Avg Passengers per Flight] ) VAR mx = MAXX ( t, [Avg Passengers per Flight] ) RETURN IF ( DIVIDE ( mx - mn, mn ) < 0.05, "No weekday peak: " & FORMAT ( mn, "0" ) & "–" & FORMAT ( mx, "0" ) & " passengers per flight", "Busiest weekday: " & FORMAT ( DIVIDE ( mx - mn, mn ), "0%" ) & " more passengers per flight" )
 		displayFolder: 8 Titles
-		lineageTag: 41305760-9172-4262-a28a-3f86586e24ff
+		lineageTag: db8c7ec2-378d-4776-a324-4c363f9e02fd
 
 	/// Page 3 headline: 2025 RASK, change vs last year and position vs target.
 	measure 'Title RASK' = VAR v = CALCULATE ( [RASK], 'Date'[Year] = 2025 ) VAR y = CALCULATE ( [RASK YoY %], 'Date'[Year] = 2025 ) VAR t = CALCULATE ( [RASK Target], 'Date'[Year] = 2025 ) RETURN "RASK is " & FORMAT ( v, "₹0.000" ) & " in 2025, " & IF ( y >= 0, "up ", "down " ) & FORMAT ( ABS ( y ), "0%" ) & " and " & IF ( v >= t, "ahead of", "behind" ) & " its " & FORMAT ( t, "₹0.000" ) & " target"
 		displayFolder: 8 Titles
-		lineageTag: efa69f3c-a7ca-4d13-9ff5-e139ca46f7f2
+		lineageTag: 98a1ac97-12b7-4f72-a670-f9b949ff60d5
 
 	/// RASK-by-market chart title: 2025 RASK by market and whether both improved on 2024.
 	measure 'Title RASK Market' = VAR d = CALCULATE ( [RASK], 'Date'[Year] = 2025, Flights[Market] = "Domestic" ) VAR i = CALCULATE ( [RASK], 'Date'[Year] = 2025, Flights[Market] = "International" ) VAR d0 = CALCULATE ( [RASK], 'Date'[Year] = 2024, Flights[Market] = "Domestic" ) VAR i0 = CALCULATE ( [RASK], 'Date'[Year] = 2024, Flights[Market] = "International" ) VAR one = SELECTEDVALUE ( Flights[Market] ) VAR v = CALCULATE ( [RASK], 'Date'[Year] = 2025 ) VAR v0 = CALCULATE ( [RASK], 'Date'[Year] = 2024 ) RETURN IF ( NOT ISBLANK ( one ), one & " RASK " & FORMAT ( v, "₹0.000" ) & " in 2025 vs " & FORMAT ( v0, "₹0.000" ) & " in 2024", "RASK 2025: domestic " & FORMAT ( d, "₹0.000" ) & ", international " & FORMAT ( i, "₹0.000" ) & IF ( d > d0 && i > i0, ", both up", "" ) )
 		displayFolder: 8 Titles
-		lineageTag: 1cfe5b64-d245-4180-af5c-a4f9682368d6
+		lineageTag: bb437ad1-abd2-4d49-9b1e-15398a2ea3ba
 
 	/// Market table title: RASK gap between international and domestic.
 	measure 'Title Market Gap' = VAR d = CALCULATE ( [RASK], Flights[Market] = "Domestic" ) VAR i = CALCULATE ( [RASK], Flights[Market] = "International" ) VAR one = SELECTEDVALUE ( Flights[Market] ) RETURN IF ( NOT ISBLANK ( one ), one & " earns " & FORMAT ( [RASK], "₹0.000" ) & " per seat-km on " & FORMAT ( [Avg Stage Length Km], "#,##0", "en-US" ) & " km stages", "International earns " & FORMAT ( i, "₹0.000" ) & " per seat-km vs " & FORMAT ( d, "₹0.000" ) & " domestic" )
 		displayFolder: 8 Titles
-		lineageTag: 1dac2538-f5ca-4585-8fa4-912587d61778
+		lineageTag: ebbb1e04-ca6e-44d0-925c-1aab5291e8b1
 
 	/// Page 5 headline: 2025 revenue for the selected fare scenario and the lever total.
-	measure 'Title Forecast' = "2025 revenue heads for " & [F25 Revenue (Cr)] & "; tested levers could add " & [Lever Uplift (Cr)] & " a year"
+	measure 'Title Forecast' = "2025 revenue " & [F25 Revenue (Cr)] & "; tested levers could add " & [Lever Uplift (Cr)] & " a year"
 		displayFolder: 8 Titles
-		lineageTag: 9f7f9506-65fc-4162-bd3e-314326593203
+		lineageTag: 42d428fe-b1c4-4e3a-bc37-c4a6f9663352
 
 	/// Drill-through headline: the route and its position against the network.
 	measure 'Title Route Detail' = VAR q = [Route Quadrant] RETURN "Route detail: " & [Selected Route] & IF ( HASONEVALUE ( Flights[Route] ), ", " & SWITCH ( q, "Star", "a star route", "Review route", "a route to review", "Fill seats", "a route to fill", "Raise yield", "a route to re-price", "" ), "" )
 		displayFolder: 8 Titles
-		lineageTag: ec3a68ba-67bf-4413-bc43-9a8570a87901
+		lineageTag: 9b879a04-62f4-4717-90fa-d8b99ceee032
 
 	column Hidden
 		isAvailableInMdx: false
 		isHidden
-		lineageTag: 4311b1d0-03b9-41cf-9202-2bda3fa37bc9
+		lineageTag: 8750c08a-4ec1-4f60-ac8d-a116073782ce
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Hidden]

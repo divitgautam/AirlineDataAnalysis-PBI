@@ -1,12 +1,12 @@
 expression ProjectFolder = "D:\Wolf\PBI\AirlineDataAnalysis-PBI" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: e5eb3035-e821-476f-9351-56c6ed9de498
+	lineageTag: 196b4224-2dca-49d5-a531-3cbeb0fa640a
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
 
 expression SourceFile = "D:\Wolf\PBI\AirlineDataAnalysis-PBI\Raw Data\Flight Data Assessment 2025.csv" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 4d7bba60-ea7f-4090-a4ab-c6cff6f60b3c
+	lineageTag: c8608d08-a44a-450c-a321-2e2ad19b66d7
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -20,6 +20,6 @@ expression AirportsRef =
 			    Typed = Table.TransformColumnTypes(Promoted, {{"IATA", type text}, {"Airport", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Region", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
 			in
 			    Typed
-	lineageTag: 6a52a61b-9c86-4fa5-86a1-6ed77ef9357f
+	lineageTag: 4681b7cc-7f81-4263-850f-4733d91178a3
 
 	annotation PBI_ResultType = Table

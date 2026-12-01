@@ -271,7 +271,7 @@ def default_slicer(pg, name, t, c, label, x, w, value):
 
 
 p = Page("forecast", "5 Forecast")
-p.header("2025 revenue heads for ₹63.9 Cr; tested levers could add ₹2.95 Cr a year",
+p.header("2025 revenue ₹63.9 Cr; tested levers could add ₹2.95 Cr a year",
          "Passengers: trend + seasonality, backtested  |  Fares: two scenarios after the Nov 2024 step  |  Median with 80% range", title_measure=mea("Title Forecast"), title_w=702)
 default_slicer(p, "slc_scenario", "Scenario", "Scenario", "Fare scenario", 790, 280, "A · Fares hold (post-Nov 2024 level)")
 default_slicer(p, "slc_metric", "Forecast", "Metric", "Chart metric", 1086, 178, "Revenue")
