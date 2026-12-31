@@ -27,10 +27,10 @@ ax.text(.7, 12.1, "Airline network, Jan 2024 to May 2025  |  Power BI + Python",
 cards = [
     ("+71%", "revenue, Jan-May 2025 vs 2024", "on +25% passengers: fares rose 39% from Nov 2024"),
     ("+1.9 pp", "load factor despite higher fares", "57.4% to 60.5%: demand did not flinch at the price rise"),
-    ("31%", "of revenue departs Pune (PNQ)", "86% of flights touch Pune, Mumbai or Bengaluru"),
-    ("48", "routes trail the network on LF and RASK", "19% of revenue, led by BLR-BOM and DEL-GOX"),
-    ("14%", "of flights had another route's distance", "Fixed with great-circle km before computing RASK"),
-    ("₹0.176", "RASK in 2025, +15% and on target", "Yield explains ~90% of the gain"),
+    ("25%", "of revenue departs Mumbai (BOM)", "88% of flights touch Mumbai, Bengaluru or Delhi"),
+    ("44", "routes trail the network on LF and RASK", "17% of revenue, led by DEL-GOX and BLR-BOM"),
+    ("30%", "of flights had the wrong city code", "Fixed from the recorded distance before any KPI"),
+    ("₹0.163", "RASK in 2025, +15% and on target", "Yield explains 88% of the gain"),
 ]
 top, ch, gap = 11.35, 1.52, .2
 for i, (big, line1, line2) in enumerate(cards):
@@ -42,7 +42,7 @@ for i, (big, line1, line2) in enumerate(cards):
     ax.text(4.05, y - .5, line1, color=INK, fontsize=14.5, weight="bold", va="center", zorder=4)
     ax.text(4.05, y - 1.0, line2, color=MUTED, fontsize=12.5, va="center", zorder=4)
 
-ax.text(.7, .62, "Biggest lever: move capacity off the weakest routes (+₹1.4 Cr a year).",
+ax.text(.7, .62, "Biggest lever: move capacity off the weakest routes (+₹1.3 Cr a year).",
         color=WHITE, fontsize=14, weight="bold", va="center")
 fig.savefig(OUT / "key_insights.png", dpi=100)
 print("saved", OUT / "key_insights.png")

@@ -1,0 +1,288 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "bridge",
+  "position": {
+    "x": 92,
+    "y": 508,
+    "z": 14000,
+    "height": 174,
+    "width": 610,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flights"
+                    }
+                  },
+                  "Property": "Route"
+                }
+              },
+              "queryRef": "Flights.Route",
+              "nativeQueryRef": "Route",
+              "active": true,
+              "displayName": "Route"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue Jan-May 2024"
+                }
+              },
+              "queryRef": "_Measures.Revenue Jan-May 2024",
+              "nativeQueryRef": "Revenue Jan-May 2024",
+              "active": false,
+              "displayName": "R0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Passengers Jan-May 2024"
+                }
+              },
+              "queryRef": "_Measures.Passengers Jan-May 2024",
+              "nativeQueryRef": "Passengers Jan-May 2024",
+              "active": false,
+              "displayName": "P0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue Jan-May 2025"
+                }
+              },
+              "queryRef": "_Measures.Revenue Jan-May 2025",
+              "nativeQueryRef": "Revenue Jan-May 2025",
+              "active": false,
+              "displayName": "R1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Passengers Jan-May 2025"
+                }
+              },
+              "queryRef": "_Measures.Passengers Jan-May 2025",
+              "nativeQueryRef": "Passengers Jan-May 2025",
+              "active": false,
+              "displayName": "P1"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 570, \"height\": 114, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"r\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"r0\", \"expr\": \"(datum[\\\"R0\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"p0\", \"expr\": \"(datum[\\\"P0\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"r1\", \"expr\": \"(datum[\\\"R1\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"p1\", \"expr\": \"(datum[\\\"P1\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"both\", \"expr\": \"datum.p0 > 0 && datum.p1 > 0\"}, {\"type\": \"formula\", \"as\": \"cr0\", \"expr\": \"datum.both ? datum.r0 : 0\"}, {\"type\": \"formula\", \"as\": \"cp0\", \"expr\": \"datum.both ? datum.p0 : 0\"}, {\"type\": \"formula\", \"as\": \"cp1\", \"expr\": \"datum.both ? datum.p1 : 0\"}, {\"type\": \"formula\", \"as\": \"cr1\", \"expr\": \"datum.both ? datum.r1 : 0\"}, {\"type\": \"formula\", \"as\": \"at\", \"expr\": \"datum.both ? datum.p1 * datum.r0 / datum.p0 : 0\"}, {\"type\": \"formula\", \"as\": \"new\", \"expr\": \"datum.both ? 0 : datum.r1\"}, {\"type\": \"formula\", \"as\": \"gone\", \"expr\": \"datum.both ? 0 : -datum.r0\"}]}, {\"name\": \"s\", \"source\": \"r\", \"transform\": [{\"type\": \"aggregate\", \"fields\": [\"r0\", \"r1\", \"cr0\", \"cp0\", \"cp1\", \"cr1\", \"at\", \"new\", \"gone\"], \"ops\": [\"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\"], \"as\": [\"r0\", \"r1\", \"cr0\", \"cp0\", \"cp1\", \"cr1\", \"at\", \"new\", \"gone\"]}, {\"type\": \"formula\", \"as\": \"f0\", \"expr\": \"datum.cp0 > 0 ? datum.cr0 / datum.cp0 : 0\"}, {\"type\": \"formula\", \"as\": \"vol\", \"expr\": \"(datum.cp1 - datum.cp0) * datum.f0\"}, {\"type\": \"formula\", \"as\": \"mix\", \"expr\": \"datum.at - datum.cp1 * datum.f0\"}, {\"type\": \"formula\", \"as\": \"price\", \"expr\": \"datum.cr1 - datum.at\"}, {\"type\": \"formula\", \"as\": \"steps\", \"expr\": \"[{k: \\\"Jan–May 2024\\\", v: datum.r0, t: 1}, {k: \\\"New routes\\\", v: datum.new}, {k: \\\"More passengers\\\", v: datum.vol}, {k: \\\"Higher fares\\\", v: datum.price}, {k: \\\"Route mix\\\", v: datum.mix}, {k: \\\"Dropped routes\\\", v: datum.gone}, {k: \\\"Jan–May 2025\\\", v: datum.r1, t: 2}]\"}, {\"type\": \"flatten\", \"fields\": [\"steps\"], \"as\": [\"st\"]}, {\"type\": \"formula\", \"as\": \"k\", \"expr\": \"datum.st.k\"}, {\"type\": \"formula\", \"as\": \"v\", \"expr\": \"datum.st.v / 1e7\"}, {\"type\": \"formula\", \"as\": \"tot\", \"expr\": \"datum.st.t || 0\"}, {\"type\": \"formula\", \"as\": \"d\", \"expr\": \"datum.tot === 2 ? 0 : datum.v\"}, {\"type\": \"window\", \"ops\": [\"sum\", \"row_number\"], \"fields\": [\"d\"], \"as\": [\"run\", \"i\"]}, {\"type\": \"formula\", \"as\": \"a\", \"expr\": \"datum.tot ? 0 : datum.run - datum.d\"}, {\"type\": \"formula\", \"as\": \"b\", \"expr\": \"datum.tot ? datum.v : datum.run\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"band\", \"domain\": {\"data\": \"s\", \"field\": \"k\", \"sort\": {\"field\": \"i\", \"op\": \"min\"}}, \"range\": [0, 570], \"paddingInner\": 0.22}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"s\", \"fields\": [\"a\", \"b\"]}, \"range\": [94, 18], \"zero\": true}], \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"s\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"k\"}, \"width\": {\"scale\": \"x\", \"band\": 1}, \"y\": {\"scale\": \"y\", \"field\": \"a\"}, \"y2\": {\"scale\": \"y\", \"field\": \"b\"}, \"cornerRadius\": {\"value\": 2}, \"fill\": {\"signal\": \"datum.tot ? \\\"#0B1B2E\\\" : datum.v < 0 ? \\\"#C2441F\\\" : \\\"#1673C8\\\"\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.k) + bandwidth(\\\"x\\\") / 2\"}, \"y\": {\"signal\": \"min(scale(\\\"y\\\", datum.a), scale(\\\"y\\\", datum.b)) - 8\"}, \"text\": {\"signal\": \"datum.tot ? \\\"₹\\\" + format(datum.v, \\\".1f\\\") + \\\" Cr\\\" : format(datum.v, \\\"+.1f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"s\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.k) + bandwidth(\\\"x\\\") / 2\"}, \"y\": {\"value\": 107}, \"text\": {\"signal\": \"datum.k\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"s\"}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Where the extra revenue came from, ₹ Cr'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B2E'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue bridge from Jan to May 2024 to Jan to May 2025: new routes, passengers, fares, route mix and dropped routes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

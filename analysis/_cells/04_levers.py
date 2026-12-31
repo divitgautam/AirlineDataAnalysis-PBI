@@ -23,7 +23,7 @@ fs = R[R.quadrant == "Fill seats"]
 lever1 = ((NET12.lf - fs.lf).clip(lower=0) * fs.seats * fs.fare).sum()
 ry = R[R.quadrant == "Raise yield"]; lever2 = 0.05 * ry.revenue.sum()
 rv = R[R.quadrant == "Review route"]; weak = rv[rv.rask <= rv.rask.quantile(.25)]
-# Value re-deployed seat-km at the NETWORK average RASK (conservative: Star-route RASK is inflated by the PNQ-BOM pricing outlier)
+# Value re-deployed seat-km at the NETWORK average RASK (conservative: Star routes earn more)
 lever3 = (weak.ask.sum() * NET12.rask) - weak.revenue.sum()
 I = kpis(L12[L12.market == "International"]); D = kpis(L12[L12.market == "Domestic"])
 lever4 = ((D.lf - I.lf) / 2) * I.seats * I.fare
@@ -61,20 +61,20 @@ facts = {
     "findings": [
         ["1. Growth came from routes, volume and fares. ", f"Revenue {chg(Y25['revenue'], Y24['revenue'])} on passengers {chg(Y25['pax'], Y24['pax'])}: "
          f"new routes {BR['new'] / dR:.0%} of the gain, passengers {BR['volume'] / dR:.0%}, fares {BR['price'] / dR:.0%}."],
-        ["2. Pune is the network. ", "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes earn 80%."],
-        ["3. 53 star routes carry 40% of revenue. ", f"48 routes sit below the network on both load factor and RASK (19% of revenue), led by BLR-BOM and DEL-GOX."],
-        ["4. RASK is on target. ", f"Rs {Y25['rask']:.3f} per seat-km in 2025, {chg(Y25['rask'], Y24['rask'])} vs last year; yield explains almost 90% of the gain."],
+        [f"2. {E['hub_city']} is the hub. ", f"{E['hub_share']:.0%} of revenue departs {E['hub3'][0]}; {E['touch3']:.0%} of flights touch {E['hub3'][0]}, {E['hub3'][1]} or {E['hub3'][2]}. {E['n80']} of {E['n_routes']} routes earn 80%."],
+        [f"3. {Q.routes['Star']:.0f} star routes carry {Q.revenue_share['Star']:.0%} of revenue. ", f"{Q.routes['Review route']:.0f} routes sit below the network on both load factor and RASK ({Q.revenue_share['Review route']:.0%} of revenue), led by {E['review_top'][0]} and {E['review_top'][1]}."],
+        ["4. RASK is on target. ", f"Rs {Y25['rask']:.3f} per seat-km in 2025, {chg(Y25['rask'], Y24['rask'])} vs last year; yield explains {E['yield_share']:.0%} of the gain."],
         ["5. International flies emptier. ", f"Load factor {Mk['lf']['International']:.0%} vs {Mk['lf']['Domestic']:.0%} domestic; its lower RASK is mostly longer stages."],
-        ["6. Summer is the soft spot. ", "Jul to Oct 2024 ran at 55.9% load factor and the lowest RASK; there is no weekday pattern."],
-        ["7. 2025 outlook: ", f"about Rs {fa.p50 / 1e7:.1f} Cr revenue if fares hold, Rs {fb.p50 / 1e7:.1f} Cr if they settle, vs Rs 40.1 Cr in 2024."],
+        ["6. Summer is the soft spot. ", f"Jul to Oct 2024 ran at {E['soft_lf']:.1%} load factor and the lowest RASK; there is no weekday pattern worth scheduling around."],
+        ["7. 2025 outlook: ", f"about Rs {fa.p50 / 1e7:.1f} Cr revenue if fares hold, Rs {fb.p50 / 1e7:.1f} Cr if they settle, vs Rs {E['rev_2024'] / 1e7:.1f} Cr in 2024."],
         ["8. Biggest lever: ", f"move capacity off the weakest routes (+Rs {LV.uplift.iloc[2] / 1e7:.2f} Cr a year), then a 5% fare rise on full, low-RASK routes (+Rs {LV.uplift.iloc[1] / 1e7:.2f} Cr)."],
     ],
     "data_notes": [
-        ["Distances corrected. ", "5,660 flights (14%) on 19 routes carried another route's distance (PNQ-BOM as 1,138 km, the Delhi-Mumbai distance). Great-circle distance from airport coordinates replaces them."],
-        ["PNQ-BOM pricing. ", "124 km but priced above BLR-BOM (834 km): its fare looks based on the wrong distance, so its RASK (Rs 1.68) is an outlier."],
+        ["City codes corrected. ", f"{f.city_corrected.sum():,} flights ({f.city_corrected.mean():.0%}) carried the wrong city: Mumbai departures were coded PNQ (Pune) and Delhi arrivals BOM (Mumbai). The recorded distance shows the right one."],
+        ["How we know. ", f"As recorded, no flight ever leaves Mumbai or lands in Delhi. Corrected, {(f.Origin + '-' + f.Destination).isin(set(f.Destination + '-' + f.Origin)).mean():.1%} of flights have a return route (from {(f.origin_recorded + '-' + f.destination_recorded).isin(set(f.destination_recorded + '-' + f.origin_recorded)).mean():.0%}). The recorded codes stay in the model."],
         ["Scaled figures. ", "No flight exceeds 66.7% load and fares average Rs 293 per passenger: passengers and revenue look scaled. Comparisons hold; absolute values are illustrative."],
-        ["Fare outliers flagged. ", "86 flights priced above 3x their route's median fare (0.5% of revenue) are flagged, not removed."],
-        ["Repeated flight numbers. ", "930 flights share a number, date and route with another flight but differ in seats, passengers and revenue: kept as separate flights."],
+        ["Fare outliers flagged. ", f"{f.fare_outlier.sum()} flights priced above 3x their route's median fare ({f.Revenue[f.fare_outlier].sum() / f.Revenue.sum():.1%} of revenue) are flagged, not removed."],
+        ["Repeated flight numbers. ", f"{f.duplicated(['date', 'FlightNumber', 'Origin', 'Destination']).sum()} flights share a number, date and route with another flight but differ in seats, passengers and revenue: kept as separate flights."],
         ["Definitions. ", "ASK = seats x km, RPK = passengers x km, RASK = revenue / ASK. Dates run 1 Jan 2024 to 31 May 2025; year-on-year compares Jan to May."],
     ],
 }

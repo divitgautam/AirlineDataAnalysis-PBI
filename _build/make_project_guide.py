@@ -146,8 +146,8 @@ com = pd.DataFrame([c.split("|", 2) for c in commits], columns=["Commit", "Date"
 com["Commit"] = com.Commit.map(lambda c: f"<code>{c}</code>")
 
 recon = pd.DataFrame([("Flights", "40,175"), ("Passengers", "2,214,543"), ("Seats", "3,767,214"), ("Revenue", "&#8377;64,89,72,690"),
-                      ("ASK (seat-km)", "4,142,864,685"), ("RPK", "2,424,978,029"), ("Routes", "179"),
-                      ("Distance-corrected flights", "5,660"), ("Fare outliers", "86")], columns=["Total", "Python = Power BI"])
+                      ("ASK (seat-km)", "4,450,097,847"), ("RPK", "2,609,707,811"), ("Routes", "196"),
+                      ("City-corrected flights", "11,974"), ("Distance-corrected flights", "3"), ("Fare outliers", "67")], columns=["Total", "Python = Power BI"])
 
 bugs = pd.DataFrame([
     ("Share column showed 100% on every airport row", "Share measure used ALLSELECTED(Route), so each airport was 100% of itself",
@@ -156,7 +156,8 @@ bugs = pd.DataFrame([
     ("Routes flipped in and out of &quot;review&quot;", "Network averages were recalculated inside the visual's own Top-N filter",
      "Network LF / RASK use REMOVEFILTERS(Flights[Route])"),
     ("Table showed only the Route column", "PBIR tableEx dropped measure columns in Desktop", "Switched to a matrix (pivotTable)"),
-    ("Route map squashed", "PNQ-BOM RASK 1.68 (fare based on the wrong distance)", "Y axis fixed at 0-0.6, outlier noted"),
+    ("Pune looked like the hub", "Mumbai departures coded PNQ, Delhi arrivals coded BOM; the first version corrected the distances instead", "City taken from the recorded distance; recorded codes kept"),
+    ("Title still said Pune after the fix", "Desktop moved the airport relationships to the renamed column", "Copy the columns instead of renaming; reconcile_pbi.py checks the relationships"),
     ("Cards showed &#8377;29M and 2M", "Auto display units", "Text measures in crore / millions"),
     ("CSV paths lost a letter (&quot;nalysis&quot;)", "Python read \\a as a control character", "Build paths with chr(92)"),
     ("PDF had 1 of 5 pages", "Read the export while Power BI was still writing it", "Wait until the file stops growing"),
@@ -164,7 +165,7 @@ bugs = pd.DataFrame([
 
 nbs = pd.DataFrame([
     ("00_load_clean", "Apply the cleaning rules; assert every total equals Power BI", "data/flights.parquet"),
-    ("01_audit", "14 data-quality checks (6 pass, 7 warn, 1 fail), each with a decision", "audit_findings.csv, docs/audit.md, docs/eda 01-03"),
+    ("01_audit", "14 data-quality checks (8 pass, 5 warn, 1 fail), each with a decision", "audit_findings.csv, docs/audit.md, docs/eda 01-03"),
     ("02_eda", "Distributions, calendar heatmap, quadrants, trends, correlations, markets", "eda_findings.csv, route_scorecard.csv, docs/eda 04-09"),
     ("03_forecast", "Passengers (trend + seasonality) x fare scenarios; rolling-origin backtest", "pbi_forecast*.csv, docs/ds/forecast_*"),
     ("04_levers", "Four revenue levers (illustrative) + facts for the report text", "pbi_levers.csv, report_facts.json, docs/ds/levers_sized"),
@@ -175,17 +176,18 @@ nbs["Notebook"] = nbs.Notebook.map(lambda n: f"<code>{n}.ipynb</code>")
 
 pq_steps = [("Csv.Document", "read the raw CSV via the <code>SourceFile</code> parameter"), ("Types", "integers, text"),
             ("Date.FromText", "dd-MM-yyyy &rarr; date"), ("Join airports x2", "origin and destination coordinates + country"),
+            ("City Corrected", "the reading (as recorded, BOM origin, DEL destination, both) closest to the recorded km"),
             ("Great-circle km", "haversine on lat/lon"), ("Distance Corrected", "recorded / great-circle outside 0.9-1.25"),
             ("Distance Km", "recorded, or great-circle when corrected"), ("Route, Market", "PNQ-BLR; Domestic / International"),
             ("ASK, RPK, Fare", "seats &times; km, passengers &times; km, revenue / passengers"),
             ("Route median fare", "Table.Group + join"), ("Fare Outlier", "fare &gt; 3 &times; route median")]
 
 pages_tbl = pd.DataFrame([
-    ("1. Network & Routes", "Q1", "Top routes, route map (LF vs RASK), airports by region, biggest routes to review"),
-    ("2. Demand Trends", "Q2", "2025 vs 2024 cards, monthly passengers and fare, LF by month, weekday"),
-    ("3. KPI: RASK", "Q3", "RASK vs target, monthly RASK and seat-km LF, domestic vs international drivers"),
-    ("4. Key Insights", "All", "Eight findings and six data notes, generated from the notebooks"),
-    ("5. Forecast & Levers", "Next steps", "Jun-Dec 2025 forecast (two fare scenarios, P10-P90), revenue levers"),
+    ("1. Network & Routes", "Q1", "Route map by revenue and position, KPI trends, revenue by action, biggest review routes"),
+    ("2. Demand Trends", "Q2", "Revenue against passengers, revenue bridge, load factor by month and weekday"),
+    ("3. KPI: RASK", "Q3", "Months on equal-RASK curves with the target, RASK by route length, domestic and international"),
+    ("4. Key Insights", "All", "Five questions with estimate, 95% range and decision; city-code check; limits"),
+    ("5. Forecast & Levers", "Next steps", "Forecast with 80% range in two fare scenarios, four levers, weeks per test"),
 ], columns=["Page", "Answers", "Contents"])
 
 files_tbl = pd.DataFrame([
@@ -201,7 +203,7 @@ files_tbl = pd.DataFrame([
 files_tbl["Path"] = files_tbl.Path.map(lambda p: f"<code>{E(p)}</code>")
 
 workflow = [("1 &middot; Setup", "folder, Git, parameters"), ("2 &middot; Profile", "shape, types, ranges"), ("3 &middot; Audit", "14 checks"),
-            ("4 &middot; Clean", "distance &amp; fare rules"), ("5 &middot; Model", "TMDL star schema"), ("6 &middot; Measures", f"{n_measures} DAX"),
+            ("4 &middot; Clean", "city &amp; fare rules"), ("5 &middot; Model", "TMDL star schema"), ("6 &middot; Measures", f"{n_measures} DAX"),
             ("7 &middot; Report", "5 PBIR pages"), ("8 &middot; Verify", "Python = Power BI"), ("9 &middot; Analyse", "EDA, data science, tests"),
             ("10 &middot; Theme", "Runway template"), ("11 &middot; Publish", "LinkedIn, GitHub, guide")]
 
@@ -215,7 +217,7 @@ body.append(f'''<section class="cover">
     <p class="cover-sub">How an airline network analysis was built in Power BI and Python, step by step:
     from a raw CSV of 40,175 flights to a verified 5-page report, a forecast, revenue levers and a published portfolio piece.</p>
     <div class="stats">
-      <div><b>40,175</b><span>flights</span></div><div><b>179</b><span>routes</span></div><div><b>38</b><span>airports</span></div>
+      <div><b>40,175</b><span>flights</span></div><div><b>196</b><span>routes</span></div><div><b>38</b><span>airports</span></div>
       <div><b>17</b><span>months of data</span></div><div><b>{n_measures}</b><span>DAX measures</span></div><div><b>5</b><span>report pages</span></div>
     </div>
     <img class="cover-img" src="{fig('docs/dashboard/01_network_routes.png')}">
@@ -237,7 +239,7 @@ body.append(section("0", "The brief and the answers",
     "The dataset came without questions, so the brief was set first: three questions an airline network team would ask.",
     table(pd.DataFrame([
         ("1. Network &amp; route performance", "Which routes and airports drive revenue; which underperform on load factor and fare?",
-         "Pune is the hub (31% of revenue). 45 of 179 routes make 80%. 53 star routes earn 40%; 48 routes trail on both LF and RASK (19%)."),
+         "Mumbai is the hub (25% of revenue). 53 of 196 routes make 80%. 66 star routes earn 36%; 44 routes trail on both LF and RASK (17%)."),
         ("2. Demand trends", "How are passengers, load factor and revenue moving, 2025 vs 2024?",
          f"Jan-May: passengers {facts['pax_yoy']}, revenue {facts['rev_yoy']}. Fares +{facts['fare_step']} from Nov 2024; LF {facts['lf_yoy_pp']} pp."),
         ("3. KPI design", "One KPI linking capacity to revenue", f"RASK = revenue per available seat-km: {facts['rask_2025'].replace('Rs ', '&#8377;')} in 2025, {facts['rask_yoy']}, on target."),
@@ -264,8 +266,8 @@ body.append(section("1", "Project setup", "Every Power BI project gets its own f
 
 # ---- step 2 profiling
 dd = pd.DataFrame([("FlightID", "int", "Unique flight key (not in date order)"), ("DepartureDate", "text dd-mm-yyyy", "1 Jan 2024 to 31 May 2025, no gaps"),
-                   ("Origin / Destination", "IATA code", "38 airports, 179 routes"), ("FlightNumber", "int", "Reused across up to 9 routes"),
-                   ("Distance", "km", "Recorded distance (14% wrong, see step 3)"), ("DomesticFlag", "0/1", "0 = touches AUH, DOH, JED, KWI or RUH"),
+                   ("Origin / Destination", "IATA code", "38 airports; 30% of flights carry a wrong code (step 3)"), ("FlightNumber", "int", "Reused across up to 9 routes"),
+                   ("Distance", "km", "Recorded distance (right; it exposed the wrong codes)"), ("DomesticFlag", "0/1", "0 = touches AUH, DOH, JED, KWI or RUH"),
                    ("Capacity", "seats", "87, 93, 95 or 99 (4 odd values)"), ("PaxCount", "passengers", "1 to 66"), ("Revenue", "rupees", "&#8377;347 to &#8377;1,25,813 per flight")],
                   columns=["Column", "Type", "What it holds"])
 body.append(section("2", "Profiling the data", "First pass in Python: shape, types, ranges and anything that looks wrong.",
@@ -280,15 +282,16 @@ body.append(section("2", "Profiling the data", "First pass in Python: shape, typ
 body.append(section("3", "Data audit", "14 checks, each recorded with a status. Notebook <code>01_audit.ipynb</code>; results in <code>audit_findings.csv</code>.",
     table(aud, cls="small") +
     f'<div class="two"><img src="{fig("docs/eda/02_distance_check.png")}"><div>'
-    + callout("The distance problem.", "86% of flights carry their true great-circle distance, so the field is real. The other 14% carry "
-              "<i>another route's</i> distance: PNQ-BOM recorded as 1,138 km is the Delhi-Mumbai distance; the true figure is 124 km.", "warn")
-    + callout("Why it matters.", "RASK divides revenue by seat-km. With wrong kilometres, every per-km number for the Mumbai and Pune routes would be wrong.")
+    + callout("The city-code problem.", "As recorded, no flight ever leaves Mumbai or lands in Delhi, and PNQ-BOM shows 1,138 km for a 124 km hop. "
+              "That is the Mumbai-Delhi distance: Mumbai departures were coded PNQ and Delhi arrivals BOM on 11,974 flights (30%).", "warn")
+    + callout("Why it matters.", "The first version trusted the codes and rebuilt the distances, so it named Pune the hub. Corrected, 99.6% of flights have a return route (49% as recorded).")
     + "</div></div>"))
 
 # ---- step 4 cleaning
 body.append(section("4", "Cleaning rules in Power Query", "The rules live in the model (Power Query M) and are mirrored line for line in <code>analysis/src/metrics.py</code>.",
     flow([(a, b) for a, b in pq_steps], "flow vertical") +
-    "<h3>The two rules, in plain words</h3><ol>"
+    "<h3>The rules, in plain words</h3><ol>"
+    "<li><b>City:</b> take the reading of the codes whose great-circle distance is closest to the recorded km; keep the recorded codes beside it.</li>"
     "<li><b>Distance:</b> keep the recorded km when it is within 0.9-1.25&times; the great-circle distance; otherwise use the great-circle km.</li>"
     "<li><b>Fare outlier:</b> flag a flight whose fare per passenger is above 3&times; its route's median. "
     "A per-km test was tried first and rejected: short routes naturally earn more per km, so it flagged every Pune-Mumbai flight.</li></ol>" +
@@ -321,7 +324,7 @@ body.append(section("7", "Building the report", "Pages are generated as PBIR JSO
 # ---- step 8 verification
 body.append(section("8", "Verification and fixes", "Nothing ships until Python and Power BI agree exactly, and every page has been looked at in Desktop.",
     "<div class='two'><div>" + table(recon) + "</div><div>" +
-    callout("Exact, not approximate.", "Notebook <code>00_load_clean</code> asserts these totals. Seat-km matching to the unit proves Power Query and Python compute the corrected distances identically.", "ok") +
+    callout("Exact, not approximate.", "Notebook <code>00_load_clean</code> asserts these totals. <code>_build/reconcile_pbi.py</code> also compares every route and every airport on both ends.", "ok") +
     "</div></div><h3>Problems found in Desktop, and how they were fixed</h3>" + table(bugs, cls="small")))
 
 # ---- step 8b expert review: the 10-point scorecard (docs/review/scorecard.md)
@@ -349,8 +352,8 @@ body.append(section("9", "Python analysis and EDA", "Seven notebooks, generated 
     f'<div class="two"><img src="{fig("docs/eda/06_route_quadrants.png")}"><img src="{fig("docs/eda/07_monthly_trend.png")}"></div>'
     f'<div class="two"><img src="{fig("docs/eda/05_month_weekday_heatmap.png")}"><img src="{fig("docs/eda/08_route_kpi_correlation.png")}"></div>' +
     "<ul><li><b>Calendar:</b> load factor moves 6 pp across months but 2.5 pp across weekdays.</li>"
-    "<li><b>Distance:</b> route RASK falls with stage length (rank correlation -0.37), so long routes need like-for-like comparisons.</li>"
-    "<li><b>Markets:</b> international flights run 10 pp emptier and earn 30% less per seat-km on stages 2.7x as long.</li></ul>"))
+    "<li><b>Distance:</b> route RASK falls with stage length (rank correlation -0.35), so long routes need like-for-like comparisons.</li>"
+    "<li><b>Markets:</b> international flights run 10 pp emptier and earn 24% less per seat-km on stages 2.5x as long.</li></ul>"))
 
 # ---- step 10 forecast & levers
 body.append(section("10", "Forecast and revenue levers", "Revenue = passengers &times; fare, forecast separately because they behave differently.",
@@ -364,17 +367,17 @@ body.append(section("10", "Forecast and revenue levers", "Revenue = passengers &
 
 # ---- step 10b data science review
 qa = pd.DataFrame([
-    ("Is revenue concentration more than flight counts explain?", "Gini 0.705 (CI 0.704-0.706) vs fair null 0.709: no; the schedule explains it"),
-    ("Are route quadrant labels stable?", "53% keep their quadrant (kappa 0.36, CI 0.22-0.50): a shortlist"),
-    ("Did load factor fall where fares rose?", "+10% fare ~ -0.19 pp (CI -0.50 to +0.19), 56 routes: null"),
-    ("Does international underperform at equal distance?", "RASK +4% (CI -28% to +51%): null; load factor -10.8 pp (CI -17.0 to -4.5)"),
+    ("Is revenue concentration more than flight counts explain?", "Gini 0.683 (CI 0.682-0.684) vs fair null 0.680: barely; the schedule explains it"),
+    ("Are route quadrant labels stable?", "52% keep their quadrant (kappa 0.35, CI 0.20-0.47): a shortlist"),
+    ("Did load factor fall where fares rose?", "+10% fare ~ -0.20 pp (CI -0.53 to +0.11), 63 routes: null"),
+    ("Does international underperform at equal distance?", "RASK -5% (CI -33% to +34%): null; load factor -11.7 pp (CI -17.8 to -5.6)"),
     ("Do weekday and month matter?", "Month eta&sup2; 0.57, weekday 0.055: schedule by season"),
-    ("Is the +15% RASK gain real?", "+14.9% (CI +8.4% to +22.1%); yield 88% of it; clears the +5% target"),
+    ("Is the +15% RASK gain real?", "+15.3% (CI +8.5% to +22.4%); yield 88% of it; clears the +5% target"),
 ], columns=["Question", "Result (95% CI)"])
 body.append(section("10b", "Data science review", "One chart per question: method, estimate with its interval, and what it changes. "
     "Notebook <code>05_data_science.ipynb</code>; write-up <code>docs/data_science_review.md</code>.",
     table(qa, cls="small") +
-    callout("What this changes.", "'Growth is price-led' needs a qualifier: fares within a route are 28% of the revenue growth; new routes and "
+    callout("What this changes.", "'Growth is price-led' needs a qualifier: fares within a route are 25% of the revenue growth; new routes and "
             "volume add more. International's low RASK is mostly stage length; its real gap is load factor. Quadrant labels are a shortlist, "
             "so the largest lever is the least certain. The RASK target result and the July-October soft season stand.", "warn") +
     f"<div class='two'><img src='{fig('docs/ds/q4_international_like_for_like.png')}'><img src='{fig('docs/ds/q3_fare_vs_load_factor.png')}'></div>"
@@ -388,8 +391,8 @@ body.append(section("10c", "Deep dives and recommendations as tests", "Notebook 
     f"<div class='two'><img src='{fig('docs/ds/rca_revenue_bridge.png')}'><img src='{fig('docs/ds/rca_load_factor_drivers.png')}'></div>"
     f"<div class='two'><img src='{fig('docs/ds/network_stage_pricing.png')}'><img src='{fig('docs/ds/tests_sample_size.png')}'></div>" +
     table(rt, cls="small") +
-    callout("Feasibility.", "Weekly route revenue varies by 22% even after route and week effects, so randomising whole routes would need years. "
-            "Randomising departures inside each route-week cancels those shocks (T1 in 10 weeks) at the risk of passengers switching "
+    callout("Feasibility.", "Weekly route revenue varies by 19% even after route and week effects, so randomising whole routes would need years. "
+            "Randomising departures inside each route-week cancels those shocks (T1 in 9 weeks) at the risk of passengers switching "
             "departures, so a win is confirmed on whole routes before rollout.", "info") +
     "<p><b>Considered and rejected:</b> cohorts, RFM and Kaplan-Meier (no passenger IDs), funnel and ROAS (no spend), CASK and profit "
     "(no costs), on-time analysis (no times), causal elasticity (no randomised prices), STL seasonality (17 months), ML forecasting "
@@ -421,13 +424,13 @@ body.append(section("&#8635;", "How to reproduce", "From a fresh clone, in this 
 # ---- lessons
 body.append(section("&#9733;", "Lessons learned", "What to carry into the next project.",
     "<ol class='lessons'>"
-    "<li><b>Check the denominator first.</b> A per-km KPI is only as good as its kilometres; geography caught a silent lookup error.</li>"
+    "<li><b>When two fields disagree, prove which one is wrong.</b> The first version corrected the distances; the city codes were the error.</li>"
     "<li><b>Compare like with like.</b> Short routes earn more per km; outliers must be judged within their route.</li>"
     "<li><b>Benchmarks must ignore the visual's own filter.</b> Use REMOVEFILTERS on the dimension, not ALLSELECTED.</li>"
     "<li><b>Price can move without volume falling.</b> Fares rose 39% and load factor still rose: test elasticity before assuming it.</li>"
     "<li><b>Generate, don't click.</b> Model, pages, notebooks, visuals and this guide are scripts, so the next project starts from them.</li>"
     "<li><b>Change model queries with Desktop closed;</b> measures can be changed live; pages go in through <i>Apply external changes</i>.</li>"
-    "<li><b>Choose a fair null.</b> Route concentration looked large (Gini 0.70) until the null kept the schedule: it gives 0.71.</li>"
+    "<li><b>Choose a fair null.</b> Route concentration looked large (Gini 0.68) until the null kept the schedule: it gives 0.68 too.</li>"
     "<li><b>Check that a test is feasible before proposing it.</b> Whole-route fare tests would need years here; departure-level ones need weeks.</li>"
     "<li><b>Bridge before you headline.</b> 'Price-led growth' was half the story: new routes and volume added more than fares.</li>"
     "<li><b>Say what the data can't support.</b> Load factor tops out at 66.7% and fares average &#8377;293: comparisons hold, rupees are illustrative.</li></ol>"))

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slc_scenario",
   "position": {
-    "x": 790,
+    "x": 850,
     "y": 8,
-    "z": 3000,
+    "z": 9000,
     "height": 56,
-    "width": 280,
-    "tabOrder": 3000
+    "width": 278,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "slicer",

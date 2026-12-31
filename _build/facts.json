@@ -1,0 +1,23 @@
+{
+ "metrics": [
+  "docs/ds/results.json",
+  "analysis/output/city_check.json"
+ ],
+ "pins": {
+  "README.md": [
+   "{q1.routes_80|d} of {q1.routes|d} routes make 80% of revenue",
+   "RASK {q6.change|+.1%} (95% CI {q6.change_ci.0|+.1%} to {q6.change_ci.1|+.1%})",
+   "{return.1|.1%} of flights have a return route ({return.0|.0%} as recorded)"
+  ],
+  "docs/data_science_review.md": [
+   "{q1.routes_80|d} of {q1.routes|d} routes make 80% of revenue",
+   "{q6.change|+.1%} (95% CI {q6.change_ci.0|+.1%} to {q6.change_ci.1|+.1%})",
+   "{bridge.new_routes|d} new routes",
+   "{bridge.dropped_routes|d} dropped routes"
+  ],
+  "docs/linkedin_post.md": [
+   "{q1.routes_80|d} of {q1.routes|d} routes make 80% of revenue",
+   "{bridge.new_routes|d} new routes"
+  ]
+ }
+}

@@ -1,93 +1,28 @@
 # Scorecard: AirlineDataAnalysis-PBI
 
-Reviewer: Claude, using the expert rubric `D:\Wolf\PBI\_knowledge\dashboard_scorecard.md` (v1).
-
-**Evidence:**
-- the PDF export (`docs/dashboard/AirlineDataAnalysis-PBI.pdf`) and the page images
-- the TMDL model
-- the Best Practice Analyzer check (`D:\Wolf\PBI\_knowledge\bpa_check.py`; results in `docs/review/bpa_results.json`)
-- Performance Analyzer in Desktop
-- Python reconciliation (notebook 00)
-- a colour-blindness simulation of every key colour pair
-- slicer tests: Market = International, Fare scenario = B, and a drill-through to a review route
+Reviewer: Claude (self-review), 31 Dec 2026, report v3 on branch `premium-v3`. Rubric: `D:\Wolf\PBI\_knowledge\dashboard_scorecard.md`;
+look: `D:\Wolf\PBI\_knowledge\premium_standard.md`. "Before" is the 1 Dec version, re-scored with what we know now.
 
 | # | Criterion | Before | After | What changed |
 |---|---|---|---|---|
-| 1 | Purpose and message | 0.75 | 1.0 | Titles are action titles driven by 14 DAX measures, so their numbers follow the Market, Year and Scenario slicers (e.g. "Pune is the hub (64% of revenue); 4 routes trail the network" for International). Wording adapts to the data ("stepped up", "lower", "held level"; "4 of 5 comparable months"). Every title was checked against Python. Testing found and fixed a bug: routes with no flights were counted as "trailing". |
-| 2 | Data trust and accuracy | 0.75 | 1.0 | Every page has a footer with the source, period, refresh date and caveat. Python = Power BI reconciliation is unchanged. Static narrative panels are labelled "(all flights)". |
-| 3 | KPI design | 0.75 | 1.0 | Every KPI card has a ▲▼ change line vs last year or vs target; status uses AA colours; RASK decomposes into seat-km load factor and yield. |
-| 4 | Chart choice and honesty | 0.5 | 1.0 | No dual axes (the RASK drivers share an index, 2024 = 100). The PNQ-BOM exclusion is stated. Bars are sorted and start at zero. The forecast has an 80% band. Lines are straight, not smoothed (24 Nov 2026: the Fluent 2 base theme smooths them by default; the theme now overrides it). |
-| 5 | Layout and hierarchy | 0.75 | 1.0 | Stratified pages on one template; no scrolling or clipped visuals in the export. |
-| 6 | Colour and accessibility | 0.5 | 1.0 | Alt text on all 111 visuals. AA contrast on status and change text. Simulated ΔE ≥ 26 (deuteranopia) on key pairs, with ▲▼ as a second cue. Phone layouts for every page. |
-| 7 | Declutter, text, formatting | 0.5 | 1.0 | One unit system (₹ Cr, M, ₹ per seat-km); direct labels; one-line legends. |
-| 8 | Interaction, navigation, devices | 0.5 | 1.0 | Route drill-through (tested on PNQ-BLR and BLR-BOM) with a dynamic headline. Route tooltip page. Page navigator. Market slicer synced across pages 1–3. Phone layouts. |
-| 9 | Insight and action | 0.75 | 1.0 | Recommended plan of ₹2.95 Cr a year (4.6–4.9% of 2025 revenue across the two fare scenarios). Lever confidence shown. Backtest −0.5% vs a naive −4.9%. |
-| 10 | Model and engineering | 0.75 | 1.0 | Best Practice Analyzer: 27 of 27 rules pass. 3 documented exceptions: the measure table, and two disconnected tables (Levers, Refresh Info). Changes: unused columns removed, fixed decimal instead of floating point, foreign keys hidden, keys marked, geographic data categories, IsAvailableInMdx off on hidden columns, DIVIDE everywhere, no BLANK-to-0 conversions, capitalised names, and descriptions on every visible table, column and measure (119 measures). DAX queries take 52–74 ms per visual. Generators rebuild everything. |
-| | Gates applied | max 7 | none | No clipped text, misleading encodings or unreconciled numbers. |
-| | **Total** | **6.5 / 10** | **10 / 10** | |
+| 1 | Purpose and message | 0.75 | 1.0 | Headlines are measures and stay true under each filter tested. A selection with no full prior year says so ("Flights began in Mar 2024") instead of showing +2042%. |
+| 2 | Data trust and accuracy | 0 | 1.0 | 11,974 wrong city codes corrected (they had made Pune the hub). `_build/reconcile_pbi.py` compares totals, every route and airport, levers and forecast with Python; it caught a stale lever table. |
+| 3 | KPI design | 0.75 | 1.0 | Tiles carry number, change, trend, low and peak. |
+| 4 | Chart choice and honesty | 0.75 | 1.0 | Route map, equal-RASK curves, revenue bridge that matches notebook 06 to the rupee, estimates shown with their 95% range. |
+| 5 | Layout and hierarchy | 0.75 | 1.0 | One main chart per page. Nothing clipped or blank in the PDF export. |
+| 6 | Colour and accessibility | 1.0 | 1.0 | Alt text on every visual, checked by preflight. Orange and blue groups also differ by label. |
+| 7 | Declutter, text, formatting | 0.75 | 1.0 | The text panels are gone; one unit system. |
+| 8 | Interaction, navigation, devices | 1.0 | 0.75 | Tested in Desktop: rail links, Market, Year and scenario slicers, airport, route and month hover, drill-through menu. The phone layout is not good enough: the charts have a fixed size and do not shrink. |
+| 9 | Insight and action | 0.75 | 1.0 | Page 4 answers five questions with a decision each; page 5 gives the weeks every test needs. |
+| 10 | Model and engineering | 1.0 | 1.0 | Preflight passes: model lint, 27 BPA rules, 71 Tabular Editor rules, layout check, kit in sync. |
+| | Gates applied | max 5 (wrong numbers) | none | |
+| | **Total** | **5 / 10** | **9.75 / 10** | |
 
-**What remains outside the rubric:**
-- **Report-page tooltip:** synthetic hover in Desktop could not trigger it. Its configuration is identical to what Desktop writes; check it with a real mouse once.
-- **BPA coverage:** the checker implements the core Microsoft BPA rules in Python, not the full Tabular Editor 2 rule file. Installing Tabular Editor and running the official rules would confirm the result independently.
+**Premium look: 5 / 5** (signature visual, clear hero, KPIs with trend, designed navigation, interaction that reveals something). The hovers were
+driven by Claude through the real pointer in Desktop, not by a person. Before and after: `docs/review/premium/pages_before_after.png`.
 
-## Re-score, 1 Dec 2026 (after the complete-analysis revisit and two report fix rounds)
+**Evidence:** PDF export of 31 Dec 2026 (`docs/dashboard/AirlineDataAnalysis-PBI.pdf`), `reconcile_pbi.py` and `preflight.py` run the same evening.
 
-**Evidence:** PDF export `docs/dashboard/AirlineDataAnalysis-PBI.pdf` (1 Dec 2026 09:51, after commit 0f799f6 at 09:45; cache.abf refreshed 09:50),
-pages rendered to `docs/dashboard/0*.png`; preflight PASSED incl. kit v1.4.2 (`toolkit/preflight.py`, run after regeneration);
-reconciliation `docs/reconciliation.md` (generated by notebook 00, asserts pass); layout verdicts `docs/review/preflight_layout.md`.
-Interaction checks (Market = International status, drill-through, tooltip, phone layout) were requested but no results were reported
-with the export, so criterion 8 rests on the 24 Nov tests; the interaction settings did not change apart from tooltip-card padding.
+**To reach 10:** a phone layout with native visuals. Also open: load every page once before a PDF export, because the first export left two panels of page 4 blank.
 
-| # | Criterion | 24 Nov | 1 Dec | Evidence for the change |
-|---|---|---|---|---|
-| 1 | Purpose and message | 1.0 | 1.0 | Page 2 headline now "Revenue outgrew passengers: revenue +71% on passengers +25%" (02_demand_trends.png) |
-| 2 | Data trust and accuracy | 1.0 | 1.0 | Totals unchanged and asserted (docs/reconciliation.md); footer "Refreshed 1 Dec 2026" on every page |
-| 3 | KPI design | 1.0 | 1.0 | Card values now sit clear of change lines (kit v1.4.2 padding; 03_kpi_rask.png) |
-| 4 | Chart choice and honesty | 1.0 | 1.0 | Unchanged encodings; RASK-by-market shows both international labels (₹0.112, ₹0.116) |
-| 5 | Layout and hierarchy | 1.0 | 1.0 | All titles on one line (pages 2-3); 32 px footer and navigator; insights panel fits (04_key_insights.png) |
-| 6 | Colour and accessibility | 1.0 | 1.0 | Status and change colours ≥ 4.5:1 on white and page; scatter markers ≥ 4.5:1; header alt text (preflight check_report OK) |
-| 7 | Declutter, text, formatting | 1.0 | 1.0 | Unchanged |
-| 8 | Interaction, navigation, devices | 1.0 | 1.0 | Not re-tested this round (see above); configuration unchanged |
-| 9 | Insight and action | 1.0 | 0.75 | Key Insights item 1 now matches the revenue bridge, but page 2's panel still says "Fares drove it" (fares are 28% of the growth, docs/data_science_review.md §3) and page 5 shows the levers as a "Recommended plan", not as the tests in the review (§5) |
-| 10 | Model and engineering | 1.0 | 1.0 | BPA 27/27, Tabular Editor BPA 0 errors, kit copy = toolkit v1.4.2 |
-| | Gates applied | none | none | No clipped text, misleading encodings or unreconciled numbers in the 1 Dec export |
-| | **Total** | **10 / 10** | **9.75 / 10** | |
-
-**To reach 10 again (one more export round):** page 2 panel `_build/build_report.py:176` ("Fares drove it" → growth came from new routes,
-volume and fares) and page 5 `txt_plan` `_build/build_report.py:305` (plan as tests: T1 fare test 10 weeks, T4 international, T2 promotion,
-T3 capacity pilot). Then re-run the interaction checks.
-
-## Re-score, 1 Dec 2026, round 4 (after commit 733da7c)
-
-**Evidence:** PDF `docs/dashboard/AirlineDataAnalysis-PBI.pdf` (10:04, after 733da7c at 10:01), pages re-rendered to `docs/dashboard/0*.png`;
-preflight PASSED incl. kit v1.4.2; Divit's Desktop screenshots, 1 Dec ~10:03: page 3 with Market = International (status "Watch" in
-amber, labels ₹0.112 / ₹0.116), drill-through to Route detail for PNQ-JED ("a star route"), hover on the page 1 top-routes bar, phone layout of page 1.
-
-| # | Criterion | Round 3 | Round 4 | Evidence |
-|---|---|---|---|---|
-| 1-7, 10 | (unchanged) | 1.0 each | 1.0 each | Page 5 headline now on one line: "2025 revenue ₹63.9 Cr; tested levers could add ₹2.95 Cr a year" (05_forecast_levers.png) |
-| 8 | Interaction, navigation, devices | 1.0 (not re-tested) | 0.75 | Slicer state, drill-through and phone cards work. **The route tooltip page does not show on a real hover**: the top-routes bar shows Power BI's default tooltip although `visualTooltip` (type ReportPage, section route_tip) is in visual.json and Desktop keeps it on save. It was never verified (24 Nov note: synthetic hover could not trigger it). The phone layout also leaves out the page headline (kit v1.4.2 drops `hdr_title` from phone layouts). |
-| 9 | Insight and action | 0.75 | 1.0 | Page 2 panel shows the revenue-bridge split; page 5 shows the levers as tests with MDE and weeks |
-| | Gates applied | none | none | No clipped text (the round 3 page 5 headline clip is fixed), misleading encodings or unreconciled numbers |
-| | **Total** | **9.75 / 10** | **9.75 / 10** | |
-
-**To reach 10:** make the report-page tooltip work (set it once by hand in Desktop on `bar_top_routes`, save, copy Desktop's JSON into
-`pbir_kit.add(..., tooltip_page=)`), and decide whether the phone layout should carry the headline.
-
-## Re-score, 1 Dec 2026, round 5 (after kit v1.4.3, commit e9bdb00)
-
-**Evidence:** PDF exported by Claude in Desktop at 10:27 (File › Export › Export to PDF, project opened from the .pbip after e9bdb00 at
-10:18), copied to `docs/dashboard/AirlineDataAnalysis-PBI.pdf`, pages re-rendered; preflight PASSED with kit v1.4.3 = toolkit v1.4.3.
-Tooltip: in Desktop, Format visual › General › Tooltips on `scatter_routes` (generated, never set by hand) shows Type "Report page",
-Page "Route tooltip"; with the old `'ReportPage'` value Desktop fell back to the default tooltip (Divit's round 4 hover). Desktop's own
-save of a hand-set tooltip uses `'Canvas'` (diff of `bar_top_routes`, 1 Dec). Synthetic hover cannot trigger tooltips, so the tooltip
-page rendering itself still needs one real-mouse hover.
-
-| # | Criterion | Round 4 | Round 5 | Evidence |
-|---|---|---|---|---|
-| 1-7, 9, 10 | (unchanged) | 1.0 each | 1.0 each | All five pages render full-size, nothing clipped (docs/dashboard/0*.png) |
-| 8 | Interaction, navigation, devices | 0.75 | 1.0 (pending one real hover) | Report-page tooltip now recognised by Desktop on all three route visuals; drill-through, slicer state and phone cards verified in round 4. Phone layout still omits the page headline (kit v1.4.3 design; the subtitle band remains) |
-| | Gates applied | none | none | |
-| | **Total** | **9.75 / 10** | **10 / 10, provided the real hover shows the Route tooltip page; otherwise 9.75** | |
-
-**Confirmed 1 Dec 2026:** Divit hovered a route on page 1 with a real mouse and the Route tooltip page appeared. Round 5 total: **10 / 10**, gates none.
+**History:** the 10 / 10 of 1 Dec 2026 does not stand, because the city codes were wrong then. Its rounds are in the Git history of this file.

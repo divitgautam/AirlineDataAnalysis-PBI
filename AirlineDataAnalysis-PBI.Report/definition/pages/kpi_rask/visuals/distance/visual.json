@@ -1,0 +1,381 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "distance",
+  "position": {
+    "x": 92,
+    "y": 508,
+    "z": 14000,
+    "height": 174,
+    "width": 610,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flights"
+                    }
+                  },
+                  "Property": "Route"
+                }
+              },
+              "queryRef": "Flights.Route",
+              "nativeQueryRef": "Route",
+              "active": true,
+              "displayName": "Route"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flights"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Flights.Market",
+              "nativeQueryRef": "Market",
+              "active": true,
+              "displayName": "Market"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Stage Length Km"
+                }
+              },
+              "queryRef": "_Measures.Avg Stage Length Km",
+              "nativeQueryRef": "Avg Stage Length Km",
+              "active": false,
+              "displayName": "Km"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RASK"
+                }
+              },
+              "queryRef": "_Measures.RASK",
+              "nativeQueryRef": "RASK",
+              "active": false,
+              "displayName": "RASK"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "_Measures.Revenue",
+              "nativeQueryRef": "Revenue",
+              "active": false,
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ASK"
+                }
+              },
+              "queryRef": "_Measures.ASK",
+              "nativeQueryRef": "ASK",
+              "active": false,
+              "displayName": "ASK"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Flights"
+                }
+              },
+              "queryRef": "_Measures.Flights",
+              "nativeQueryRef": "Flights",
+              "active": false,
+              "displayName": "Flights"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 570, \"height\": 114, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"all\", \"source\": \"dataset\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"ASK\\\"] > 0\"}, {\"type\": \"formula\", \"as\": \"e\", \"expr\": \"datum[\\\"ASK\\\"] * pow(datum[\\\"Km\\\"], -0.37)\"}, {\"type\": \"joinaggregate\", \"fields\": [\"Revenue\", \"e\"], \"ops\": [\"sum\", \"sum\"], \"as\": [\"tr\", \"te\"]}, {\"type\": \"formula\", \"as\": \"lvl\", \"expr\": \"datum.tr / datum.te\"}]}, {\"name\": \"r\", \"source\": \"all\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Flights\\\"] >= 30\"}, {\"type\": \"formula\", \"as\": \"gap\", \"expr\": \"datum[\\\"RASK\\\"] / (datum.lvl * pow(datum[\\\"Km\\\"], -0.37)) - 1\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"Revenue\", \"order\": \"descending\"}}]}, {\"name\": \"fit\", \"source\": \"all\", \"transform\": [{\"type\": \"aggregate\", \"fields\": [\"lvl\", \"Km\", \"Km\"], \"ops\": [\"max\", \"min\", \"max\"], \"as\": [\"lvl\", \"k0\", \"k1\"]}, {\"type\": \"formula\", \"as\": \"k\", \"expr\": \"sequence(0, 41)\"}, {\"type\": \"flatten\", \"fields\": [\"k\"], \"as\": [\"j\"]}, {\"type\": \"formula\", \"as\": \"km\", \"expr\": \"datum.k0 + datum.j / 40 * (datum.k1 - datum.k0)\"}, {\"type\": \"formula\", \"as\": \"y\", \"expr\": \"datum.lvl * pow(datum.km, -0.37)\"}, {\"type\": \"filter\", \"expr\": \"datum.y <= domain(\\\"y\\\")[1]\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"all\", \"field\": \"Km\"}, \"range\": [36, 552], \"zero\": true, \"nice\": true}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"r\", \"field\": \"RASK\"}, \"range\": [96, 22], \"zero\": true, \"nice\": true}, {\"name\": \"s\", \"type\": \"sqrt\", \"domain\": {\"data\": \"r\", \"field\": \"Revenue\"}, \"range\": [0, 230], \"zero\": true}], \"marks\": [{\"type\": \"symbol\", \"from\": {\"data\": \"r\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Km\"}, \"y\": {\"scale\": \"y\", \"field\": \"RASK\"}, \"size\": {\"scale\": \"s\", \"field\": \"Revenue\"}, \"fillOpacity\": {\"value\": 0.55}, \"stroke\": {\"value\": \"#FFFFFF\"}, \"strokeWidth\": {\"value\": 0.8}, \"fill\": {\"signal\": \"datum[\\\"Market\\\"] === \\\"International\\\" ? \\\"#C2441F\\\" : \\\"#1673C8\\\"\"}, \"tooltip\": {\"signal\": \"{\\\"Route\\\": datum[\\\"Route\\\"], \\\"Length\\\": format(datum[\\\"Km\\\"], \\\",.0f\\\") + \\\" km\\\", \\\"RASK\\\": \\\"₹\\\" + format(datum[\\\"RASK\\\"], \\\".3f\\\"), \\\"Against its length\\\": format(datum.gap, \\\"+.0%\\\"), \\\"Flights\\\": format(datum[\\\"Flights\\\"], \\\",\\\")}\"}}, \"hover\": {\"fillOpacity\": {\"value\": 1}}}}, {\"type\": \"line\", \"from\": {\"data\": \"fit\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"km\"}, \"y\": {\"scale\": \"y\", \"field\": \"y\"}, \"stroke\": {\"value\": \"#0B1B2E\"}, \"strokeWidth\": {\"value\": 1.8}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 562}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"●  International\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#C2441F\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 478}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"●  Domestic\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 408}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"Line: average RASK at that length\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}}], \"axes\": [{\"orient\": \"bottom\", \"scale\": \"x\", \"offset\": -18, \"format\": \",d\", \"tickCount\": 6, \"domainColor\": \"#D9E2EC\", \"ticks\": false, \"labelColor\": \"#5B6B7F\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 9.5}, {\"orient\": \"left\", \"scale\": \"y\", \"offset\": -30, \"format\": \".2f\", \"tickCount\": 3, \"domain\": false, \"ticks\": false, \"grid\": true, \"gridColor\": \"#EDF1F6\", \"gridWidth\": 1, \"labelColor\": \"#5B6B7F\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 9.5, \"tickBand\": \"center\", \"zindex\": 0}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "121D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "576D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Route\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Market\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Km\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"RASK\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Revenue\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"ASK\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Flights\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Longer routes earn less per seat-km: compare equal lengths (km)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B2E'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'RASK against route length for routes with 30 or more flights, with the network level at each length'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -607,7 +607,7 @@ table _Measures
 		lineageTag: c800c148-f268-41b3-bd85-d7e7bba5f05d
 
 	/// Page 2 headline: revenue vs passenger growth, Jan–May 2025 vs 2024.
-	measure 'Title Demand' = VAR r = CALCULATE ( [Revenue YoY %], 'Date'[Year] = 2025 ) VAR p = CALCULATE ( [Passengers YoY %], 'Date'[Year] = 2025 ) RETURN IF ( r > p, "Revenue outgrew passengers: ", "Passengers outgrew revenue: " ) & "revenue " & FORMAT ( r, "+0%;-0%" ) & " on passengers " & FORMAT ( p, "+0%;-0%" ) & " (Jan–May 2025 vs 2024)"
+	measure 'Title Demand' = VAR r = CALCULATE ( [Revenue YoY %], 'Date'[Year] = 2025 ) VAR p = CALCULATE ( [Passengers YoY %], 'Date'[Year] = 2025 ) RETURN "Revenue " & FORMAT ( r, "+0%;-0%" ) & " on passengers " & FORMAT ( p, "+0%;-0%" ) & ", Jan–May 2025 vs 2024"
 		displayFolder: 8 Titles
 		lineageTag: 66ac8c96-753c-4a46-8dc7-2784287e5afc
 
@@ -647,7 +647,7 @@ table _Measures
 		lineageTag: ebbb1e04-ca6e-44d0-925c-1aab5291e8b1
 
 	/// Page 5 headline: 2025 revenue for the selected fare scenario and the lever total.
-	measure 'Title Forecast' = "2025 revenue " & [F25 Revenue (Cr)] & "; tested levers could add " & [Lever Uplift (Cr)] & " a year"
+	measure 'Title Forecast' = "2025 revenue " & [F25 Revenue (Cr)] & "; four levers could add " & [Lever Uplift (Cr)] & " a year"
 		displayFolder: 8 Titles
 		lineageTag: 42d428fe-b1c4-4e3a-bc37-c4a6f9663352
 
@@ -656,11 +656,28 @@ table _Measures
 		displayFolder: 8 Titles
 		lineageTag: 9b879a04-62f4-4717-90fa-d8b99ceee032
 
+	/// Flights whose city code was corrected from the recorded distance.
+	measure 'City-Corrected Flights' = CALCULATE ( [Flights], Flights[City Corrected] = TRUE () )
+		formatString: #,##0
+		displayFolder: 3 Network
+		lineageTag: 277f6fcd-51b9-59e2-a736-a2ce4708bfc6
+
 	/// Route RASK against the network RASK, as a %.
 	measure 'RASK vs Network %' = IF ( NOT ISBLANK ( [Flights] ), DIVIDE ( [RASK] - [Network RASK], [Network RASK] ) )
 		formatString: +0%;-0%;0%
 		displayFolder: 9 Premium visuals
 		lineageTag: 76f3ad46-c200-5e83-a377-ea16d6ec8df8
+
+	/// RASK against what the network earns on routes of the same length (RASK falls about 0.37% per 1% of distance).
+	measure 'RASK vs Same Distance %' = VAR t = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( Flights[Route] ), "@x", [ASK] * POWER ( [Avg Stage Length Km], -0.37 ) ), REMOVEFILTERS ( Flights[Route] ) ) VAR lvl = DIVIDE ( CALCULATE ( [Revenue], REMOVEFILTERS ( Flights[Route] ) ), SUMX ( t, [@x] ) ) RETURN IF ( NOT ISBLANK ( [Flights] ), DIVIDE ( [RASK], lvl * POWER ( [Avg Stage Length Km], -0.37 ) ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Premium visuals
+		lineageTag: f3039273-1d1f-59f7-ac2d-8dabe3ee44dd
+
+	/// Page 1 context line, true for any filter.
+	measure 'Subtitle Network' = VAR air = COUNTROWS ( DISTINCT ( UNION ( VALUES ( Flights[Origin] ), VALUES ( Flights[Destination] ) ) ) ) VAR rare = COUNTROWS ( FILTER ( VALUES ( Flights[Route] ), [Flights] <= 2 ) ) RETURN FORMAT ( [Flights], "#,##0", "en-US" ) & " flights on " & DISTINCTCOUNT ( Flights[Route] ) & " routes between " & air & " airports, " & FORMAT ( MIN ( Flights[Departure Date] ), "mmm yyyy" ) & " to " & FORMAT ( MAX ( Flights[Departure Date] ), "mmm yyyy" ) & IF ( rare > 0, "  ·  " & rare & " routes flew only once or twice (faint on the map)" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 0a0ce476-3bd9-5304-85bd-2114c3c28758
 
 	/// Revenue for the whole selection, repeated on every month for the KPI trend tile.
 	measure 'Trend Headline Revenue' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Revenue], ALLSELECTED ( 'Date' ) ) & "" )
@@ -678,24 +695,141 @@ table _Measures
 		lineageTag: 12612bdb-5b75-564e-bc04-234c23bb3d32
 
 	/// Change line of the revenue tile: Jan to May 2025 against the same months of 2024.
-	measure 'Trend Change Revenue' = VAR d = CALCULATE ( [Revenue YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" )
+	measure 'Trend Change Revenue' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Revenue YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
 		displayFolder: 9 Premium visuals
 		lineageTag: 6959c761-125b-5ab7-89b7-b399996c56ea
 
 	/// Change line of the load factor tile, in points.
-	measure 'Trend Change Load Factor' = VAR d = CALCULATE ( [Load Factor YoY (pp)], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp Jan–May 2025 vs 2024" )
+	measure 'Trend Change Load Factor' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Load Factor YoY (pp)], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp Jan–May 2025 vs 2024" ) ) )
 		displayFolder: 9 Premium visuals
 		lineageTag: cf3995d9-5261-59d0-bbfd-2d067bc45078
 
 	/// Change line of the RASK tile.
-	measure 'Trend Change RASK' = VAR d = CALCULATE ( [RASK YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" )
+	measure 'Trend Change RASK' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [RASK YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
 		displayFolder: 9 Premium visuals
 		lineageTag: 59d797ae-e550-5f94-88c2-b2ef0f9e57ab
 
 	/// Action ribbon title: revenue share of star routes and of review routes.
-	measure 'Title Action Mix' = VAR r = CALCULATETABLE ( VALUES ( Flights[Route] ), REMOVEFILTERS ( Flights[Route] ) ) VAR s = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Star" ), [Revenue] ), SUMX ( r, [Revenue] ) ) VAR f = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Review route" ), [Revenue] ), SUMX ( r, [Revenue] ) ) RETURN FORMAT ( s, "0%" ) & " of revenue needs protecting; " & FORMAT ( f, "0%" ) & " needs fixing"
+	measure 'Title Action Mix' = VAR r = CALCULATETABLE ( VALUES ( Flights[Route] ), REMOVEFILTERS ( Flights[Route] ) ) VAR s = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Star" ), [Revenue] ), SUMX ( r, [Revenue] ) ) VAR f = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Review route" ), [Revenue] ), SUMX ( r, [Revenue] ) ) RETURN FORMAT ( s, "0%" ) & " of revenue needs protecting; " & FORMAT ( f, "0%" ) & " needs review"
 		displayFolder: 9 Premium visuals
 		lineageTag: 7f4f84d1-c7b4-5851-a91b-ec2dc974759b
+
+	/// Passengers for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Passengers' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Passengers], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 3870d9c0-cf36-530c-9f0e-fa15f4c4cc66
+
+	/// Avg Fare for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Avg Fare' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Avg Fare], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 442d6ecd-07c1-5598-a4ef-d88f1ad2a803
+
+	/// Flights for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Flights' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Flights], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: ea64f036-870d-5747-ab82-ded1a4e42b27
+
+	/// Yield for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Yield' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Yield], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: afeb67f2-1e3d-51ac-a6b3-592e8c7dfbd6
+
+	/// Seat-km LF for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Seat-km LF' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Seat-km LF], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 00c0270a-4d45-5f83-a4cd-be23812e0393
+
+	/// Yield per passenger-km against the same months of last year.
+	measure 'Yield YoY %' = DIVIDE ( [Yield per RPK] - [Yield per RPK PY], [Yield per RPK PY] )
+		formatString: 0.0%
+		displayFolder: 9 Premium visuals
+		lineageTag: a83445a5-8971-560e-b363-3daaa35110f6
+
+	/// Seat-km load factor against the same months of last year, in points.
+	measure 'Seat-km LF YoY (pp)' = IF ( NOT ISBLANK ( [Seat-km Load Factor PY] ), ( [Seat-km Load Factor %] - [Seat-km Load Factor PY] ) * 100 )
+		formatString: 0.0
+		displayFolder: 9 Premium visuals
+		lineageTag: 97f7f412-65c6-5478-91e0-694afc7a7be1
+
+	/// Change line of the Passengers tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Passengers' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Passengers YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: 0a976b0a-09cd-5f41-9a21-7f57f7e2e5dd
+
+	/// Change line of the Avg Fare tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Avg Fare' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Avg Fare YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: 9dbbea7a-9163-5393-931d-c3900023be09
+
+	/// Change line of the Flights tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Flights' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Flights YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: e09b363b-5ae6-5bfd-86c2-81f2a41c321e
+
+	/// Change line of the Yield tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Yield' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Yield YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: 1a3db991-dd59-5f60-bbdd-1901d7e45b96
+
+	/// Change line of the Seat-km LF tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Seat-km LF' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) VAR d = CALCULATE ( [Seat-km LF YoY (pp)], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "Flights began in " & FORMAT ( s, "mmm yyyy" ), IF ( NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp Jan–May 2025 vs 2024" ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: 8cd43c9f-9ced-5a12-b5b0-d1764160ba80
+
+	/// RASK tile: 2025 to date against its target (last year + 5%).
+	measure 'Trend Change Target' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) RETURN IF ( NOT ISBLANK ( [Flights] ), IF ( s > DATE ( 2024, 1, 31 ), "No full year to set a target", "2025: " & CALCULATE ( [Δ RASK Target], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) ) )
+		displayFolder: 9 Premium visuals
+		lineageTag: 4dde2f51-b766-50d1-8629-0644992c2221
+
+	/// Revenue in January to May 2024, for the revenue bridge.
+	measure 'Revenue Jan-May 2024' = CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024, 'Date'[Month No] <= 5 )
+		formatString: #,##0
+		displayFolder: 9 Premium visuals
+		lineageTag: aa1112fa-d604-565c-b667-80698fc11af6
+
+	/// Revenue in January to May 2025, for the revenue bridge.
+	measure 'Revenue Jan-May 2025' = CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025, 'Date'[Month No] <= 5 )
+		formatString: #,##0
+		displayFolder: 9 Premium visuals
+		lineageTag: be544665-2608-59d2-8725-585e183ffcb1
+
+	/// Passengers in January to May 2024, for the revenue bridge.
+	measure 'Passengers Jan-May 2024' = CALCULATE ( [Passengers], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2024, 'Date'[Month No] <= 5 )
+		formatString: #,##0
+		displayFolder: 9 Premium visuals
+		lineageTag: 31433132-7222-5d3c-bc7a-b6df690e40ba
+
+	/// Passengers in January to May 2025, for the revenue bridge.
+	measure 'Passengers Jan-May 2025' = CALCULATE ( [Passengers], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025, 'Date'[Month No] <= 5 )
+		formatString: #,##0
+		displayFolder: 9 Premium visuals
+		lineageTag: c7cec71e-b857-5dff-9671-e8de10c34883
+
+	/// The 2025 RASK target, the same on every month; blank when the selection has no full prior year.
+	measure 'RASK Target 2025' = IF ( NOT ISBLANK ( [Flights] ) && CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) <= DATE ( 2024, 1, 31 ), CALCULATE ( [RASK Target], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) )
+		formatString: 0.000
+		displayFolder: 9 Premium visuals
+		lineageTag: 43d8ce76-3ed8-57ee-b0dc-6e9fd5bd46c6
+
+	/// Page 2 headline; says so when the selection has no full prior year.
+	measure 'Headline Demand' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) RETURN IF ( s > DATE ( 2024, 1, 31 ), "These flights began in " & FORMAT ( s, "mmm yyyy" ) & ", no full year to compare", [Title Demand] )
+		displayFolder: 9 Premium visuals
+		lineageTag: 17aef261-3d40-508b-a40d-792888aff292
+
+	/// Page 3 headline; drops the target when the selection has no full prior year.
+	measure 'Headline RASK' = VAR s = CALCULATE ( MIN ( Flights[Departure Date] ), REMOVEFILTERS ( 'Date' ) ) RETURN IF ( s > DATE ( 2024, 1, 31 ), "RASK is " & CALCULATE ( [Card RASK], 'Date'[Year] = 2025 ) & " in 2025; no target, flights began in " & FORMAT ( s, "mmm yyyy" ), [Title RASK] )
+		displayFolder: 9 Premium visuals
+		lineageTag: 8134352f-0411-5cab-980e-d1ecb88b20db
+
+	/// Page 2 season grid title: range across months against range across weekdays.
+	measure 'Title Season' = VAR m = MAXX ( VALUES ( 'Date'[Year Month] ), [Load Factor %] ) - MINX ( VALUES ( 'Date'[Year Month] ), [Load Factor %] ) VAR d = MAXX ( VALUES ( 'Date'[Weekday] ), [Load Factor %] ) - MINX ( VALUES ( 'Date'[Weekday] ), [Load Factor %] ) RETURN "Load factor moves " & FORMAT ( m * 100, "0.0" ) & " pp by month, " & FORMAT ( d * 100, "0.0" ) & " pp by weekday"
+		displayFolder: 9 Premium visuals
+		lineageTag: 07c0ac19-77b9-5230-9474-8dc0e996bd77
+
+	/// Page 4 headline (notebook results for all flights).
+	measure 'Title Insights' = "Fares and international seats are ready to test; route labels need a pilot first"
+		displayFolder: 9 Premium visuals
+		lineageTag: 12731acf-ef67-5bae-b75a-f48fdb635046
 
 	column Hidden
 		isHidden

@@ -51,11 +51,12 @@ display(R.head(10)[["flights", "revenue", "share", "lf", "fare", "rask", "stage_
 R.to_csv(OUTPUT_DIR / "route_scorecard.csv")
 n80 = int((R.share.cumsum() < .8).sum() + 1)
 A = f.groupby("Origin").apply(kpis, include_groups=False).sort_values("revenue", ascending=False); A["share"] = A.revenue / A.revenue.sum()
-hub = f[f.Origin.isin(["PNQ", "BOM", "BLR"]) | f.Destination.isin(["PNQ", "BOM", "BLR"])].shape[0] / len(f)
+CITY = pd.read_csv(DATA_DIR.parents[1] / "reference" / "airports.csv").set_index("IATA").City
+top3 = list(A.index[:3]); hub = (f.Origin.isin(top3) | f.Destination.isin(top3)).mean()
 finding("Q1", "Concentration", f"Top 10 routes earn {R.share.head(10).sum():.0%} of revenue; {n80} of {len(R)} routes make 80%. "
         f"{(R.flights < 100).sum()} thin routes (<100 flights) add only {R.share[R.flights < 100].sum():.1%}.")
-finding("Q1", "Hubs", f"Pune is the main hub: {A.share['PNQ']:.0%} of revenue departs PNQ, then Bengaluru {A.share['BLR']:.0%} and Delhi {A.share['DEL']:.0%}. "
-        f"{hub:.0%} of flights touch PNQ, BOM or BLR.")
+finding("Q1", "Hubs", f"{CITY[top3[0]]} is the main hub: {A.share[top3[0]]:.0%} of revenue departs {top3[0]}, then {CITY[top3[1]]} {A.share[top3[1]]:.0%} and {CITY[top3[2]]} {A.share[top3[2]]:.0%}. "
+        f"{hub:.0%} of flights touch {top3[0]}, {top3[1]} or {top3[2]}.")
 finding("Q1", "Route quadrants", " | ".join(f"{q}: {int(r.routes)} routes, {r.revenue_share:.0%} of revenue" for q, r in Q.iterrows()))
 rv = R[R.quadrant == "Review route"].head(4)
 finding("Q1", "Routes to review", "Largest routes below the network on both load factor and RASK: " +
@@ -71,7 +72,7 @@ for q in QUAD_ORDER:
             fontsize=9, fontweight="bold", ha="right" if cx > .6 else "left")
 ax.axvline(NET.lf, color=GREY, ls="--", lw=1); ax.axhline(NET.rask, color=GREY, ls="--", lw=1)
 ax.text(NET.lf + .002, .58, f"network LF {NET.lf:.1%}", color=MUTED, fontsize=8); ax.text(.452, NET.rask + .01, f"network RASK ₹{NET.rask:.3f}", color=MUTED, fontsize=8)
-for rt in ["PNQ-BOM", "BLR-BOM", "DEL-GOX"]:
+for rt in list(R.index[:2]) + list(rv.index[:2]):
     ax.annotate(rt, (R.lf[rt], min(R.rask[rt], .6)), (5, 5), textcoords="offset points", fontsize=8, color=INK)
 pct_axis(ax, "x"); ax.set_xlim(.44, .665); ax.set_ylim(0, .62)
 ax.set_xlabel("Load factor"); ax.set_ylabel("RASK (₹ per seat-km, capped at 0.6)"); clean_axes(ax, grid="both")
@@ -79,7 +80,7 @@ headline(fig, f"{Q.routes['Star']:.0f} star routes earn {Q.revenue_share['Star']
          f"Each route's load factor and RASK against the network average, all flights Jan 2024 to May 2025; marker area = revenue; {len(R)} routes")
 c = np.corrcoef(np.log(R.stage_km), np.log(R.rask))[0, 1]
 footnote(fig, f"{SRC} Longer routes earn less per seat-km (log correlation {c:.2f}), so a low RASK on a long route is partly geometry: "
-         "notebook 05 (Q4) compares at equal stage length. PNQ-BOM (RASK ₹1.68) is capped at 0.6. Whether the labels are stable is tested in 05 (Q2).")
+         "notebook 05 (Q4) compares at equal stage length. RASK above 0.6 is drawn at 0.6. Whether the labels are stable is tested in 05 (Q2).")
 save(fig, "eda/06_route_quadrants")
 finding("Q1", "Stage length", f"Longer routes earn less per seat-km (log correlation {c:.2f}). Compare RASK between routes of similar length.")
 # %% [markdown]
@@ -115,7 +116,7 @@ for ax in axs:
     ax.axvline(step, color=GREY, lw=.8, ls=":"); clean_axes(ax); ax.axvspan(pd.Timestamp("2024-06-20"), pd.Timestamp("2024-10-15"), color=LTBRAND, alpha=.45, lw=0, zorder=0)
 axs[2].text(pd.Timestamp("2024-07-01"), .51, "Jul-Oct soft season", color=MUTED, fontsize=8)
 month_axis(axs[2], every=2)
-headline(fig, f"Fares stepped up {kq.fare/kp.fare-1:.0%} from Nov 2024 and load factor still rose ({kp.lf:.1%} to {kq.lf:.1%}): growth is price-led",
+headline(fig, f"Fares stepped up {kq.fare/kp.fare-1:.0%} from Nov 2024 and load factor still rose ({kp.lf:.1%} to {kq.lf:.1%}): demand held at higher prices",
          "Monthly passengers, average fare and load factor, Jan 2024 to May 2025 (17 full months); load factor axis starts at 50%")
 footnote(fig, f"{SRC} Passenger bars start at zero; the load-factor panel uses a narrow scale to show a 5 pp swing. A rise in fare alongside a rise in load "
          "factor is an association across time, not evidence that demand is price-insensitive (notebook 05, Q3).")
@@ -157,5 +158,6 @@ save(fig, "eda/09_market_compare")
 # %%
 F = pd.DataFrame(findings); F.to_csv(OUTPUT_DIR / "eda_findings.csv", index=False)
 json.dump({"net": NET.to_dict(), "yoy": yoy.to_dict(), "Y": Y.to_dict(), "quadrants": Q.to_dict(), "pre": kp.to_dict(), "post": kq.to_dict(),
-           "market": Mk.to_dict()}, open(OUTPUT_DIR / "eda_numbers.json", "w"), default=float, indent=1)
+           "market": Mk.to_dict(), "n_routes": len(R), "n80": n80, "hub3": top3, "hub_city": CITY[top3[0]], "hub_share": A.share[top3[0]], "touch3": hub,
+           "review_top": list(rv.index[:2]), "yield_share": yl_c / (yl_c + lf_c), "soft_lf": lo.pax.sum() / lo.seats.sum(), "rev_2024": f[f.date.dt.year == 2024].Revenue.sum()}, open(OUTPUT_DIR / "eda_numbers.json", "w"), default=float, indent=1)
 pd.set_option("display.max_colwidth", None); F

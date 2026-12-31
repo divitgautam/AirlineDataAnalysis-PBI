@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "mix_action",
   "position": {
     "x": 92,
@@ -11,7 +11,6 @@
   },
   "visual": {
     "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "dataset": {
@@ -45,6 +44,7 @@
               },
               "queryRef": "_Measures.Revenue ₹ Cr",
               "nativeQueryRef": "Revenue ₹ Cr",
+              "active": false,
               "displayName": "Revenue ₹ Cr"
             },
             {
@@ -60,6 +60,7 @@
               },
               "queryRef": "_Measures.Route Quadrant",
               "nativeQueryRef": "Route Quadrant",
+              "active": false,
               "displayName": "Position"
             }
           ]
@@ -80,7 +81,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"width\": 570, \"height\": 96, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"g\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"pos\", \"expr\": \"datum[\\\"Position\\\"]\"}, {\"type\": \"formula\", \"as\": \"rev\", \"expr\": \"datum[\\\"Revenue ₹ Cr\\\"]\"}, {\"type\": \"aggregate\", \"groupby\": [\"pos\"], \"fields\": [\"rev\", \"rev\"], \"ops\": [\"sum\", \"count\"], \"as\": [\"rev\", \"n\"]}, {\"type\": \"formula\", \"as\": \"ord\", \"expr\": \"indexof([\\\"Star\\\", \\\"Raise yield\\\", \\\"Fill seats\\\", \\\"Review route\\\"], datum.pos)\"}, {\"type\": \"stack\", \"field\": \"rev\", \"sort\": {\"field\": \"ord\"}, \"as\": [\"a\", \"b\"]}, {\"type\": \"joinaggregate\", \"fields\": [\"rev\"], \"ops\": [\"sum\"], \"as\": [\"tot\"]}]}], \"scales\": [{\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"signal\": \"[0, data(\\\"g\\\").length ? data(\\\"g\\\")[0].tot : 1]\"}, \"range\": [0, 570]}], \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 1\"}, \"x2\": {\"signal\": \"scale(\\\"x\\\", datum.b) - 1\"}, \"y\": {\"value\": 0}, \"height\": {\"value\": 70}, \"cornerRadius\": {\"value\": 4}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"#1673C8\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"#7FA6CC\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"#C3D3E3\\\" : \\\"#C2441F\\\"\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 22.400000000000002}, \"text\": {\"signal\": \"format(datum.rev / datum.tot, \\\".0%\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 24}, \"fontWeight\": {\"value\": \"normal\"}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" || datum.pos === \\\"Review route\\\" ? \\\"#FFFFFF\\\" : \\\"#0B1B2E\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 49.0}, \"text\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"Protect\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"Raise fares\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"Fill seats\\\" : \\\"Fix or move\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" || datum.pos === \\\"Review route\\\" ? \\\"#FFFFFF\\\" : \\\"#0B1B2E\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 85}, \"text\": {\"signal\": \"scale(\\\"x\\\", datum.b - datum.a) < 130 ? datum.n + \\\" routes\\\" : datum.n + \\\" routes · ₹\\\" + format(datum.rev, \\\".1f\\\") + \\\" Cr\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": \"normal\"}, \"fill\": {\"signal\": \"\\\"#5B6B7F\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}]}'"
+                  "Value": "'{\"width\": 570, \"height\": 96, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"g\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"pos\", \"expr\": \"datum[\\\"Position\\\"]\"}, {\"type\": \"formula\", \"as\": \"rev\", \"expr\": \"datum[\\\"Revenue ₹ Cr\\\"]\"}, {\"type\": \"aggregate\", \"groupby\": [\"pos\"], \"fields\": [\"rev\", \"rev\"], \"ops\": [\"sum\", \"count\"], \"as\": [\"rev\", \"n\"]}, {\"type\": \"formula\", \"as\": \"ord\", \"expr\": \"indexof([\\\"Star\\\", \\\"Raise yield\\\", \\\"Fill seats\\\", \\\"Review route\\\"], datum.pos)\"}, {\"type\": \"stack\", \"field\": \"rev\", \"sort\": {\"field\": \"ord\"}, \"as\": [\"a\", \"b\"]}, {\"type\": \"joinaggregate\", \"fields\": [\"rev\"], \"ops\": [\"sum\"], \"as\": [\"tot\"]}]}], \"scales\": [{\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"signal\": \"[0, data(\\\"g\\\").length ? data(\\\"g\\\")[0].tot : 1]\"}, \"range\": [0, 570]}], \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 1\"}, \"x2\": {\"signal\": \"scale(\\\"x\\\", datum.b) - 1\"}, \"y\": {\"value\": 0}, \"height\": {\"value\": 70}, \"cornerRadius\": {\"value\": 4}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"#1673C8\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"#7FA6CC\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"#C3D3E3\\\" : \\\"#C2441F\\\"\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 22.400000000000002}, \"text\": {\"signal\": \"format(datum.rev / datum.tot, \\\".0%\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 24}, \"fontWeight\": {\"value\": \"normal\"}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" || datum.pos === \\\"Review route\\\" ? \\\"#FFFFFF\\\" : \\\"#0B1B2E\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 49.0}, \"text\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"Protect\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"Raise fares\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"Fill seats\\\" : \\\"Review\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" || datum.pos === \\\"Review route\\\" ? \\\"#FFFFFF\\\" : \\\"#0B1B2E\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.a) + 10\"}, \"y\": {\"value\": 85}, \"text\": {\"signal\": \"scale(\\\"x\\\", datum.b - datum.a) < 130 ? datum.n + \\\" routes\\\" : datum.n + \\\" routes · ₹\\\" + format(datum.rev, \\\".1f\\\") + \\\" Cr\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": \"normal\"}, \"fill\": {\"signal\": \"\\\"#5B6B7F\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}}]}'"
                 }
               }
             },
@@ -123,6 +124,67 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "103D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "576D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Route\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Revenue ₹ Cr\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Position\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
                 }
               }
             }
@@ -279,6 +341,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

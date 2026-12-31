@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU10",
@@ -48,6 +48,9 @@
       }
     ]
   },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -65,13 +68,23 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Runway.json",
-          "path": "Runway.json",
-          "type": "CustomTheme"
-        },
-        {
           "name": "header_runway.svg",
           "path": "header_runway.svg",
+          "type": "Image"
+        },
+        {
+          "name": "rail_forecast.svg",
+          "path": "rail_forecast.svg",
+          "type": "Image"
+        },
+        {
+          "name": "rail_insights.svg",
+          "path": "rail_insights.svg",
+          "type": "Image"
+        },
+        {
+          "name": "rail_kpi_rask.svg",
+          "path": "rail_kpi_rask.svg",
           "type": "Image"
         },
         {
@@ -85,19 +98,9 @@
           "type": "Image"
         },
         {
-          "name": "rail_kpi_rask.svg",
-          "path": "rail_kpi_rask.svg",
-          "type": "Image"
-        },
-        {
-          "name": "rail_insights.svg",
-          "path": "rail_insights.svg",
-          "type": "Image"
-        },
-        {
-          "name": "rail_forecast.svg",
-          "path": "rail_forecast.svg",
-          "type": "Image"
+          "name": "Runway.json",
+          "path": "Runway.json",
+          "type": "CustomTheme"
         }
       ]
     }
@@ -110,8 +113,5 @@
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
   },
-  "linguisticSchemaSyncVersion": 2,
-  "publicCustomVisuals": [
-    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
-  ]
+  "linguisticSchemaSyncVersion": 2
 }

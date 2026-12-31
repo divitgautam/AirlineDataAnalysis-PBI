@@ -18,8 +18,8 @@ assert set(d["raw"].columns) == EXPECTED, set(d["raw"].columns) ^ EXPECTED
 # %%
 # Totals read from the Power BI model after refresh (DAX query). Python must reproduce them exactly.
 PBI = {"flights": 40175, "passengers": 2214543, "seats": 3767214, "revenue": 648972690,
-       "routes": 179, "distance_corrected_flights": 5660, "fare_outliers": 86,
-       "ask": 4142864685, "rpk": 2424978029}
+       "routes": 196, "city_corrected_flights": 11974, "distance_corrected_flights": 3, "fare_outliers": 67,
+       "ask": 4450097847, "rpk": 2609707811}
 rec = pd.DataFrame({"python": h[list(PBI)], "power_bi": pd.Series(PBI)}); rec["match"] = rec.python.round(0) == rec.power_bi
 assert rec["match"].all(), rec
 rec
@@ -43,6 +43,7 @@ lines = ["# Reconciliation (R1)", "",
          "| Measure | Python | Power BI | Match |", "|---|---:|---:|---|"]
 lines += [f"| {k} | {v:,.0f} | {PBI[k]:,.0f} | {'yes' if m else 'NO'} |" for k, v, m in zip(rec.index, rec.python, rec.match)]
 lines += ["", "## Derived KPIs (from the asserted sums)", "", "| KPI | Value |", "|---|---:|"] + [f"| {a} | {b} |" for a, b in derived]
-lines += ["", "Cleaning rules behind these totals: `docs/audit.md`. No rows are removed; 5,660 distances are replaced and 86 fare outliers flagged."]
+lines += ["", "Cleaning rules behind these totals: `docs/audit.md`. No rows are removed; "
+          f"{h.city_corrected_flights:,.0f} flights get a corrected city code, {h.distance_corrected_flights:,.0f} a rebuilt distance, and {h.fare_outliers:,.0f} fare outliers are flagged."]
 (DOCS / "reconciliation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines[-14:]))

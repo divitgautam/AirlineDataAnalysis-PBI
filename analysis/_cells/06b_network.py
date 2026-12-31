@@ -1,7 +1,7 @@
 # %% [markdown]
 # ## 6b.1 · The stage-length pricing curve and its outliers
 # Route fare per passenger vs corrected distance, log-log weighted least squares (weights = passengers). Routes whose residual is more than
-# 1.96 passenger-weighted residual SDs from the curve are priced unlike their distance. With 179 routes about 9 fall outside by chance, so only large, persistent misses are named.
+# 1.96 passenger-weighted residual SDs from the curve are priced unlike their distance. About 1 route in 20 falls outside by chance, so only large, persistent misses are named.
 # %%
 R = f.groupby("route").apply(kpis, include_groups=False)
 R["lfare"], R["ldist"] = np.log(R.fare), np.log(R.stage_km)
@@ -27,14 +27,14 @@ ax.set_xscale("log"); ax.set_yscale("log"); clean_axes(ax, grid="both"); ax.mino
 ax.set_xticks([150, 300, 500, 1000, 2000, 3500], ["150", "300", "500", "1,000", "2,000", "3,500"])
 ax.set_yticks([50, 100, 200, 500, 1000, 2000, 4000], ["50", "100", "200", "500", "1,000", "2,000", "4,000"])
 ax.set_xlabel("Route distance (km, corrected, log scale)"); ax.set_ylabel("Fare per passenger (₹, log scale)")
-pb = R.loc["PNQ-BOM"]
-headline(fig, f"Fares rise with distance (elasticity {cm.params.ldist:.2f}); PNQ-BOM ({pb.flights:,.0f} flights) is the big route off the curve: ₹{pb.fare:,.0f} for 124 km, {np.exp(pb.resid):.1f}x",
+top = named.iloc[0]
+headline(fig, f"Fares rise with distance (elasticity {cm.params.ldist:.2f}); {int(R.out.sum())} of {int((~R.thin).sum())} regular routes are priced off the curve, {named.index[0]} furthest ({np.exp(top.resid):.1f}x)",
          f"Route fare per passenger vs distance, log-log WLS fit (weights = passengers) with a band of +/-1.96 weighted residual SD; {len(R)} routes; amber = routes with 100+ flights outside the band ({int(R.out.sum())}); grey dots = thin routes under 100 flights ({int(R.thin.sum())})")
-footnote(fig, f"{SRC} {SCALED} Of {int((~R.thin).sum())} routes with 100+ flights about {0.05 * (~R.thin).sum():.0f} would fall outside by chance; {int(R.out.sum())} do ({'more than' if R.out.sum() > 1.5 * 0.05 * (~R.thin).sum() else 'about'} chance): short routes priced low, plus PNQ-BOM. PNQ-BOM sits {pb.z:.1f} SD above. Its fare matches the wrong "
-         "1,138 km recorded distance (audit check 14). Decision: review the fare basis of PNQ-BOM before any pricing test; keep it out of 'star' benchmarks.")
+footnote(fig, f"{SRC} {SCALED} Of {int((~R.thin).sum())} routes with 100+ flights about {0.05 * (~R.thin).sum():.0f} would fall outside by chance; {int(R.out.sum())} do ({'more than' if R.out.sum() > 1.5 * 0.05 * (~R.thin).sum() else 'about'} chance). "
+         f"{int((named.z < 0).sum())} are priced below the curve and {int((named.z > 0).sum())} above. Decision: check the fare basis of the named routes before any pricing test.")
 save(fig, "ds/network_stage_pricing")
 RES["stage_curve"] = dict(elasticity=float(cm.params.ldist), outside=int(R.out.sum()), expected_by_chance=0.05 * int((~R.thin).sum()),
-                          pnq_bom_ratio=float(np.exp(pb.resid)), pnq_bom_z=float(pb.z), named=list(named.index[:6]))
+                          top_ratio=float(np.exp(top.resid)), top_z=float(top.z), below=int((named.z < 0).sum()), named=list(named.index[:6]))
 # %% [markdown]
 # ## 6b.2 · Does the season repeat? Jan-May 2024 vs Jan-May 2025
 # Only 17 months exist, so a seasonal decomposition (STL) is not possible: the Jul-Oct dip is seen once. What can be checked is whether the

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "hdr_sub",
   "position": {
-    "x": 88,
+    "x": 77,
     "y": 38,
     "z": 7000,
     "height": 26,
@@ -10,25 +10,124 @@
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "cardVisual",
     "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Subtitle Network"
+                }
+              },
+              "queryRef": "_Measures.Subtitle Network",
+              "nativeQueryRef": "Subtitle Network",
+              "displayName": "Text"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "accentBar": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "40,175 flights on 179 routes between 38 airports, Jan 2024 to May 2025",
-                    "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#5B6B7F"
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7F'"
                     }
                   }
-                ]
+                }
               }
-            ]
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', sans-serif'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -105,7 +204,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "0D"
                 }
               }
             },
@@ -119,7 +218,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "0D"
                 }
               }
             },
@@ -139,7 +238,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'40,175 flights on 179 routes between 38 airports, Jan 2024 to May 2025'"
+                  "Value": "'Flights, routes, airports and period in the selection'"
                 }
               }
             }

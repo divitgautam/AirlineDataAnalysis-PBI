@@ -12,7 +12,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pbir_kit as k
 import airline_theme
+import premium_pages as pp
 import premium_vega as pv
+from premium_measures import STAGE_B
 airline_theme.apply(k)   # 'Runway' aviation theme; must run before the names below are imported
 from pbir_kit import (L, C, col, mea, qref, cat_filter, series_color_by_value, series_color_by_measure, Page, NO_CHROME,
                       NAVY, TEAL, AMBER, CORAL, SLATE, GREEN, INK, MUTED, WHITE, LINE, W, H, M, G)
@@ -22,6 +24,9 @@ k.init(ROOT / "AirlineDataAnalysis-PBI.Report")
 OUT = ROOT / "analysis" / "output"
 facts = json.loads((OUT / "report_facts.json").read_text(encoding="utf-8")) if (OUT / "report_facts.json").exists() else {}
 fx = lambda key, default="…": facts.get(key, default).replace("Rs ", "₹")
+# sized levers from notebook 04, keyed by the first word of their name: yearly uplift and number of routes
+_lev = {r["lever"].split(" ")[0]: r for r in csv.DictReader(open(OUT / "pbi_levers.csv", encoding="utf-8"))}
+LV, NR = {k_: float(r["uplift"]) for k_, r in _lev.items()}, {k_: r["basis"].split(" ")[0] for k_, r in _lev.items()}
 
 RED, GREY = airline_theme.CORAL, "#A7B4C4"
 ROUTE, MARKET, REGION = col("Flights", "Route"), col("Flights", "Market"), col("Origin Airport", "Region")
@@ -79,7 +84,7 @@ RX = 92                                    # content starts right of the navigat
 RAIL_LINKS = [(pg, label) for pg, label, _ in airline_theme.RAIL]
 
 
-def premium_frame(pg, title_measure, title, subtitle):
+def premium_frame(pg, title_measure, title, subtitle, subtitle_measure=None):
     """Page frame of the premium pages: navigation rail, dynamic headline on the light page, one muted context line, source line."""
     pg.rail(f"rail_{pg.name}.svg", RAIL_LINKS, airline_theme.RAIL_Y, airline_theme.RAIL_STEP, h=56)
     text = lambda name, x, y, w_, h_, field, size, colour, face, alt: pg.add(
@@ -88,22 +93,25 @@ def premium_frame(pg, title_measure, title, subtitle):
                  "value": [{"properties": {"fontSize": L(size), "fontColor": C(colour), "fontFamily": L(face)}, "selector": {"id": "default"}}]},
         container={**NO_CHROME, "padding": [{"properties": {"top": L(0), "bottom": L(0), "left": L(0), "right": L(0)}}]})
     text("hdr_title", RX - 15, 8, 868, 34, title_measure, 17, INK, k.FONT_BOLD, f"Page headline: {title}")
-    pg.add("hdr_sub", "textbox", RX - 4, 38, 868, 26, alt=subtitle,
+    if subtitle_measure:
+        text("hdr_sub", RX - 15, 38, 868, 26, subtitle_measure, 9, MUTED, k.FONT, subtitle)
+    else: pg.add("hdr_sub", "textbox", RX - 4, 38, 868, 26, alt=subtitle,
            objects={"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "9pt", "color": MUTED}}]}]}}]},
            container={**NO_CHROME, "padding": [{"properties": {"top": L(2), "bottom": L(0), "left": L(4), "right": L(0)}}]})
     text("ftr_text", RX - 15, 692, 900, 22, FOOTER, 8, MUTED, k.FONT, "Report footer: data source, refresh date and caveat")
 
 
 p = Page("network", "1 Network")
-premium_frame(p, mea("Title Network"), "Pune is the hub (31% of revenue); 48 routes trail the network",
-              "40,175 flights on 179 routes between 38 airports, Jan 2024 to May 2025")
+premium_frame(p, mea("Title Network"), "busiest departure city, its revenue share and the routes that trail the network",
+              "Flights, routes, airports and period in the selection", mea("Subtitle Network"))
 p.slicer("slc_market", MARKET, "Market", 976, 140)
 p.slicer("slc_year", YEAR, "Year", 1124, 140)
 REV_CR, POS = (mea("Revenue ₹ Cr"), "Revenue ₹ Cr"), (mea("Route Quadrant"), "Position")
-p.deneb("map_routes", RX, 72, 776, 424, pv.route_map(736, 350), [(ROUTE, "Route"), REV_CR, (mea("Load Factor %"), "Load factor"), (mea("RASK"), "RASK"), POS],
+p.deneb("map_routes", RX, 72, 776, 424, pv.route_map(736, 350), [(ROUTE, "Route"), (mea("Flights"), "Flights"), REV_CR, (mea("Load Factor %"), "Load factor"), (mea("RASK"), "RASK"), POS,
+         (mea("RASK vs Same Distance %"), "Distance gap")],
         title="Every route, as wide as the revenue it earns", dark=pv.NIGHT,
-        subtitle="Hover an airport to see only its routes · click a group below to isolate it, double-click to reset",
-        alt="Map of 179 routes. Line width is revenue; blue routes beat the network on load factor and RASK, orange routes trail on both.")
+        subtitle="Hover an airport to see only its routes · click a group to isolate it, double-click to reset",
+        alt="Map of every route in the selection. Line width is revenue; blue routes beat the network on load factor and RASK, orange routes trail on both.")
 for i, (nm, label, value, fmt, kw) in enumerate([
         ("Revenue", "Revenue, ₹ Cr a month", mea("Revenue ₹ Cr"), ".1f", {}),
         ("Load Factor", "Load factor", mea("Load Factor %"), ".1f", {"scale": 100, "suffix": "%"}),
@@ -115,135 +123,23 @@ p.deneb("mix_action", RX, 508, 610, 174, pv.action_ribbon(570, 96), [(ROUTE, "Ro
         title=mea("Title Action Mix"), subtitle="Share of revenue by what each route group needs",
         alt="Revenue share by route group: star, raise yield, fill seats and review routes")
 p.deneb("ladder_review", 714, 508, 550, 174, pv.review_ladder(508, 114),
-        [(ROUTE, "Route"), REV_CR, POS, (mea("LF vs Network (pp)"), "Load gap"), (mea("RASK vs Network %"), "RASK gap")],
-        title="Biggest review routes: behind the network on load and on RASK", alt="Six biggest review routes with revenue, load factor gap and RASK gap")
+        [(ROUTE, "Route"), REV_CR, POS, (mea("LF vs Network (pp)"), "Load gap"), (mea("RASK vs Network %"), "RASK gap"),
+         (mea("RASK vs Same Distance %"), "Distance gap")],
+        title="Biggest review routes, also judged against routes of the same length", alt="Six biggest review routes with revenue, load factor gap, RASK gap and RASK gap at the same distance")
 pages.append(p)
 
-# =====================================================================
-# PAGE 2 - Demand trends  (brief Q2)
-# =====================================================================
-p = Page("trends", "2 Demand")
-p.header("Revenue outgrew passengers: revenue +71% on passengers +25% (Jan–May 2025 vs 2024)",
-         "Cards: Jan to May 2025 vs Jan to May 2024 (like-for-like)  |  Load factor = passengers / seats", title_measure=mea("Title Demand"), title_w=998)
-p.slicer("slc_market", MARKET, "Market", 1086, 178)
-p.cards([
-    ("card_pax", mea("Card Passengers"), "Passengers 2025 YTD", D("Passengers"), DC("Passengers")),
-    ("card_rev", mea("Card Revenue"), "Revenue 2025 YTD", D("Revenue"), DC("Revenue")),
-    ("card_fare", mea("Card Avg Fare"), "Average fare", D("Avg Fare"), DC("Avg Fare")),
-    ("card_flights", mea("Card Flights"), "Flights", D("Flights"), DC("Flights")),
-    ("card_lf", mea("Card Load Factor"), "Load factor", D("Load Factor"), DC("Load Factor")),
-], filters=Y2025)
-half = (W - 2 * M - G) // 2
-p.add("col_pax_month", "clusteredColumnChart", M, row2_y, half, row2_h,
-      roles={"Category": [YM], "Y": [(mea("Passengers (K)"), "Passengers (thousands)")]},
-      title=mea("Title Pax Months"), subtitle="Passengers per month, thousands",
-      objects={**NO_AXIS_TITLES, "dataPoint": [{"properties": {"fill": C(TEAL)}}]},
-      sort=[(YM, "Ascending")])
-p.add("line_fare_month", "lineChart", M + half + G, row2_y, W - 2 * M - half - G, row2_h,
-      roles={"Category": [YM], "Y": [(mea("Avg Fare"), "Average fare")]},
-      title=mea("Title Fare Step"), subtitle="Average fare per passenger, ₹ · Nov 2024–May 2025 vs Jan–Oct 2024",
-      objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(AMBER)}}],
-               "lineStyles": [{"properties": {"strokeWidth": L(3), "showMarker": L(True)}}],
-               "valueAxis": [{"properties": {"start": L(0), "showAxisTitle": L(False)}}]},
-      sort=[(YM, "Ascending")])
-c3 = (W - 2 * M - 2 * G) / 3
-x1, x2, x3 = M, round(M + c3 + G), round(M + 2 * (c3 + G))
-p.add("line_lf_month", "lineChart", x1, row3_y, round(c3), row3_h,
-      roles={"Category": [MONTH], "Y": [(mea("Load Factor %"), "Load factor")], "Series": [YEAR]},
-      title=mea("Title LF Months"), subtitle="Load factor by month, 2024 (grey) vs 2025 (blue)",
-      objects={**NO_AXIS_TITLES, **LEGEND_TOP, "dataPoint": YEAR_COLORS,
-               "lineStyles": [{"properties": {"strokeWidth": L(3), "showMarker": L(True)}}]},
-      sort=[(MONTH, "Ascending")])
-p.add("col_weekday", "clusteredColumnChart", x2, row3_y, round(c3), row3_h,
-      roles={"Category": [WEEKDAY], "Y": [(mea("Avg Passengers per Flight"), "Passengers per flight")]},
-      title=mea("Title Weekday"), subtitle="Average passengers per flight by weekday",
-      objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(TEAL)}}],
-               "valueAxis": [{"properties": {"show": L(False)}}]},
-      sort=[(WEEKDAY, "Ascending")])
-p.textbox("txt_trends", x3, row3_y, round(c3), row3_h, "What this tells us (all flights)", [
-    (f"{fx('pax_yoy')} ", "more passengers and "),
-    (f"{fx('rev_yoy')} ", "more revenue in Jan to May 2025 than a year earlier."),
-    ("Where it came from: ", f"new routes {fx('growth_new')} of the revenue gain, more passengers {fx('growth_pax')}, "
-                             f"same-route fares {fx('growth_fare')} (revenue bridge)."),
-    ("Fares ", f"stepped up about {fx('fare_step', '35%')} in Nov 2024 and load factor still rose {fx('lf_yoy_pp')} pp to {fx('lf_2025')}."),
-    ("Action: ", "schedule by route and month (July–October is the soft season), not by day of week."),
-])
-p.footer(FOOTER)
-pages.append(p)
-
-# =====================================================================
-# PAGE 3 - KPI: RASK  (brief Q3)
-# =====================================================================
-p = Page("kpi_rask", "3 RASK")
-p.header("RASK is ₹0.176 in 2025, up 15% and ahead of its ₹0.160 target",
-         "RASK = revenue / (seats x km) = seat-km load factor x yield per RPK  |  Target = same period last year + 5%  |  Cards: Jan to May 2025", title_measure=mea("Title RASK"), title_w=998)
-p.slicer("slc_market", MARKET, "Market", 1086, 178)
-p.cards([
-    ("card_rask", mea("Card RASK"), "RASK 2025 YTD", D("RASK"), DC("RASK")),
-    ("card_target", mea("Card RASK Target"), "Target (last year + 5%)", mea("Δ RASK Target"), mea("Δ RASK Target Color")),
-    ("card_status", mea("RASK Status"), "Status"),
-    ("card_slf", mea("Card Seat-km LF"), "Seat-km load factor", D("Seat-km LF"), DC("Seat-km LF")),
-    ("card_yield", mea("Card Yield"), "Yield per RPK", D("Yield"), DC("Yield")),
-], filters=Y2025, small=("card_status",))
-for v in p.visuals:
-    if v["name"] == "card_status":
-        v["visual"]["objects"]["value"] = [{"properties": {"fontSize": L(18), "fontColor": {"solid": {"color": {"expr": mea("RASK Status Color")}}}},
-                                            "selector": {"id": "default"}}]
-        v["visual"]["objects"]["accentBar"] = [{"properties": {"show": L(True), "color": {"solid": {"color": {"expr": mea("RASK Status Color")}}}},
-                                                "selector": {"id": "default"}}]
-r2h = 306
-r3y = row2_y + r2h + G
-r3h = row3_end - r3y
-lw = round((W - 2 * M - G) * 0.38)
-p.add("col_rask_market", "clusteredColumnChart", M, row2_y, lw, r2h,
-      roles={"Category": [MARKET], "Y": [(mea("RASK"), "RASK")], "Series": [YEAR]},
-      title=mea("Title RASK Market"), subtitle="RASK (₹ per seat-km) by market, 2024 (grey) vs 2025 YTD (blue)",
-      objects={**NO_AXIS_TITLES, **LABELS, **LEGEND_TOP, "dataPoint": YEAR_COLORS, "valueAxis": [{"properties": {"show": L(False)}}],
-               # wider bars (smaller category gap) so the near-equal international labels (₹0.112 / ₹0.116) both fit
-               "categoryAxis": [{"properties": {"showAxisTitle": L(False), "innerPadding": L(10)}}]},
-      sort=[(MARKET, "Ascending")])
-RI, YI, SI = mea("RASK Index"), mea("Yield Index"), mea("Seat-km LF Index")
-p.add("line_rask_index", "lineChart", M + lw + G, row2_y, W - 2 * M - lw - G, r2h,
-      roles={"Category": [YM], "Y": [(RI, "RASK"), (YI, "Yield per RPK"), (SI, "Seat-km load factor")]},
-      title="RASK follows yield, not load factor", subtitle="Index, 2024 average = 100 · one scale, so the lines compare directly",
-      objects={**NO_AXIS_TITLES, **LEGEND_TOP,
-               "dataPoint": [series_color_by_measure(RI, NAVY), series_color_by_measure(YI, airline_theme.AMBER), series_color_by_measure(SI, GREY)],
-               "lineStyles": line_styles((RI, 4, True), (YI, 2, False), (SI, 2, False))},
-      sort=[(YM, "Ascending")])
-mw = 700
-p.add("mx_market", "pivotTable", M, r3y, mw, r3h,
-      roles={"Rows": [MARKET],
-             "Values": [(mea("Flights"), "Flights"), (mea("Avg Stage Length Km"), "Stage km"),
-                        (mea("Seat-km Load Factor %"), "Seat-km LF"), (mea("Yield per RPK"), "Yield / RPK"),
-                        (mea("RASK"), "RASK"), (mea("Revenue Share %"), "Revenue share")]},
-      title=mea("Title Market Gap"), subtitle="Longer stages earn less per km: compare like with like",
-      sort=[(mea("Revenue"), "Descending")])
-p.textbox("txt_kpi", M + mw + G, r3y, W - 2 * M - mw - G, r3h, "Why RASK (all flights)", [
-    ("Formula: ", "seat-km load factor x yield per RPK: it rises by filling seats or by earning more per passenger-km."),
-    ("2025: ", f"{fx('rask_2025')} per seat-km, {fx('rask_yoy')} vs last year; yield explains almost 90% of the gain."),
-    ("Action: ", "protect yield on full routes; grow load factor on international, where seats sit empty."),
-])
-p.footer(FOOTER)
-pages.append(p)
-
-# =====================================================================
-# PAGE 4 - Key insights (text comes from analysis/output/report_facts.json)
-# =====================================================================
-if facts.get("findings"):
-    p = Page("insights", "4 Insights")
-    p.header("Eight findings, ranked by business impact", "From 40,175 flights, Jan 2024 to May 2025  |  Data notes explain every rule applied")
-    half = (W - 2 * M - G) // 2
-    p.textbox("txt_findings", M, 80, half, row3_end - 80, "Business findings", [tuple(x) for x in facts["findings"]], accent=TEAL,
-              size="13pt", gap=True)
-    p.textbox("txt_dq", M + half + G, 80, W - 2 * M - half - G, row3_end - 80, "Data and model notes",
-              [tuple(x) for x in facts["data_notes"]], accent=CORAL, size="13pt", gap=True)
-    p.footer(FOOTER)
-    pages.append(p)
+N = pp.notebook_rows()                      # rows of the visuals that show notebook results (all flights)
+ORDER = (col("Date", "Year Month Key"), "Order")
 
 
-# =====================================================================
-# PAGE 5 - Forecast Jun-Dec 2025 and revenue levers (analysis/03_forecast, 04_levers)
-# =====================================================================
+def tiles(pg, rows):
+    """Three KPI trend tiles right of the hero. rows: headline name, label, value, d3 format, options, change measure."""
+    for i, (nm, label, value, fmt, kw, chg) in enumerate(rows):
+        pg.deneb(f"kpi_{i + 1}", 880, 72 + round(i * 143.5), 384, 137, pv.kpi_trend(label, fmt, 344, 106, **kw),
+                 [(YM, "Month"), ORDER, (value, "Value"), (mea(f"Trend Headline {nm}"), "Headline"), (mea(f"Trend Change {chg or nm}"), "Change")],
+                 alt=f"{label}: total for the selection and monthly trend with its low and peak marked")
+
+
 def default_slicer(pg, name, t, c, label, x, w, value):
     flt = {"Version": 2, "From": [{"Name": "s", "Entity": t, "Type": 0}],
            "Where": [{"Condition": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": c}}],
@@ -259,56 +155,91 @@ def default_slicer(pg, name, t, c, label, x, w, value):
                       "padding": [{"properties": {"top": L(2), "bottom": L(2), "left": L(8), "right": L(8)}}]})
 
 
+# =====================================================================
+# PAGE 2 - Demand trends  (brief Q2)
+# =====================================================================
+p = Page("trends", "2 Demand")
+premium_frame(p, mea("Headline Demand"), "revenue growth against passenger growth, Jan to May 2025 vs 2024",
+              "Load factor = passengers / seats  ·  Fares are averages per passenger  ·  Growth compares January to May of both years")
+p.slicer("slc_market", MARKET, "Market", 1124, 140)
+p.deneb("hero_gap", RX, 72, 776, 424, pp.demand_gap(736, 350), [(YM, "Month"), ORDER, (mea("Revenue"), "Revenue"), (mea("Passengers"), "Passengers")],
+        title="Revenue against passengers, month by month", dark=pv.NIGHT, subtitle="Both as an index, 2024 average = 100 · the shaded gap is what fares added or took away",
+        alt="Revenue and passengers as an index by month with the gap shaded and the November 2024 fare step marked")
+tiles(p, [("Passengers", "Passengers, thousands a month", mea("Passengers (K)"), ".0f", {}, None),
+          ("Avg Fare", "Average fare, ₹", mea("Avg Fare"), ",.0f", {}, None),
+          ("Flights", "Flights a month", mea("Flights"), ",.0f", {}, None)])
+p.deneb("bridge", RX, 508, 610, 174, pp.bridge(570, 114), [(ROUTE, "Route"), (mea("Revenue Jan-May 2024"), "R0"), (mea("Passengers Jan-May 2024"), "P0"),
+                                                           (mea("Revenue Jan-May 2025"), "R1"), (mea("Passengers Jan-May 2025"), "P1")],
+        title="Where the extra revenue came from, ₹ Cr", alt="Revenue bridge from Jan to May 2024 to Jan to May 2025: new routes, passengers, fares, route mix and dropped routes")
+p.deneb("season", 714, 508, 550, 174, pp.season_grid(508, 114), [(YM, "Month"), ORDER, (WEEKDAY, "Weekday"), (col("Date", "Weekday No"), "Day"), (mea("Load Factor %"), "Load factor")],
+        title=mea("Title Season"), alt="Load factor by month and weekday; darker squares are fuller flights")
+pages.append(p)
+
+# =====================================================================
+# PAGE 3 - KPI: RASK  (brief Q3)
+# =====================================================================
+p = Page("kpi_rask", "3 RASK")
+premium_frame(p, mea("Headline RASK"), "RASK in 2025 against its target",
+              "RASK = revenue per seat-km = seat-km load factor × yield per passenger-km  ·  Target = the same months of last year + 5%")
+p.slicer("slc_market", MARKET, "Market", 1124, 140)
+p.deneb("hero_plane", RX, 72, 776, 424, pp.rask_plane(736, 350),
+        [(YM, "Month"), ORDER, (mea("Seat-km Load Factor %"), "Load factor"), (mea("Yield per RPK"), "Yield"), (mea("RASK"), "RASK"), (mea("RASK Target 2025"), "Target")],
+        title="Two ways to earn more per seat-km: fuller planes, or a better price", dark=pv.NIGHT,
+        subtitle="Each dot is a month, light blue = 2025 · every curve is one RASK level, so higher and further right earns more",
+        alt="Months plotted by seat-km load factor and yield, with curves of equal RASK and the 2025 target curve")
+tiles(p, [("RASK", "RASK, ₹ per seat-km", mea("RASK"), ".3f", {}, "Target"),
+          ("Yield", "Yield, ₹ per passenger-km", mea("Yield per RPK"), ".3f", {}, None),
+          ("Seat-km LF", "Seat-km load factor", mea("Seat-km Load Factor %"), ".1f", {"scale": 100, "suffix": "%"}, None)])
+p.deneb("distance", RX, 508, 610, 174, pp.distance_scatter(570, 114, STAGE_B),
+        [(ROUTE, "Route"), (MARKET, "Market"), (mea("Avg Stage Length Km"), "Km"), (mea("RASK"), "RASK"), (mea("Revenue"), "Revenue"), (mea("ASK"), "ASK"), (mea("Flights"), "Flights")],
+        title="Longer routes earn less per seat-km: compare equal lengths (km)", alt="RASK against route length for routes with 30 or more flights, with the network level at each length")
+p.deneb("markets", 714, 508, 550, 174, pp.market_pair(508, 114),
+        [(MARKET, "Market"), (mea("Load Factor %"), "Load factor"), (mea("Avg Stage Length Km"), "Km"), (mea("RASK"), "RASK"), (mea("Yield per RPK"), "Yield")],
+        title=mea("Title Market Gap"), alt="Domestic and international: load factor, average length, RASK and yield")
+pages.append(p)
+
+# =====================================================================
+# PAGE 4 - What we know and how sure we are (notebook results, all flights)
+# =====================================================================
+FL = [(mea("Flights"), "Flights")]           # Deneb needs one bound field; these specs carry their own rows
+p = Page("insights", "4 Insights")
+premium_frame(p, mea("Title Insights"), "what the evidence supports", "Results from the Python notebooks for all 40,175 flights  ·  No slicer applies here")
+p.deneb("hero_evidence", RX, 72, 1172, 424, pp.evidence(1132, 350, N["evidence"]), FL, title="Five questions, and how sure the answers are", dark=pv.NIGHT,
+        subtitle="Dot = estimate, bar = 95% range, each on its own scale · a bar that crosses the dashed line could be no effect",
+        alt="Five questions with estimate, 95 percent range and decision: " + "; ".join(f"{r['q']} {r['verdict']}, {r['big']}" for r in N["evidence"]))
+p.deneb("city_check", RX, 508, 610, 174, pp.before_after(570, 114, N["checks"]), FL, title="30% of flights had the wrong city code; the distance gave it away",
+        alt="Share of flights that pass two checks, as recorded and after the correction")
+p.deneb("limits", 714, 508, 550, 174, pp.limits(508, 114, N["limits"]), FL, title="What this data cannot tell you",
+        alt="Limits: the fullest flight is 66.7 percent full, the average fare is 293 rupees, and there is only one summer")
+pages.append(p)
+
+# =====================================================================
+# PAGE 5 - Forecast Jun-Dec 2025 and revenue levers (analysis/03_forecast, 04_levers)
+# =====================================================================
 p = Page("forecast", "5 Forecast")
-p.header("2025 revenue ₹63.9 Cr; tested levers could add ₹2.95 Cr a year",
-         "Passengers: trend + seasonality, backtested  |  Fares: two scenarios after the Nov 2024 step  |  Median with 80% range", title_measure=mea("Title Forecast"), title_w=702)
-default_slicer(p, "slc_scenario", "Scenario", "Scenario", "Fare scenario", 790, 280, "A · Fares hold (post-Nov 2024 level)")
-default_slicer(p, "slc_metric", "Forecast", "Metric", "Chart metric", 1086, 178, "Revenue")
-NEU, GOODC = mea("Δ Neutral Color"), mea("Δ Good Color")
-p.cards([
-    ("card_f_rev", mea("F25 Revenue (Cr)"), "2025 revenue (forecast)", mea("Δ F25 Revenue"), GOODC),
-    ("card_f_range", mea("F25 Revenue Range"), "80% range", mea("Δ Range"), NEU),
-    ("card_f_pax", mea("F25 Passengers (M)"), "2025 passengers", mea("Δ F25 Passengers"), GOODC),
-    ("card_backtest", mea("Card Backtest"), "Backtest error (Mar–May 2025)", mea("Δ Backtest"), NEU),
-    ("card_lever_total", mea("Lever Uplift (Cr)"), "Levers, per year", mea("Δ Lever Share"), NEU),
-], small=("card_f_range",))
-FA_, F50, F10, F90 = mea("Fcst Actual"), mea("Fcst P50"), mea("Fcst P10"), mea("Fcst P90")
-p.add("line_forecast", "lineChart", M, row2_y, W - 2 * M, row2_h,
-      roles={"Category": [col("Forecast", "Month Label")],
-             "Y": [(FA_, "Actual"), (F50, "Forecast (median)"), (F10, "Low case (P10)"), (F90, "High case (P90)")]},
-      title="The forecast continues the post-November fare level", subtitle="₹ Cr per month (thousands of passengers when the metric is switched) · dashed = 80% range",
-      objects={**NO_AXIS_TITLES, **LEGEND_TOP,
-               "dataPoint": [series_color_by_measure(FA_, NAVY), series_color_by_measure(F50, TEAL),
-                             series_color_by_measure(F10, airline_theme.BAND_LIGHT), series_color_by_measure(F90, airline_theme.BAND_LIGHT)],
-               "lineStyles": [{"properties": {"strokeWidth": L(3)}, "selector": {"metadata": qref(FA_)}},
-                              {"properties": {"strokeWidth": L(3)}, "selector": {"metadata": qref(F50)}},
-                              {"properties": {"strokeWidth": L(1), "lineStyle": L("dashed")}, "selector": {"metadata": qref(F10)}},
-                              {"properties": {"strokeWidth": L(1), "lineStyle": L("dashed")}, "selector": {"metadata": qref(F90)}}]},
-      sort=[(col("Forecast", "Month Label"), "Ascending")])
-lw = round((W - 2 * M - G) * 0.55)
-p.add("bar_levers", "clusteredBarChart", M, row3_y, lw, row3_h,
-      roles={"Category": [col("Levers", "Lever Label")], "Y": [(mea("Lever Uplift ₹ Cr"), "Revenue uplift per year")],
-             "Tooltips": [(mea("Lever Uplift %"), "% of revenue")]},
-      title="Re-deploying weak-route capacity is the biggest lever", subtitle="Revenue uplift per year, sized on Jun 2024 to May 2025 · label shows confidence",
-      objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(AMBER)}}],
-               "valueAxis": [{"properties": {"show": L(False)}}]},
-      sort=[(mea("Lever Uplift ₹ Cr"), "Descending")])
-# tests come from notebook 06 (recommendation_tests.csv): rank, rec, mde, weeks
-T = {r["rec"].split(" ")[0]: r for r in csv.DictReader(open(OUT / "recommendation_tests.csv", encoding="utf-8"))}
-p.textbox("txt_plan", M + lw + G, row3_y, W - 2 * M - lw - G, row3_h, "Test before rolling out (levers are illustrative)", [
-    ("1. Fare +5% ", f"on 35 full, low-RASK routes: detects {T['T1']['mde']} revenue per seat in {T['T1']['weeks']} weeks (+₹0.74 Cr if it holds)."),
-    ("2. International push: ", f"{T['T4']['mde']} load factor in {T['T4']['weeks']} weeks (+₹0.47 Cr)."),
-    ("3. 10% promotion ", f"on 33 fill-seats routes: {T['T2']['mde']} load factor in {T['T2']['weeks']} weeks (+₹0.32 Cr)."),
-    ("4. Capacity pilot ", f"on the 12 weakest routes: {T['T3']['weeks']}-week go/no-go (+₹1.42 Cr if it holds)."),
-    ("How: ", "randomise departures on alternate days; confirm a win on whole routes before rollout."),
-])
-p.footer(FOOTER)
+premium_frame(p, mea("Title Forecast"), "2025 revenue and the size of the levers",
+              "Passengers: trend + season, tested on held-out months  ·  Fares: two scenarios after the November 2024 step  ·  Levers are illustrative")
+default_slicer(p, "slc_scenario", "Scenario", "Scenario", "Fare scenario", 850, 278, "A · Fares hold (post-Nov 2024 level)")
+default_slicer(p, "slc_metric", "Forecast", "Metric", "Chart metric", 1136, 128, "Revenue")
+p.deneb("hero_fan", RX, 72, 776, 424, pp.fan(736, 350),
+        [(col("Forecast", "Month Label"), "Month"), (col("Forecast", "Month"), "Date"), (mea("Fcst Actual"), "Actual"), (mea("Fcst P50"), "Median"), (mea("Fcst P10"), "Low"), (mea("Fcst P90"), "High")],
+        title="The rest of 2025 under the chosen fare scenario", dark=pv.NIGHT, subtitle="₹ Cr a month, or thousands of passengers when the metric is switched",
+        alt="Monthly actuals to May 2025 and the forecast to December with its 80 percent range")
+p.deneb("levers", 880, 72, 384, 424, pp.lever_list(344, 340, N["names"]), [(col("Levers", "Lever"), "Lever"), (col("Levers", "Confidence"), "Confidence"), (mea("Lever Uplift ₹ Cr"), "Uplift")],
+        title="Four ways to earn more, a year", subtitle="Sized on Jun 2024 to May 2025, before any test", alt="Revenue levers by yearly size with their confidence")
+p.deneb("outlook", RX, 508, 610, 174, pp.outlook(570, 100),
+        [(mea("F25 Revenue (Cr)"), "Revenue"), (mea("Δ F25 Revenue"), "Revenue note"), (mea("F25 Revenue Range"), "Range"), (mea("F25 Passengers (M)"), "Passengers"),
+         (mea("Δ F25 Passengers"), "Passengers note"), (mea("Card Backtest"), "Error"), (mea("Δ Backtest"), "Error note")],
+        title="The full year in four figures", alt="2025 revenue, its 80 percent range, passengers and the backtest error")
+p.deneb("tests", 714, 508, 550, 174, pp.test_plan(508, 114, N["plan"]), FL, title="Test first: weeks needed, and the smallest effect each can detect",
+        alt="Weeks per test: " + "; ".join(f"{r['t']} {r['weeks']} weeks" for r in N["plan"]))
 pages.append(p)
 
 # =====================================================================
 # Route detail: drillthrough page (right-click a route anywhere)
 # =====================================================================
 DT_FILTER = "dt_route"
+half = (W - 2 * M - G) // 2
 p = Page("route_detail", "Route detail", page_type="Drillthrough", hidden=True,
          binding={"name": "route_detail_binding", "type": "Drillthrough",
                   "parameters": [{"name": "route_param", "boundFilter": DT_FILTER, "fieldExpr": ROUTE}]},

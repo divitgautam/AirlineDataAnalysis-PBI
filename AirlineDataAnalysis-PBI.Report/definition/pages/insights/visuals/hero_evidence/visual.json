@@ -1,0 +1,310 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "hero_evidence",
+  "position": {
+    "x": 92,
+    "y": 72,
+    "z": 9000,
+    "height": 424,
+    "width": 1172,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Flights"
+                }
+              },
+              "queryRef": "_Measures.Flights",
+              "nativeQueryRef": "Flights",
+              "displayName": "Flights"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 1132, \"height\": 350, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"e\", \"values\": [{\"q\": \"Did revenue per seat-km really rise in 2025?\", \"est\": 0.15254641963748883, \"lo\": 0.0852308795629191, \"hi\": 0.22446816943651735, \"ref\": 0.05, \"big\": \"+15.3%\", \"range\": \"+8.5% to +22.4%\", \"verdict\": \"Yes, above target\", \"act\": \"protect the yield\", \"tone\": \"act\", \"y\": 58.4, \"a\": 650.017665593494, \"b\": 741.0407407407408, \"c\": 694.0236029996838, \"t\": 626.9863138566827}, {\"q\": \"Do higher fares empty the seats?\", \"est\": -0.20027061587169348, \"lo\": -0.5272043188898113, \"hi\": 0.11007606799089141, \"big\": \"-0.20 pp per +10% fare\", \"range\": \"-0.53 pp to +0.11 pp\", \"verdict\": \"Not measurably\", \"act\": \"test +5% on full routes\", \"tone\": \"act\", \"y\": 123.19999999999999, \"a\": 447.5592592592593, \"b\": 624.9382993766551, \"c\": 538.5571741758457, \"t\": null}, {\"q\": \"Are international flights emptier?\", \"est\": -11.690633453516961, \"lo\": -17.778240698662223, \"hi\": -5.603026208371702, \"big\": \"-11.7 pp\", \"range\": \"-17.8 pp to -5.6 pp\", \"verdict\": \"Yes, clearly\", \"act\": \"fill seats before price\", \"tone\": \"risk\", \"y\": 188.0, \"a\": 447.55925925925925, \"b\": 548.0528920807043, \"c\": 497.8060756699818, \"t\": null}, {\"q\": \"Do they earn less than equally long routes?\", \"est\": -0.0537000470814234, \"lo\": -0.3338821918003777, \"hi\": 0.3443321734844562, \"big\": \"-5%\", \"range\": \"-33% to +34%\", \"verdict\": \"Unknown\", \"act\": \"only 12 routes\", \"tone\": \"open\", \"y\": 252.79999999999998, \"a\": 452.0126277537897, \"b\": 741.0407407407408, \"c\": 571.4151658388482, \"t\": null}, {\"q\": \"Do route labels hold for the next half-year?\", \"est\": 0.34737827715355807, \"lo\": 0.20410595920541172, \"hi\": 0.4729622798352692, \"big\": \"kappa 0.35\", \"range\": \"0.20 to 0.47, 1 = always\", \"verdict\": \"Only partly\", \"act\": \"pilot, then cut\", \"tone\": \"open\", \"y\": 317.59999999999997, \"a\": 657.6256835065858, \"b\": 741.0407407407408, \"c\": 702.0771904442563, \"t\": null}]}], \"scales\": [], \"marks\": [{\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"value\": 0}, \"x2\": {\"value\": 1132}, \"y\": {\"signal\": \"datum.y + 32.4\"}, \"stroke\": {\"value\": \"#1B3A5C\"}}}}, {\"type\": \"rule\", \"encode\": {\"enter\": {\"x\": {\"value\": 594.3000000000001}, \"y\": {\"value\": 22}, \"y2\": {\"value\": 350}, \"stroke\": {\"value\": \"#4A6A8E\"}, \"strokeDash\": {\"value\": [3, 4]}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"Question\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 594.3000000000001}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"no effect\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 786.7399999999999}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"Estimate (95% range)\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 973.52}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"So what\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y\"}, \"text\": {\"signal\": \"datum.q\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 13.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#FFFFFF\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"field\": \"a\"}, \"x2\": {\"field\": \"b\"}, \"y\": {\"field\": \"y\"}, \"stroke\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"strokeWidth\": {\"value\": 7}, \"strokeOpacity\": {\"value\": 0.45}, \"strokeCap\": {\"value\": \"round\"}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"field\": \"c\"}, \"y\": {\"field\": \"y\"}, \"size\": {\"value\": 170}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"stroke\": {\"value\": \"#07182B\"}, \"strokeWidth\": {\"value\": 1.5}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"signal\": \"isValid(datum.t) ? datum.t : -10\"}, \"y\": {\"signal\": \"datum.y - 11\"}, \"y2\": {\"signal\": \"datum.y + 11\"}, \"stroke\": {\"value\": \"#F5A623\"}, \"strokeWidth\": {\"value\": 2}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"isValid(datum.t) ? datum.t : -200\"}, \"y\": {\"signal\": \"datum.y - 18\"}, \"text\": {\"signal\": \"\\\"target\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 9.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#F5A623\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 786.7399999999999}, \"y\": {\"signal\": \"datum.y - 8\"}, \"text\": {\"signal\": \"datum.big\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 17}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 786.7399999999999}, \"y\": {\"signal\": \"datum.y + 10\"}, \"text\": {\"signal\": \"datum.range\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 973.52}, \"y\": {\"signal\": \"datum.y - 8\"}, \"text\": {\"signal\": \"datum.verdict\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 973.52}, \"y\": {\"signal\": \"datum.y + 10\"}, \"text\": {\"signal\": \"datum.act\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Five questions, and how sure the answers are'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dot = estimate, bar = 95% range, each on its own scale · a bar that crosses the dashed line could be no effect'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A9C7E8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Five questions with estimate, 95 percent range and decision: Did revenue per seat-km really rise in 2025? Yes, above target, +15.3%; Do higher fares empty the seats? Not measurably, -0.20 pp per +10% fare; Are international flights emptier? Yes, clea'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

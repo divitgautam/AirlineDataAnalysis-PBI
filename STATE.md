@@ -1,11 +1,15 @@
 # STATE (overwrite, ≤ 30 lines; read before HANDOFF.md). Updated 2026-12-31 by Claude (premium dashboards session).
 
-**Project / current item:** AirlineDataAnalysis-PBI - complete-analysis revisit done, scored 10/10, pushed
+**Project / current item:** AirlineDataAnalysis-PBI, report v3 (premium look) with corrected city codes; built, not committed, not pushed
 **Writer:** none (idle)
-**Score / gates:** 10 / 10 after gates (none) - evidence: docs/review/scorecard.md, round 5 + real-hover confirmation (1 Dec)
-**Preflight:** PASSED incl. kit check - evidence: `python D:\Wolf\PBI\powerbi-modelling-mcp\toolkit\preflight.py D:\Wolf\PBI\AirlineDataAnalysis-PBI` (1 Dec, after regeneration)
-**Toolkit:** powerbi-modelling-mcp v1.4.3 (kit copy stamp: 1.4.3; `cmp` identical; tooltip type 'Canvas' fix, toolkit commit 4e06a8e)
-**Approved by Divit:** push of Airline and toolkit v1.4.3 ("Yes, push both", 1 Dec)
-**Open:** branch `premium-v3` (local, not pushed): page 1 rebuilt with Deneb (needs kit 1.6.0, toolkit branch `premium-kit`). Not checked: hover and click, slicers, PDF export, phone layout.
-**Next step:** Divit's view on the page 1 design, then pages 2-5 in the same system, then score. `main` is unchanged.
+**Branch:** `premium-v3` (local). `main` and GitHub still show the old version, which names Pune the hub.
+**Score / gates:** 9.75 / 10, premium 5 / 5, self-review - evidence: docs/review/scorecard.md. The 10/10 of 1 Dec does not stand.
+**Data:** 11,974 of 40,175 flights had a wrong city code; corrected from the recorded distance (rule in analysis/src/metrics.py, evidence in notebook 01).
+**Checks (31 Dec):** `_build/reconcile_pbi.py` passes (totals, airports, routes, levers, forecast; needs Desktop open). Preflight passes, 9 pinned facts.
+**Key numbers:** Mumbai 25% of revenue; 196 routes (66 star, 44 review); revenue +71%, passengers +25%; RASK +15.3%; levers ₹2.92 Cr.
+**Build:** `python _build/premium_measures.py`, `python _build/build_report.py`, then "Apply external changes" in Desktop, Refresh, save.
+**Before a PDF export:** open every page once, page 4 last, then check that no panel is blank.
+**Open:** phone layout (Deneb charts do not shrink); drill-through not re-run after the last page 1 build.
+**Outside this repo:** Airline-Looker and the looker-migration Airline case use the same wrong codes.
+**Next step:** Divit looks at the five pages, then says whether to commit, merge and push. The LinkedIn update post already carries the correction.
 **Links:** repo https://github.com/divitgautam/AirlineDataAnalysis-PBI · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project

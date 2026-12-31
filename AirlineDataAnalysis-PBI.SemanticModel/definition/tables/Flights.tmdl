@@ -1,4 +1,4 @@
-/// One row per flight (Raw Data CSV). Distance and fare-outlier rules: see analysis/src/metrics.py.
+/// One row per flight (Raw Data CSV). City-code, distance and fare-outlier rules: see analysis/src/metrics.py.
 table Flights
 	lineageTag: 238540ea-61d7-464a-814b-2f9d99fa1027
 
@@ -159,6 +159,33 @@ table Flights
 
 		annotation SummarizationSetBy = User
 
+	/// Departure city code as recorded in the source (PNQ where the flight really left BOM).
+	column 'Origin Recorded'
+		dataType: string
+		lineageTag: 661ef8d4-1fe4-5a7a-8aac-333fe2ccdf11
+		summarizeBy: none
+		sourceColumn: Origin Recorded
+
+		annotation SummarizationSetBy = User
+
+	/// Arrival city code as recorded in the source (BOM where the flight really landed at DEL).
+	column 'Destination Recorded'
+		dataType: string
+		lineageTag: 04f798a8-dfa7-5b48-a7ac-603a8d9e5de5
+		summarizeBy: none
+		sourceColumn: Destination Recorded
+
+		annotation SummarizationSetBy = User
+
+	/// TRUE when the city code was corrected from the recorded distance.
+	column 'City Corrected'
+		dataType: boolean
+		lineageTag: e1aa9cfb-8919-5d38-bf17-7355b64822ef
+		summarizeBy: none
+		sourceColumn: City Corrected
+
+		annotation SummarizationSetBy = User
+
 	partition Flights = m
 		mode: import
 		source =
@@ -168,7 +195,36 @@ table Flights
 				    Typed = Table.TransformColumnTypes(Promoted, {{"FlightID", Int64.Type}, {"DepartureDate", type text}, {"Origin", type text}, {"Destination", type text}, {"FlightNumber", Int64.Type}, {"Distance", Int64.Type}, {"DomesticFlag", Int64.Type}, {"Capacity", Int64.Type}, {"PaxCount", Int64.Type}, {"Revenue", Int64.Type}}, "en-US"),
 				    Dated = Table.AddColumn(Typed, "Departure Date", each Date.FromText([DepartureDate], [Format = "dd-MM-yyyy", Culture = "en-GB"]), type date),
 				    Airports = Table.Buffer(Table.SelectColumns(AirportsRef, {"IATA", "Latitude", "Longitude", "Country"})),
-				    JoinO = Table.NestedJoin(Dated, {"Origin"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter),
+				    // City codes: Mumbai departures are coded PNQ and Delhi arrivals BOM on 30% of flights. The recorded distance is right, so each
+				    // flight takes the reading closest to it (as recorded, origin BOM, destination DEL, both). Same rule: analysis/src/metrics.py.
+				    Bom = Table.SelectRows(Airports, each [IATA] = "BOM"){0},
+				    Del = Table.SelectRows(Airports, each [IATA] = "DEL"){0},
+				    Km = (la1, lo1, la2, lo2) =>
+				        let r = Number.PI / 180,
+				            a = Number.Power(Number.Sin((la2 - la1) * r / 2), 2) + Number.Cos(la1 * r) * Number.Cos(la2 * r) * Number.Power(Number.Sin((lo2 - lo1) * r / 2), 2)
+				        in 6371 * 2 * Number.Asin(Number.Sqrt(a)),
+				    // copies, not a rename: Desktop follows a renamed column and would move the airport relationships to the recorded codes
+				    Copied = Table.AddColumn(Table.AddColumn(Dated, "Origin Recorded", each [Origin], type text), "Destination Recorded", each [Destination], type text),
+				    Recorded = Table.RemoveColumns(Copied, {"Origin", "Destination"}),
+				    Pairs = Table.Distinct(Table.SelectColumns(Recorded, {"Origin Recorded", "Destination Recorded", "Distance"})),
+				    PairO = Table.ExpandTableColumn(Table.NestedJoin(Pairs, {"Origin Recorded"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter), "o", {"Latitude", "Longitude"}, {"a1", "b1"}),
+				    PairD = Table.ExpandTableColumn(Table.NestedJoin(PairO, {"Destination Recorded"}, Airports, {"IATA"}, "d", JoinKind.LeftOuter), "d", {"Latitude", "Longitude"}, {"a2", "b2"}),
+				    Read = Table.AddColumn(PairD, "City", each
+				        let o = [Origin Recorded], d = [Destination Recorded], miss = (la1, lo1, la2, lo2) => Number.Abs([Distance] - Km(la1, lo1, la2, lo2)),
+				            m0 = miss([a1], [b1], [a2], [b2]),
+				            m1 = if o = "PNQ" and d <> "BOM" then miss(Bom[Latitude], Bom[Longitude], [a2], [b2]) else 99999,
+				            m2 = if d = "BOM" and o <> "DEL" then miss([a1], [b1], Del[Latitude], Del[Longitude]) else 99999,
+				            m3 = if o = "PNQ" and d = "BOM" then miss(Bom[Latitude], Bom[Longitude], Del[Latitude], Del[Longitude]) else 99999,
+				            best = List.Min({m0, m1, m2, m3})
+				        in if best > 10 or best = m0 then [Origin = o, Destination = d]
+				           else if best = m1 then [Origin = "BOM", Destination = d]
+				           else if best = m2 then [Origin = o, Destination = "DEL"]
+				           else [Origin = "BOM", Destination = "DEL"]),
+				    PairCity = Table.Buffer(Table.ExpandRecordColumn(Table.SelectColumns(Read, {"Origin Recorded", "Destination Recorded", "Distance", "City"}), "City", {"Origin", "Destination"})),
+				    JoinCity = Table.NestedJoin(Recorded, {"Origin Recorded", "Destination Recorded", "Distance"}, PairCity, {"Origin Recorded", "Destination Recorded", "Distance"}, "c", JoinKind.LeftOuter),
+				    ExpCity = Table.TransformColumnTypes(Table.ExpandTableColumn(JoinCity, "c", {"Origin", "Destination"}), {{"Origin", type text}, {"Destination", type text}}),
+				    CityFlag = Table.AddColumn(ExpCity, "City Corrected", each [Origin] <> [Origin Recorded] or [Destination] <> [Destination Recorded], type logical),
+				    JoinO = Table.NestedJoin(CityFlag, {"Origin"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter),
 				    ExpO = Table.ExpandTableColumn(JoinO, "o", {"Latitude", "Longitude", "Country"}, {"o_lat", "o_lon", "o_country"}),
 				    JoinD = Table.NestedJoin(ExpO, {"Destination"}, Airports, {"IATA"}, "d", JoinKind.LeftOuter),
 				    ExpD = Table.ExpandTableColumn(JoinD, "d", {"Latitude", "Longitude", "Country"}, {"d_lat", "d_lon", "d_country"}),

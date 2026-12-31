@@ -1,0 +1,359 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "hero_gap",
+  "position": {
+    "x": 92,
+    "y": 72,
+    "z": 10000,
+    "height": 424,
+    "width": 776,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Year Month"
+                }
+              },
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month",
+              "active": true,
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Year Month Key"
+                }
+              },
+              "queryRef": "Date.Year Month Key",
+              "nativeQueryRef": "Year Month Key",
+              "active": true,
+              "displayName": "Order"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "_Measures.Revenue",
+              "nativeQueryRef": "Revenue",
+              "active": false,
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Passengers"
+                }
+              },
+              "queryRef": "_Measures.Passengers",
+              "nativeQueryRef": "Passengers",
+              "active": false,
+              "displayName": "Passengers"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 736, \"height\": 350, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"m\", \"source\": \"dataset\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Passengers\\\"] > 0\"}, {\"type\": \"formula\", \"as\": \"y24\", \"expr\": \"floor(datum[\\\"Order\\\"] / 100) === 2024 ? 1 : 0\"}, {\"type\": \"formula\", \"as\": \"r24\", \"expr\": \"datum.y24 ? datum[\\\"Revenue\\\"] : null\"}, {\"type\": \"formula\", \"as\": \"p24\", \"expr\": \"datum.y24 ? datum[\\\"Passengers\\\"] : null\"}, {\"type\": \"formula\", \"as\": \"late\", \"expr\": \"datum[\\\"Order\\\"] >= 202411 ? 1 : 0\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"Order\"}}, {\"type\": \"joinaggregate\", \"fields\": [\"r24\", \"p24\", \"Order\"], \"ops\": [\"average\", \"average\", \"max\"], \"as\": [\"ra\", \"pa\", \"end\"]}, {\"type\": \"formula\", \"as\": \"ri\", \"expr\": \"datum[\\\"Revenue\\\"] / datum.ra * 100\"}, {\"type\": \"formula\", \"as\": \"pi\", \"expr\": \"datum[\\\"Passengers\\\"] / datum.pa * 100\"}, {\"type\": \"formula\", \"as\": \"fare\", \"expr\": \"datum[\\\"Revenue\\\"] / datum[\\\"Passengers\\\"]\"}]}, {\"name\": \"last\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Order\\\"] === datum.end\"}]}, {\"name\": \"nov\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Order\\\"] === 202411\"}]}, {\"name\": \"step\", \"source\": \"m\", \"transform\": [{\"type\": \"aggregate\", \"groupby\": [\"late\"], \"fields\": [\"Revenue\", \"Passengers\"], \"ops\": [\"sum\", \"sum\"], \"as\": [\"r\", \"p\"]}, {\"type\": \"formula\", \"as\": \"before\", \"expr\": \"datum.late ? null : datum.r / datum.p\"}, {\"type\": \"formula\", \"as\": \"after\", \"expr\": \"datum.late ? datum.r / datum.p : null\"}, {\"type\": \"aggregate\", \"fields\": [\"before\", \"after\"], \"ops\": [\"max\", \"max\"], \"as\": [\"b\", \"a\"]}]}], \"scales\": [{\"name\": \"x\", \"type\": \"point\", \"domain\": {\"data\": \"m\", \"field\": \"Order\", \"sort\": true}, \"range\": [44, 618]}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"m\", \"fields\": [\"ri\", \"pi\"]}, \"range\": [316, 60], \"zero\": false, \"nice\": true}], \"marks\": [{\"type\": \"rule\", \"encode\": {\"enter\": {\"x\": {\"value\": 34}, \"x2\": {\"value\": 618}, \"y\": {\"scale\": \"y\", \"value\": 100}, \"stroke\": {\"value\": \"#4A6A8E\"}, \"strokeDash\": {\"value\": [3, 4]}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 34}, \"y\": {\"signal\": \"scale(\\\"y\\\", 100) - 8\"}, \"text\": {\"signal\": \"\\\"2024 average = 100\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"area\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"ri\"}, \"y2\": {\"scale\": \"y\", \"field\": \"pi\"}, \"fill\": {\"value\": \"#5BC0EB\"}, \"fillOpacity\": {\"value\": 0.2}}}}, {\"type\": \"line\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"pi\"}, \"stroke\": {\"value\": \"#8FA9C6\"}, \"strokeWidth\": {\"value\": 2.4}, \"strokeCap\": {\"value\": \"round\"}, \"strokeJoin\": {\"value\": \"round\"}}}}, {\"type\": \"line\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"ri\"}, \"stroke\": {\"value\": \"#5BC0EB\"}, \"strokeWidth\": {\"value\": 3.4}, \"strokeCap\": {\"value\": \"round\"}, \"strokeJoin\": {\"value\": \"round\"}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"nov\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"value\": 32}, \"y2\": {\"value\": 324}, \"stroke\": {\"value\": \"#F5A623\"}, \"strokeWidth\": {\"value\": 1.2}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", 202411) - 8\"}, \"y\": {\"value\": 36}, \"text\": {\"signal\": \"isValid(datum.a) && isValid(datum.b) ? \\\"Average fare ₹\\\" + format(datum.b, \\\",.0f\\\") + \\\" before Nov 2024, ₹\\\" + format(datum.a, \\\",.0f\\\") + \\\" since (\\\" + format(datum.a / datum.b - 1, \\\"+.0%\\\") + \\\")\\\" : \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#F5A623\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"step\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 628}, \"y\": {\"signal\": \"(scale(\\\"y\\\", datum.ri) + scale(\\\"y\\\", datum.pi)) / 2 + (datum.ri >= datum.pi ? -1 : 1) * max(19, abs(scale(\\\"y\\\", datum.ri) - scale(\\\"y\\\", datum.pi)) / 2) - 8\"}, \"text\": {\"signal\": \"\\\"Revenue\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#5BC0EB\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"last\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 628}, \"y\": {\"signal\": \"(scale(\\\"y\\\", datum.ri) + scale(\\\"y\\\", datum.pi)) / 2 + (datum.ri >= datum.pi ? -1 : 1) * max(19, abs(scale(\\\"y\\\", datum.ri) - scale(\\\"y\\\", datum.pi)) / 2) + 9\"}, \"text\": {\"signal\": \"format(datum.ri, \\\".0f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 18}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#FFFFFF\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"last\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 628}, \"y\": {\"signal\": \"(scale(\\\"y\\\", datum.ri) + scale(\\\"y\\\", datum.pi)) / 2 + (datum.pi >= datum.ri && datum.ri !== datum.pi ? -1 : 1) * max(19, abs(scale(\\\"y\\\", datum.ri) - scale(\\\"y\\\", datum.pi)) / 2) - 8\"}, \"text\": {\"signal\": \"\\\"Passengers\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#8FA9C6\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"last\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 628}, \"y\": {\"signal\": \"(scale(\\\"y\\\", datum.ri) + scale(\\\"y\\\", datum.pi)) / 2 + (datum.pi >= datum.ri && datum.ri !== datum.pi ? -1 : 1) * max(19, abs(scale(\\\"y\\\", datum.ri) - scale(\\\"y\\\", datum.pi)) / 2) + 9\"}, \"text\": {\"signal\": \"format(datum.pi, \\\".0f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 18}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#FFFFFF\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"last\"}}, {\"type\": \"symbol\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"ri\"}, \"size\": {\"value\": 160}, \"fill\": {\"value\": \"#5BC0EB\"}, \"fillOpacity\": {\"value\": 0}, \"tooltip\": {\"signal\": \"{\\\"Month\\\": datum[\\\"Month\\\"], \\\"Revenue\\\": \\\"₹\\\" + format(datum[\\\"Revenue\\\"] / 1e7, \\\".2f\\\") + \\\" Cr\\\", \\\"Passengers\\\": format(datum[\\\"Passengers\\\"], \\\",\\\"), \\\"Average fare\\\": \\\"₹\\\" + format(datum.fare, \\\",.0f\\\")}\"}}, \"hover\": {\"fillOpacity\": {\"value\": 1}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum[\\\"Order\\\"])\"}, \"y\": {\"value\": 342}, \"text\": {\"signal\": \"datum[\\\"Order\\\"] % 100 % 2 === 1 ? datum[\\\"Month\\\"] : \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"m\"}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue against passengers, month by month'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Both as an index, 2024 average = 100 · the shaded gap is what fares added or took away'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A9C7E8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue and passengers as an index by month with the gap shaded and the November 2024 fare step marked'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

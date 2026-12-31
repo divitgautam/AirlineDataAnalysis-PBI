@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "ftr_text",
   "position": {
-    "x": 16,
-    "y": 682,
-    "z": 19000,
-    "height": 32,
-    "width": 780,
-    "tabOrder": 19000
+    "x": 77,
+    "y": 692,
+    "z": 8000,
+    "height": 22,
+    "width": 900,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -29,7 +29,7 @@
               },
               "queryRef": "_Measures.Footer Text",
               "nativeQueryRef": "Footer Text",
-              "displayName": "Source"
+              "displayName": "Text"
             }
           ]
         }
@@ -115,6 +115,13 @@
                       "Value": "'#5B6B7F'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', sans-serif'"
                 }
               }
             }

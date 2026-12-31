@@ -1,0 +1,342 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "levers",
+  "position": {
+    "x": 880,
+    "y": 72,
+    "z": 12000,
+    "height": 424,
+    "width": 384,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Levers"
+                    }
+                  },
+                  "Property": "Lever"
+                }
+              },
+              "queryRef": "Levers.Lever",
+              "nativeQueryRef": "Lever",
+              "active": true,
+              "displayName": "Lever"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Levers"
+                    }
+                  },
+                  "Property": "Confidence"
+                }
+              },
+              "queryRef": "Levers.Confidence",
+              "nativeQueryRef": "Confidence",
+              "active": true,
+              "displayName": "Confidence"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lever Uplift ₹ Cr"
+                }
+              },
+              "queryRef": "_Measures.Lever Uplift ₹ Cr",
+              "nativeQueryRef": "Lever Uplift ₹ Cr",
+              "active": false,
+              "displayName": "Uplift"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 344, \"height\": 340, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"n\", \"values\": [{\"k\": \"Re-deploy\", \"t\": \"Move capacity off weak routes\", \"d\": \"11 weakest routes, valued at network RASK\"}, {\"k\": \"5%\", \"t\": \"Raise fares 5%\", \"d\": \"30 full routes with low RASK\"}, {\"k\": \"International\", \"t\": \"Fill international seats\", \"d\": \"halfway to the domestic load factor\"}, {\"k\": \"Fill\", \"t\": \"Fill seats on strong routes\", \"d\": \"38 routes up to the network load factor\"}]}, {\"name\": \"l\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"k\", \"expr\": \"split(datum[\\\"Lever\\\"], \\\" \\\")[0]\"}, {\"type\": \"lookup\", \"from\": \"n\", \"key\": \"k\", \"fields\": [\"k\"], \"as\": [\"m\"]}, {\"type\": \"window\", \"sort\": {\"field\": \"Uplift\", \"order\": \"descending\"}, \"ops\": [\"row_number\"], \"as\": [\"i\"]}]}], \"scales\": [{\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"l\", \"field\": \"i\", \"sort\": true}, \"range\": [0, 340]}, {\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"l\", \"field\": \"Uplift\"}, \"range\": [0, 340], \"zero\": true}], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 12\"}, \"text\": {\"signal\": \"datum.m ? datum.m.t : datum[\\\"Lever\\\"]\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 13}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 344}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 12\"}, \"text\": {\"signal\": \"\\\"+₹\\\" + format(datum[\\\"Uplift\\\"], \\\".2f\\\") + \\\" Cr\\\"\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 17}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"rect\", \"from\": {\"data\": \"l\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"x2\": {\"value\": 344}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 26\"}, \"height\": {\"value\": 9}, \"fill\": {\"value\": \"#EAF0F6\"}, \"cornerRadius\": {\"value\": 4}}}}, {\"type\": \"rect\", \"from\": {\"data\": \"l\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"width\": {\"scale\": \"x\", \"field\": \"Uplift\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 26\"}, \"height\": {\"value\": 9}, \"cornerRadius\": {\"value\": 4}, \"fill\": {\"signal\": \"datum[\\\"Confidence\\\"] === \\\"Medium\\\" ? \\\"#1673C8\\\" : \\\"#8DB4DC\\\"\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 47\"}, \"text\": {\"signal\": \"datum.m ? datum.m.d : \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 344}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 47\"}, \"text\": {\"signal\": \"lower(datum[\\\"Confidence\\\"]) + \\\" confidence\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "353D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "350D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Lever\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Confidence\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Uplift\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Four ways to earn more, a year'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B2E'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sized on Jun 2024 to May 2025, before any test'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue levers by yearly size with their confidence'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

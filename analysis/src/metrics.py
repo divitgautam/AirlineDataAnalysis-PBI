@@ -2,9 +2,12 @@
 
 Mirrors the Power BI model (AirlineDataAnalysis-PBI.SemanticModel) exactly:
 - Departure date parsed as dd-mm-yyyy.
-- Distance used = recorded distance when it is within 0.9x-1.25x of the great-circle distance between the two
-  airports (reference/airports.csv), otherwise the great-circle distance rounded to the km. About 14% of flights
-  carry another route's distance (for example PNQ-BOM recorded as 1,138 km, the Delhi-Mumbai distance).
+- City codes: the file labels Mumbai departures "PNQ" and Delhi arrivals "BOM" on 11,974 flights (30%). The recorded
+  distance is right, so each such flight takes the reading (as recorded, origin BOM, destination DEL, or both) whose
+  great-circle distance is closest to it; the recorded codes stay in origin_recorded / destination_recorded. If no
+  reading is within CODE_MISS_KM the codes stay as they are. Evidence: notebook 01_audit.
+- Distance used = recorded distance when it is within 0.9x-1.25x of the great-circle distance of the corrected pair,
+  otherwise the great-circle distance rounded to the km (3 flights from HSR).
 - ASK = seats x distance used; RPK = passengers x distance used.
 - Fare outlier = fare per passenger above 3x that route's median fare (flagged, not removed). A per-km test is
   wrong here: short routes naturally earn more per km (stage-length effect).
@@ -26,6 +29,7 @@ RAW_PATH = Path(os.environ.get("AIRLINE_RAW_CSV", PROJECT_DIR / "Raw Data" / "Fl
 AIRPORTS_PATH = PROJECT_DIR / "reference" / "airports.csv"
 DATA_END = pd.Timestamp("2025-05-31")
 DIST_LOW, DIST_HIGH, OUTLIER_X = 0.9, 1.25, 3.0
+CODE_MISS_KM = 10
 
 
 def great_circle_km(lat1, lon1, lat2, lon2):
@@ -42,10 +46,27 @@ def load_airports() -> pd.DataFrame:
     return pd.read_csv(AIRPORTS_PATH)
 
 
+def pair_km(o, d, ap):
+    return great_circle_km(o.map(ap.Latitude), o.map(ap.Longitude), d.map(ap.Latitude), d.map(ap.Longitude))
+
+
+def correct_cities(f, ap):
+    """Origin and destination after the city-code correction (see the module docstring)."""
+    o, d = f.Origin, f.Destination
+    o2, d2 = o.replace("PNQ", "BOM"), d.replace("BOM", "DEL")
+    pairs = [(o, d), (o2, d), (o, d2), (o2, d2)]                 # as recorded first: it wins ties
+    miss = np.column_stack([(f.Distance - pair_km(a, b, ap)).abs().where(a != b, np.inf) for a, b in pairs])
+    pick = np.where(miss.min(axis=1) > CODE_MISS_KM, 0, miss.argmin(axis=1))
+    return (pd.Series(np.choose(pick, [a for a, _ in pairs]), f.index), pd.Series(np.choose(pick, [b for _, b in pairs]), f.index))
+
+
 def clean(raw: pd.DataFrame, airports: pd.DataFrame) -> pd.DataFrame:
     f = raw.copy()
     f["date"] = pd.to_datetime(f["DepartureDate"], format="%d-%m-%Y")
     ap = airports.set_index("IATA")
+    f["origin_recorded"], f["destination_recorded"] = f.Origin, f.Destination
+    f["Origin"], f["Destination"] = correct_cities(f, ap)
+    f["city_corrected"] = (f.Origin != f.origin_recorded) | (f.Destination != f.destination_recorded)
     for side, col in (("o", "Origin"), ("d", "Destination")):
         f[f"{side}_lat"] = f[col].map(ap["Latitude"]); f[f"{side}_lon"] = f[col].map(ap["Longitude"])
         f[f"{side}_country"] = f[col].map(ap["Country"])
@@ -76,6 +97,6 @@ def headline(f: pd.DataFrame) -> pd.Series:
         "flights": len(f), "passengers": f.PaxCount.sum(), "seats": f.Capacity.sum(), "revenue": f.Revenue.sum(),
         "ask": f.ask.sum(), "rpk": f.rpk.sum(), "load_factor": f.PaxCount.sum() / f.Capacity.sum(),
         "rask": f.Revenue.sum() / f.ask.sum(), "yield_per_rpk": f.Revenue.sum() / f.rpk.sum(),
-        "routes": f.route.nunique(), "distance_corrected_flights": int(f.distance_corrected.sum()),
+        "routes": f.route.nunique(), "city_corrected_flights": int(f.city_corrected.sum()), "distance_corrected_flights": int(f.distance_corrected.sum()),
         "fare_outliers": int(f.fare_outlier.sum()),
     })

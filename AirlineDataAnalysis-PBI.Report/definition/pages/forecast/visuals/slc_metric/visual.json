@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slc_metric",
   "position": {
-    "x": 1086,
+    "x": 1136,
     "y": 8,
-    "z": 4000,
+    "z": 10000,
     "height": 56,
-    "width": 178,
-    "tabOrder": 4000
+    "width": 128,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "slicer",

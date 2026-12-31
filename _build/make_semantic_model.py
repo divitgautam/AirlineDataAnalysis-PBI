@@ -98,7 +98,36 @@ flights_m = r'''let
     Typed = Table.TransformColumnTypes(Promoted, {{"FlightID", Int64.Type}, {"DepartureDate", type text}, {"Origin", type text}, {"Destination", type text}, {"FlightNumber", Int64.Type}, {"Distance", Int64.Type}, {"DomesticFlag", Int64.Type}, {"Capacity", Int64.Type}, {"PaxCount", Int64.Type}, {"Revenue", Int64.Type}}, "en-US"),
     Dated = Table.AddColumn(Typed, "Departure Date", each Date.FromText([DepartureDate], [Format = "dd-MM-yyyy", Culture = "en-GB"]), type date),
     Airports = Table.Buffer(Table.SelectColumns(AirportsRef, {"IATA", "Latitude", "Longitude", "Country"})),
-    JoinO = Table.NestedJoin(Dated, {"Origin"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter),
+    // City codes: Mumbai departures are coded PNQ and Delhi arrivals BOM on 30% of flights. The recorded distance is right, so each
+    // flight takes the reading closest to it (as recorded, origin BOM, destination DEL, both). Same rule: analysis/src/metrics.py.
+    Bom = Table.SelectRows(Airports, each [IATA] = "BOM"){0},
+    Del = Table.SelectRows(Airports, each [IATA] = "DEL"){0},
+    Km = (la1, lo1, la2, lo2) =>
+        let r = Number.PI / 180,
+            a = Number.Power(Number.Sin((la2 - la1) * r / 2), 2) + Number.Cos(la1 * r) * Number.Cos(la2 * r) * Number.Power(Number.Sin((lo2 - lo1) * r / 2), 2)
+        in 6371 * 2 * Number.Asin(Number.Sqrt(a)),
+    // copies, not a rename: Desktop follows a renamed column and would move the airport relationships to the recorded codes
+    Copied = Table.AddColumn(Table.AddColumn(Dated, "Origin Recorded", each [Origin], type text), "Destination Recorded", each [Destination], type text),
+    Recorded = Table.RemoveColumns(Copied, {"Origin", "Destination"}),
+    Pairs = Table.Distinct(Table.SelectColumns(Recorded, {"Origin Recorded", "Destination Recorded", "Distance"})),
+    PairO = Table.ExpandTableColumn(Table.NestedJoin(Pairs, {"Origin Recorded"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter), "o", {"Latitude", "Longitude"}, {"a1", "b1"}),
+    PairD = Table.ExpandTableColumn(Table.NestedJoin(PairO, {"Destination Recorded"}, Airports, {"IATA"}, "d", JoinKind.LeftOuter), "d", {"Latitude", "Longitude"}, {"a2", "b2"}),
+    Read = Table.AddColumn(PairD, "City", each
+        let o = [Origin Recorded], d = [Destination Recorded], miss = (la1, lo1, la2, lo2) => Number.Abs([Distance] - Km(la1, lo1, la2, lo2)),
+            m0 = miss([a1], [b1], [a2], [b2]),
+            m1 = if o = "PNQ" and d <> "BOM" then miss(Bom[Latitude], Bom[Longitude], [a2], [b2]) else 99999,
+            m2 = if d = "BOM" and o <> "DEL" then miss([a1], [b1], Del[Latitude], Del[Longitude]) else 99999,
+            m3 = if o = "PNQ" and d = "BOM" then miss(Bom[Latitude], Bom[Longitude], Del[Latitude], Del[Longitude]) else 99999,
+            best = List.Min({m0, m1, m2, m3})
+        in if best > 10 or best = m0 then [Origin = o, Destination = d]
+           else if best = m1 then [Origin = "BOM", Destination = d]
+           else if best = m2 then [Origin = o, Destination = "DEL"]
+           else [Origin = "BOM", Destination = "DEL"]),
+    PairCity = Table.Buffer(Table.ExpandRecordColumn(Table.SelectColumns(Read, {"Origin Recorded", "Destination Recorded", "Distance", "City"}), "City", {"Origin", "Destination"})),
+    JoinCity = Table.NestedJoin(Recorded, {"Origin Recorded", "Destination Recorded", "Distance"}, PairCity, {"Origin Recorded", "Destination Recorded", "Distance"}, "c", JoinKind.LeftOuter),
+    ExpCity = Table.TransformColumnTypes(Table.ExpandTableColumn(JoinCity, "c", {"Origin", "Destination"}), {{"Origin", type text}, {"Destination", type text}}),
+    CityFlag = Table.AddColumn(ExpCity, "City Corrected", each [Origin] <> [Origin Recorded] or [Destination] <> [Destination Recorded], type logical),
+    JoinO = Table.NestedJoin(CityFlag, {"Origin"}, Airports, {"IATA"}, "o", JoinKind.LeftOuter),
     ExpO = Table.ExpandTableColumn(JoinO, "o", {"Latitude", "Longitude", "Country"}, {"o_lat", "o_lon", "o_country"}),
     JoinD = Table.NestedJoin(ExpO, {"Destination"}, Airports, {"IATA"}, "d", JoinKind.LeftOuter),
     ExpD = Table.ExpandTableColumn(JoinD, "d", {"Latitude", "Longitude", "Country"}, {"d_lat", "d_lon", "d_country"}),
@@ -142,8 +171,9 @@ fcols = [("FlightID", "int64", "0", False), ("Origin", "string", None, False), (
          ("Departure Date", "dateTime", "dd-mmm-yyyy", False),
          ("Distance Corrected", "boolean", None, False), ("Distance Km", "int64", "#,##0", False), ("Route", "string", None, False),
          ("Market", "string", None, False), ("ASK", "int64", "#,##0", True), ("RPK", "int64", "#,##0", True),
-         ("Fare Outlier", "boolean", None, False)]
-fl = "/// One row per flight (Raw Data CSV). Distance and fare-outlier rules: see analysis/src/metrics.py.\ntable Flights\n" + f"{T}{lt()}\n\n"
+         ("Fare Outlier", "boolean", None, False),
+         ("Origin Recorded", "string", None, False), ("Destination Recorded", "string", None, False), ("City Corrected", "boolean", None, False)]
+fl = "/// One row per flight (Raw Data CSV). City-code, distance and fare-outlier rules: see analysis/src/metrics.py.\ntable Flights\n" + f"{T}{lt()}\n\n"
 fl += "".join(column(n, d, f, h) for n, d, f, h in fcols)
 fl += f"{T}partition Flights = m\n{T * 2}mode: import\n{T * 2}source =\n{ind(flights_m, 4)}\n\n{T}annotation PBI_ResultType = Table\n"
 w(DEFN / "tables" / "Flights.tmdl", fl)
@@ -228,6 +258,8 @@ MEASURES = [
     ("Underperforming Routes",
      f"COUNTROWS ( FILTER ( {NET}, NOT ISBLANK ( [Flights] ) && [Load Factor %] < [Network Load Factor %] && [RASK] < [Network RASK] ) )", INT, "3 Network",
      "Routes below the network on both load factor and RASK."),
+    ("City-Corrected Flights", "CALCULATE ( [Flights], Flights[City Corrected] = TRUE () )", INT, "3 Network",
+     "Flights whose city code was corrected from the recorded distance."),
     ("Distance-Corrected Flights", "CALCULATE ( [Flights], Flights[Distance Corrected] = TRUE () )", INT, "3 Network",
      "Flights whose recorded distance was replaced by the great-circle distance."),
     ("Fare Outlier Flights", "CALCULATE ( [Flights], Flights[Fare Outlier] = TRUE () )", INT, "3 Network",
@@ -503,8 +535,8 @@ TITLE_MEASURES = [
      "Region chart title: top departure region, its share and its top city."),
     ("Title Demand",
      f"VAR r = CALCULATE ( [Revenue YoY %], {Y25} ) VAR p = CALCULATE ( [Passengers YoY %], {Y25} ) "
-     "RETURN IF ( r > p, \"Revenue outgrew passengers: \", \"Passengers outgrew revenue: \" ) & \"revenue \" & FORMAT ( r, \"+0%;-0%\" ) & "
-     "\" on passengers \" & FORMAT ( p, \"+0%;-0%\" ) & \" (Jan–May 2025 vs 2024)\"",
+     "RETURN \"Revenue \" & FORMAT ( r, \"+0%;-0%\" ) & "
+     "\" on passengers \" & FORMAT ( p, \"+0%;-0%\" ) & \", Jan–May 2025 vs 2024\"",
      "Page 2 headline: revenue vs passenger growth, Jan–May 2025 vs 2024."),
     ("Title Pax Months",
      'VAR m = FILTER ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ), NOT ISBLANK ( [Passengers PY] ) ) VAR n = COUNTROWS ( FILTER ( m, [Passengers] > [Passengers PY] ) ) VAR k = COUNTROWS ( m ) RETURN SWITCH ( TRUE (), k = 0, "Passengers per month: no 2024 flights to compare with", n = k && k = COUNTROWS ( CALCULATETABLE ( VALUES ( \'Date\'[Year Month Key] ), \'Date\'[Year] = 2025 ) ), "Passengers grew steadily: every 2025 month beat the same month of 2024", n = k, "Passengers beat 2024 in all " & k & " comparable months of 2025", "Passengers beat 2024 in " & n & " of " & k & " comparable months of 2025" )',
@@ -539,7 +571,7 @@ TITLE_MEASURES = [
      f"RETURN IF ( NOT ISBLANK ( one ), one & \" earns \" & FORMAT ( [RASK], \"{RUPEE}0.000\" ) & \" per seat-km on \" & FORMAT ( [Avg Stage Length Km], \"#,##0\", \"en-US\" ) & \" km stages\", "
      f"\"International earns \" & FORMAT ( i, \"{RUPEE}0.000\" ) & \" per seat-km vs \" & FORMAT ( d, \"{RUPEE}0.000\" ) & \" domestic\" )",
      "Market table title: RASK gap between international and domestic."),
-    ("Title Forecast", '"2025 revenue " & [F25 Revenue (Cr)] & "; tested levers could add " & [Lever Uplift (Cr)] & " a year"',
+    ("Title Forecast", '"2025 revenue " & [F25 Revenue (Cr)] & "; four levers could add " & [Lever Uplift (Cr)] & " a year"',
      "Page 5 headline: 2025 revenue for the selected fare scenario and the lever total."),
     ("Title Route Detail",
      "VAR q = [Route Quadrant] RETURN \"Route detail: \" & [Selected Route] & IF ( HASONEVALUE ( Flights[Route] ), \", \" & "
@@ -564,6 +596,9 @@ COL_DESC = {
     ("Flights", "Capacity"): "Seats available on the flight.",
     ("Flights", "PaxCount"): "Passengers carried.",
     ("Flights", "Revenue"): "Revenue recorded for the flight (looks scaled; compare % changes).",
+    ("Flights", "Origin Recorded"): "Departure city code as recorded in the source (PNQ where the flight really left BOM).",
+    ("Flights", "Destination Recorded"): "Arrival city code as recorded in the source (BOM where the flight really landed at DEL).",
+    ("Flights", "City Corrected"): "TRUE when the city code was corrected from the recorded distance.",
     ("Flights", "Distance Corrected"): "TRUE when the recorded distance was replaced by the great-circle distance.",
     ("Flights", "Distance Km"): "Flight distance used for ASK/RPK (recorded, or great-circle when corrected).",
     ("Flights", "Route"): "Origin-destination pair, e.g. PNQ-BLR.",

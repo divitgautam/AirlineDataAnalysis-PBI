@@ -4,32 +4,32 @@
  "fare_step": "39%",
  "lf_yoy_pp": "+1.9",
  "lf_2025": "60.5%",
- "rask_2025": "Rs 0.176",
+ "rask_2025": "Rs 0.163",
  "rask_yoy": "+15%",
  "rask_status": "on target",
  "f25_a": "Rs 63.9 Cr",
  "f25_b": "Rs 60.2 Cr",
- "growth_new": "33%",
- "growth_pax": "29%",
- "growth_fare": "28%",
+ "growth_new": "34%",
+ "growth_pax": "30%",
+ "growth_fare": "25%",
  "bt_err": "-0.5%",
  "bt_naive": "-4.9%",
  "findings": [
   [
    "1. Growth came from routes, volume and fares. ",
-   "Revenue +71% on passengers +25%: new routes 33% of the gain, passengers 29%, fares 28%."
+   "Revenue +71% on passengers +25%: new routes 34% of the gain, passengers 30%, fares 25%."
   ],
   [
-   "2. Pune is the network. ",
-   "31% of revenue departs PNQ; 86% of flights touch PNQ, BOM or BLR. 45 of 179 routes earn 80%."
+   "2. Mumbai is the hub. ",
+   "25% of revenue departs BOM; 88% of flights touch BOM, BLR or DEL. 53 of 196 routes earn 80%."
   ],
   [
-   "3. 53 star routes carry 40% of revenue. ",
-   "48 routes sit below the network on both load factor and RASK (19% of revenue), led by BLR-BOM and DEL-GOX."
+   "3. 66 star routes carry 36% of revenue. ",
+   "44 routes sit below the network on both load factor and RASK (17% of revenue), led by DEL-GOX and BLR-BOM."
   ],
   [
    "4. RASK is on target. ",
-   "Rs 0.176 per seat-km in 2025, +15% vs last year; yield explains almost 90% of the gain."
+   "Rs 0.163 per seat-km in 2025, +15% vs last year; yield explains 88% of the gain."
   ],
   [
    "5. International flies emptier. ",
@@ -37,7 +37,7 @@
   ],
   [
    "6. Summer is the soft spot. ",
-   "Jul to Oct 2024 ran at 55.9% load factor and the lowest RASK; there is no weekday pattern."
+   "Jul to Oct 2024 ran at 55.9% load factor and the lowest RASK; there is no weekday pattern worth scheduling around."
   ],
   [
    "7. 2025 outlook: ",
@@ -45,17 +45,17 @@
   ],
   [
    "8. Biggest lever: ",
-   "move capacity off the weakest routes (+Rs 1.42 Cr a year), then a 5% fare rise on full, low-RASK routes (+Rs 0.74 Cr)."
+   "move capacity off the weakest routes (+Rs 1.26 Cr a year), then a 5% fare rise on full, low-RASK routes (+Rs 0.75 Cr)."
   ]
  ],
  "data_notes": [
   [
-   "Distances corrected. ",
-   "5,660 flights (14%) on 19 routes carried another route's distance (PNQ-BOM as 1,138 km, the Delhi-Mumbai distance). Great-circle distance from airport coordinates replaces them."
+   "City codes corrected. ",
+   "11,974 flights (30%) carried the wrong city: Mumbai departures were coded PNQ (Pune) and Delhi arrivals BOM (Mumbai). The recorded distance shows the right one."
   ],
   [
-   "PNQ-BOM pricing. ",
-   "124 km but priced above BLR-BOM (834 km): its fare looks based on the wrong distance, so its RASK (Rs 1.68) is an outlier."
+   "How we know. ",
+   "As recorded, no flight ever leaves Mumbai or lands in Delhi. Corrected, 99.6% of flights have a return route (from 49%). The recorded codes stay in the model."
   ],
   [
    "Scaled figures. ",
@@ -63,11 +63,11 @@
   ],
   [
    "Fare outliers flagged. ",
-   "86 flights priced above 3x their route's median fare (0.5% of revenue) are flagged, not removed."
+   "67 flights priced above 3x their route's median fare (0.4% of revenue) are flagged, not removed."
   ],
   [
    "Repeated flight numbers. ",
-   "930 flights share a number, date and route with another flight but differ in seats, passengers and revenue: kept as separate flights."
+   "683 flights share a number, date and route with another flight but differ in seats, passengers and revenue: kept as separate flights."
   ],
   [
    "Definitions. ",

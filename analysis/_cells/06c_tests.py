@@ -54,17 +54,20 @@ fm = lambda t, v: f"{np.exp(v) - 1:+.0%}" if t.fmt == "pct" else f"{v * 100:+.1f
 base = {"T1": (np.exp(L12[L12.q == "Raise yield"].lrps.mean()), "revenue per seat", "₹{:.0f}"),
         "T2": (L12[L12.q == "Fill seats"].PaxCount.sum() / L12[L12.q == "Fill seats"].Capacity.sum(), "load factor", "{:.1%}"),
         "T4": (L12[L12.international].PaxCount.sum() / L12[L12.international].Capacity.sum(), "load factor", "{:.1%}")}
-rec = [dict(rank=0, rec="Fix the distance field and the PNQ-BOM fare basis at source", unit="-", metric="Flights with a corrected distance",
-            baseline="5,660 flights (14%), 19 routes", guardrail="-", mde="-", n_per_arm="-", weeks="-",
-            rule="Done when every recorded distance passes the great-circle check; nothing else can be priced per km until then",
-            evidence="Audit check 6 (FAIL) and 14; PNQ-BOM 2.6x the stage-pricing curve")]
+rec = [dict(rank=0, rec="Fix the city codes at source", unit="-", metric="Flights with a corrected city code",
+            baseline=f"{f.city_corrected.sum():,} flights ({f.city_corrected.mean():.0%})", guardrail="-", mde="-", n_per_arm="-", weeks="-",
+            rule="Done when the recorded distance fits the coded city pair on every flight; route decisions rest on it",
+            evidence="Audit check 6 (FAIL) and 14")]
+DS = json.load(open(DOCS / "ds" / "results.json"))                      # estimates from notebook 05
+q2_, q3_, q4_ = DS["q2"], DS["q3"], DS["q4"]
+stable = f"quadrant labels are only fairly stable (kappa {q2_['kappa']:.2f})"
 info = {"T1": ("Load factor (stop if it falls more than 2 pp)", "Roll out to all 'Raise yield' routes if the CI for revenue per seat excludes 0 and the guardrail holds; "
                "confirm on whole routes for one quarter (spillover); if the CI includes 0 and its upper bound is under +3%, keep fares",
-               "Q3: +10% fare ~ -0.19 pp load factor (95% CI -0.50 to +0.19); 6a.2: the Nov 2024 fare gain was broad"),
+               f"Q3: +10% fare ~ {q3_['pp_per_10pct']:+.2f} pp load factor (95% CI {q3_['pp_per_10pct_ci'][0]:+.2f} to {q3_['pp_per_10pct_ci'][1]:+.2f}); 6a.2: the Nov 2024 fare gain was broad"),
         "T2": ("Revenue per seat (stop if it falls more than 5%)", "Keep the promotion only where load factor rises 2 pp or more and revenue per seat does not fall; else revert",
-               "Q2: quadrant labels are only fairly stable (kappa 0.36), so test before acting"),
+               f"Q2: {stable}, so test before acting"),
         "T4": ("Fare per passenger (no discount deeper than 10%)", "Scale the push if load factor rises 3 pp or more with the CI above 0; if the CI includes 0 and its upper bound is below 3 pp, stop",
-               "Q4: international load factor -10.8 pp at equal stage (95% CI -17.0 to -4.5)")}
+               f"Q4: international load factor {q4_['lf_gap_pp']:+.1f} pp at equal stage (95% CI {q4_['lf_gap_ci'][0]:+.1f} to {q4_['lf_gap_ci'][1]:+.1f})")}
 for k, t in TT.iterrows():
     b, lab, f_ = base[k]
     rec.append(dict(rank=len(rec), rec=t.test, unit=f"Departure, alternate days within each route-week ({t.routes} routes)", metric=lab, baseline=f_.format(b),
@@ -74,7 +77,7 @@ rec.append(dict(rank=len(rec), rec=f"T3 Capacity pilot: cut frequency on half of
                 metric="RASK of the route-week", baseline=f"{len(weak)} routes", guardrail="Load factor on the routes that receive the capacity",
                 mde=f"+{np.exp(mde3)-1:.0%} (achievable, not chosen)", n_per_arm=f"{n3} route-weeks", weeks="12",
                 rule="Go if treated routes' RASK rises and receiving routes hold load factor; the pilot can only see a large effect, so it is a go/no-go check",
-                evidence="Largest lever in notebook 04 (illustrative), but it rests on route labels that are only fairly stable (Q2)"))
+                evidence=f"Sized in notebook 04 (illustrative); {stable}"))
 REC = pd.DataFrame(rec); REC.to_csv(OUTPUT_DIR / "recommendation_tests.csv", index=False)
 REC[["rank", "rec", "metric", "baseline", "mde", "n_per_arm", "weeks"]]
 # %%
@@ -91,7 +94,7 @@ for ax, keys in ((a1, ["T1"]), (a2, ["T2", "T4"])):
         ax.text(wks[-1], conv(mde_at(t.sd_rw, t.vif_rw, t.rw_per_week_per_arm, wks[-1])), f" {k} whole routes", color=c, fontsize=8, va="center")
     ax.set_xlabel("Weeks of test"); ax.set_ylim(0, None); ax.set_xlim(0, 31); clean_axes(ax)
 a1.set_title("T1 fare +5%: MDE in revenue per seat (%)"); a2.set_title("T2 promotion, T4 international: MDE in load factor (pp)")
-headline(fig, f"Randomised by departure, each test needs 4 to 17 weeks (T1 {np.ceil(TT.weeks_dep['T1']):.0f}, T2 {np.ceil(TT.weeks_dep['T2']):.0f}, T4 {np.ceil(TT.weeks_dep['T4']):.0f} weeks); "
+headline(fig, f"Randomised by departure, each test needs {np.ceil(TT.weeks_dep.min()):.0f} to {np.ceil(TT.weeks_dep.max()):.0f} weeks (T1 {np.ceil(TT.weeks_dep['T1']):.0f}, T2 {np.ceil(TT.weeks_dep['T2']):.0f}, T4 {np.ceil(TT.weeks_dep['T4']):.0f} weeks); "
               f"randomising whole routes would need years",
          "Minimum detectable effect by test length: departures randomised within route-weeks (solid) vs whole routes (dashed); alpha 0.05, power 0.8, last-12-month variance after route and week effects")
 footnote(fig, f"{SRC} Whole-route designs see only a {fm(TT.loc['T1'], TT.mde_rw_13w['T1'])} effect on T1 in 13 weeks because weekly route revenue is noisy. Departure designs risk "
