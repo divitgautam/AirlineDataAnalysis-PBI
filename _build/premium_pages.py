@@ -241,9 +241,9 @@ def before_after(w, h, rows):
     x = lambda f: f"{x0} + datum.{f} * {x1 - x0}"
     dot = lambda f, c: {"type": "symbol", "from": {"data": "e"}, "encode": {"enter": {"x": {"signal": x(f)}, "y": {"signal": y()}, "size": {"value": 130}, "fill": {"value": c}}}}
     return base(w, h, [{"name": "dataset"}, {"name": "e", "values": vals}], [], [
-        txt(None, x0, 8, '"●  as recorded"', 10.5, "#8494A7"), txt(None, x0 + 96, 8, '"●  corrected"', 10.5, BLUE),
+        txt(None, x0, 8, '"●  as recorded"', 10.5, MUTED), txt(None, x0 + 96, 8, '"●  corrected"', 10.5, BLUE),
         {"type": "rule", "from": {"data": "e"}, "encode": {"enter": {"x": {"signal": x("a")}, "x2": {"signal": x("b")}, "y": {"signal": y()}, "stroke": {"value": "#BFD3E8"}, "strokeWidth": {"value": 5}}}},
-        txt("e", 0, y(), "datum.label", 11.5, INK), dot("a", "#8494A7"), dot("b", BLUE),
+        txt("e", 0, y(), "datum.label", 11.5, INK), dot("a", MUTED), dot("b", BLUE),
         txt("e", x("a"), y() + " - 14", 'format(datum.a, ".0%")', 11, MUTED, align="center"),
         txt("e", x("b"), y() + " - 14", 'format(datum.b, ".1%")', 12, BLUE, DIN, align="center")])
 

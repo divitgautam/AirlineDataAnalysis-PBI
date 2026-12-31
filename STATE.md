@@ -1,6 +1,6 @@
 # STATE (overwrite, ≤ 30 lines; read before HANDOFF.md). Updated 2026-12-31 by Claude (premium dashboards session).
 
-**Project / current item:** AirlineDataAnalysis-PBI, report v3 (premium look) with corrected city codes; built, not committed, not pushed
+**Project / current item:** AirlineDataAnalysis-PBI, report v3 (premium look) with corrected city codes; pages committed (`855b663`), not pushed
 **Writer:** none (idle)
 **Branch:** `premium-v3` (local). `main` and GitHub still show the old version, which names Pune the hub.
 **Score / gates:** 9.75 / 10, premium 5 / 5, self-review - evidence: docs/review/scorecard.md. The 10/10 of 1 Dec does not stand.
@@ -11,5 +11,7 @@
 **Before a PDF export:** open every page once, page 4 last, then check that no panel is blank.
 **Open:** phone layout (Deneb charts do not shrink); drill-through not re-run after the last page 1 build.
 **Outside this repo:** Airline-Looker and the looker-migration Airline case use the same wrong codes.
-**Next step:** Divit looks at the five pages, then says whether to commit, merge and push. The LinkedIn update post already carries the correction.
+**Performance:** `docs/review/performance_dax.md`: 61 visuals, slowest 45 ms; model 29.65 MB. In Desktop each page opens in 0.7-1.0 s (`performance_analyzer.md`).
+**Uncommitted:** darker "as recorded" label on page 4 (contrast 3.1 to 5.5), performance files. Applied and saved in Desktop 31 Dec 23:00.
+**Next step:** Divit says whether to merge and push. The LinkedIn update post already carries the correction.
 **Links:** repo https://github.com/divitgautam/AirlineDataAnalysis-PBI · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project
