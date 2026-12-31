@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 384,
+    "y": 691,
     "z": 10000,
-    "height": 260,
+    "height": 210,
     "width": 324,
     "tabOrder": 10000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 136, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"e\", \"values\": [{\"label\": \"Distance fits the city pair\", \"a\": 0.7021779713752333, \"b\": 0.9999253266957063, \"y\": 20}, {\"label\": \"Route also flies back\", \"a\": 0.4939141257000622, \"b\": 0.9956938394523958, \"y\": 78}]}], \"scales\": [], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 7}, \"text\": {\"signal\": \"\\\"●  as recorded\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 96}, \"y\": {\"value\": 7}, \"text\": {\"signal\": \"\\\"●  corrected\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"signal\": \"10 + datum.a * 254\"}, \"x2\": {\"signal\": \"10 + datum.b * 254\"}, \"y\": {\"signal\": \"datum.y + 42\"}, \"stroke\": {\"value\": \"#BFD3E8\"}, \"strokeWidth\": {\"value\": 5}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y + 12\"}, \"text\": {\"signal\": \"datum.label\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"symbol\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"signal\": \"10 + datum.a * 254\"}, \"y\": {\"signal\": \"datum.y + 42\"}, \"size\": {\"value\": 120}, \"fill\": {\"value\": \"#5B6B7F\"}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"signal\": \"10 + datum.b * 254\"}, \"y\": {\"signal\": \"datum.y + 42\"}, \"size\": {\"value\": 120}, \"fill\": {\"value\": \"#1673C8\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"10 + datum.a * 254\"}, \"y\": {\"signal\": \"datum.y + 27\"}, \"text\": {\"signal\": \"format(datum.a, \\\".0%\\\")\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"10 + datum.b * 254\"}, \"y\": {\"signal\": \"datum.y + 27\"}, \"text\": {\"signal\": \"format(datum.b, \\\".1%\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "143D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

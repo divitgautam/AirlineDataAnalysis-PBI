@@ -88,7 +88,7 @@ The same theme module styles the LinkedIn visuals.
 | Route detail | Drill-through page: right-click any route for its revenue, load factor vs network, fares and weekday pattern |
 | Route tooltip | Report-page tooltip on the route visuals: position, revenue, load factor, RASK and a mini trend |
 
-**Report design (v3, scored 9.75/10 on [a 10-point dashboard scorecard](docs/review/scorecard.md); the phone layout is the open item):**
+**Report design (v3, scored 9.75/10 on [a 10-point dashboard scorecard](docs/review/scorecard.md); the phone layout has its own charts and still needs a look on a real phone):**
 - One main chart per page, drawn from the subject, on a dark panel. The charts use [Deneb](https://deneb.guide) (free, certified); Desktop loads it from AppSource when the report opens.
 - KPI tiles show the number, its change, the trend, and the low and peak months.
 - Headlines are measures, so they follow the slicers. A selection with no full prior year says so instead of showing a growth rate.

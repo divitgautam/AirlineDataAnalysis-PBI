@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 1252,
+    "y": 963,
     "z": 14000,
-    "height": 260,
+    "height": 264,
     "width": 324,
     "tabOrder": 14000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 190, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"all\", \"source\": \"dataset\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"ASK\\\"] > 0\"}, {\"type\": \"formula\", \"as\": \"e\", \"expr\": \"datum[\\\"ASK\\\"] * pow(datum[\\\"Km\\\"], -0.37)\"}, {\"type\": \"joinaggregate\", \"fields\": [\"Revenue\", \"e\"], \"ops\": [\"sum\", \"sum\"], \"as\": [\"tr\", \"te\"]}, {\"type\": \"formula\", \"as\": \"lvl\", \"expr\": \"datum.tr / datum.te\"}]}, {\"name\": \"r\", \"source\": \"all\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Flights\\\"] >= 30\"}, {\"type\": \"formula\", \"as\": \"gap\", \"expr\": \"datum[\\\"RASK\\\"] / (datum.lvl * pow(datum[\\\"Km\\\"], -0.37)) - 1\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"Revenue\", \"order\": \"descending\"}}]}, {\"name\": \"fit\", \"source\": \"all\", \"transform\": [{\"type\": \"aggregate\", \"fields\": [\"lvl\", \"Km\", \"Km\"], \"ops\": [\"max\", \"min\", \"max\"], \"as\": [\"lvl\", \"k0\", \"k1\"]}, {\"type\": \"formula\", \"as\": \"k\", \"expr\": \"sequence(0, 41)\"}, {\"type\": \"flatten\", \"fields\": [\"k\"], \"as\": [\"j\"]}, {\"type\": \"formula\", \"as\": \"km\", \"expr\": \"datum.k0 + datum.j / 40 * (datum.k1 - datum.k0)\"}, {\"type\": \"formula\", \"as\": \"y\", \"expr\": \"datum.lvl * pow(datum.km, -0.37)\"}, {\"type\": \"filter\", \"expr\": \"datum.y <= domain(\\\"y\\\")[1]\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"all\", \"field\": \"Km\"}, \"range\": [36, 270], \"zero\": true, \"nice\": true}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"r\", \"field\": \"RASK\"}, \"range\": [172, 40], \"zero\": true, \"nice\": true}, {\"name\": \"s\", \"type\": \"sqrt\", \"domain\": {\"data\": \"r\", \"field\": \"Revenue\"}, \"range\": [0, 230], \"zero\": true}], \"marks\": [{\"type\": \"symbol\", \"from\": {\"data\": \"r\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Km\"}, \"y\": {\"scale\": \"y\", \"field\": \"RASK\"}, \"size\": {\"scale\": \"s\", \"field\": \"Revenue\"}, \"fillOpacity\": {\"value\": 0.55}, \"stroke\": {\"value\": \"#FFFFFF\"}, \"strokeWidth\": {\"value\": 0.8}, \"fill\": {\"signal\": \"datum[\\\"Market\\\"] === \\\"International\\\" ? \\\"#C2441F\\\" : \\\"#1673C8\\\"\"}, \"tooltip\": {\"signal\": \"{\\\"Route\\\": datum[\\\"Route\\\"], \\\"Length\\\": format(datum[\\\"Km\\\"], \\\",.0f\\\") + \\\" km\\\", \\\"RASK\\\": \\\"₹\\\" + format(datum[\\\"RASK\\\"], \\\".3f\\\"), \\\"Against its length\\\": format(datum.gap, \\\"+.0%\\\"), \\\"Flights\\\": format(datum[\\\"Flights\\\"], \\\",\\\")}\"}}, \"hover\": {\"fillOpacity\": {\"value\": 1}}}}, {\"type\": \"line\", \"from\": {\"data\": \"fit\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"km\"}, \"y\": {\"scale\": \"y\", \"field\": \"y\"}, \"stroke\": {\"value\": \"#0B1B2E\"}, \"strokeWidth\": {\"value\": 1.8}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 70}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"●  International\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#C2441F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 8}, \"text\": {\"signal\": \"\\\"●  Domestic\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 24}, \"text\": {\"signal\": \"\\\"Line: average RASK at that length\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}], \"axes\": [{\"orient\": \"bottom\", \"scale\": \"x\", \"offset\": -18, \"format\": \",d\", \"tickCount\": 4, \"domainColor\": \"#D9E2EC\", \"ticks\": false, \"labelColor\": \"#5B6B7F\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 9.5}, {\"orient\": \"left\", \"scale\": \"y\", \"offset\": -30, \"format\": \".2f\", \"tickCount\": 3, \"domain\": false, \"ticks\": false, \"grid\": true, \"gridColor\": \"#EDF1F6\", \"gridWidth\": 1, \"labelColor\": \"#5B6B7F\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 9.5, \"tickBand\": \"center\", \"zindex\": 0}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "197D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

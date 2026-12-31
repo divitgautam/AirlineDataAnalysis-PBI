@@ -1,11 +1,68 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 180,
+    "y": 188,
     "z": 11000,
-    "height": 260,
+    "height": 345,
     "width": 324,
     "tabOrder": 11000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 250, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"m\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"t\", \"expr\": \"time(datum[\\\"Date\\\"])\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"t\"}}, {\"type\": \"formula\", \"as\": \"a\", \"expr\": \"datum[\\\"Actual\\\"]\"}, {\"type\": \"formula\", \"as\": \"ta\", \"expr\": \"isValid(datum.a) ? datum.t : null\"}, {\"type\": \"joinaggregate\", \"fields\": [\"ta\"], \"ops\": [\"max\"], \"as\": [\"now\"]}, {\"type\": \"formula\", \"as\": \"p\", \"expr\": \"isValid(datum.a) ? (datum.t === datum.now ? datum.a : null) : datum[\\\"Median\\\"]\"}, {\"type\": \"formula\", \"as\": \"lo\", \"expr\": \"isValid(datum.a) ? datum.p : datum[\\\"Low\\\"]\"}, {\"type\": \"formula\", \"as\": \"hi\", \"expr\": \"isValid(datum.a) ? datum.p : datum[\\\"High\\\"]\"}]}, {\"name\": \"act\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"isValid(datum.a)\"}, {\"type\": \"joinaggregate\", \"fields\": [\"t\"], \"ops\": [\"max\"], \"as\": [\"end\"]}]}, {\"name\": \"fc\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"isValid(datum.p)\"}, {\"type\": \"joinaggregate\", \"fields\": [\"t\", \"t\"], \"ops\": [\"min\", \"max\"], \"as\": [\"t0\", \"t1\"]}]}, {\"name\": \"join\", \"source\": \"act\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum.t === datum.end\"}]}, {\"name\": \"ends\", \"source\": \"fc\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum.t === datum.t1\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"time\", \"domain\": {\"data\": \"m\", \"field\": \"t\"}, \"range\": [34, 236]}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"m\", \"fields\": [\"a\", \"High\"]}, \"range\": [220, 24], \"zero\": true, \"nice\": true}], \"marks\": [{\"type\": \"area\", \"from\": {\"data\": \"fc\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"t\"}, \"y\": {\"scale\": \"y\", \"field\": \"lo\"}, \"y2\": {\"scale\": \"y\", \"field\": \"hi\"}, \"fill\": {\"value\": \"#5BC0EB\"}, \"fillOpacity\": {\"value\": 0.24}}}}, {\"type\": \"line\", \"from\": {\"data\": \"act\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"t\"}, \"y\": {\"scale\": \"y\", \"field\": \"a\"}, \"stroke\": {\"value\": \"#FFFFFF\"}, \"strokeWidth\": {\"value\": 3}, \"strokeJoin\": {\"value\": \"round\"}}}}, {\"type\": \"line\", \"from\": {\"data\": \"fc\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"t\"}, \"y\": {\"scale\": \"y\", \"field\": \"p\"}, \"stroke\": {\"value\": \"#5BC0EB\"}, \"strokeWidth\": {\"value\": 3}, \"strokeDash\": {\"value\": [7, 4]}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"join\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"t\"}, \"y\": {\"value\": 18}, \"y2\": {\"value\": 224}, \"stroke\": {\"value\": \"#F5A623\"}, \"strokeWidth\": {\"value\": 1.2}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.t) - 8\"}, \"y\": {\"value\": 22}, \"text\": {\"signal\": \"\\\"Flown\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#FFFFFF\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"join\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.t) + 8\"}, \"y\": {\"value\": 22}, \"text\": {\"signal\": \"\\\"Forecast\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#5BC0EB\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"join\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 246}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum[\\\"High\\\"]) + -6\"}, \"text\": {\"signal\": \"format(datum[\\\"High\\\"], datum[\\\"High\\\"] > 50 ? \\\",.0f\\\" : \\\".1f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"ends\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 246}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum[\\\"Median\\\"]) + 0\"}, \"text\": {\"signal\": \"format(datum[\\\"Median\\\"], datum[\\\"Median\\\"] > 50 ? \\\",.0f\\\" : \\\".1f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 16}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5BC0EB\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"ends\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 246}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum[\\\"Low\\\"]) + 7\"}, \"text\": {\"signal\": \"format(datum[\\\"Low\\\"], datum[\\\"Low\\\"] > 50 ? \\\",.0f\\\" : \\\".1f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"ends\"}}, {\"type\": \"symbol\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"t\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", isValid(datum.a) ? datum.a : datum.p)\"}, \"size\": {\"value\": 170}, \"fill\": {\"value\": \"#F5A623\"}, \"fillOpacity\": {\"value\": 0}, \"tooltip\": {\"signal\": \"isValid(datum.a) ? {\\\"Month\\\": datum[\\\"Month\\\"], \\\"Flown\\\": format(datum.a, \\\",.2f\\\")} : {\\\"Month\\\": datum[\\\"Month\\\"], \\\"Median\\\": format(datum.p, \\\",.2f\\\"), \\\"80% range\\\": format(datum[\\\"Low\\\"], \\\",.2f\\\") + \\\" to \\\" + format(datum[\\\"High\\\"], \\\",.2f\\\")}\"}}, \"hover\": {\"fillOpacity\": {\"value\": 1}}}}], \"axes\": [{\"orient\": \"bottom\", \"scale\": \"x\", \"offset\": -26, \"format\": \"%b %y\", \"tickCount\": 4, \"domain\": false, \"ticks\": false, \"labelColor\": \"#A9C7E8\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 10.5, \"labelOverlap\": true}, {\"orient\": \"left\", \"scale\": \"y\", \"offset\": -34, \"tickCount\": 4, \"domain\": false, \"ticks\": false, \"grid\": true, \"gridColor\": \"#1B3A5C\", \"labelBaseline\": \"bottom\", \"labelOffset\": -2, \"labelColor\": \"#A9C7E8\", \"labelFont\": \"Segoe UI\", \"labelFontSize\": 10.5}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "260D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
+  },
+  "visualContainerObjects": {
+    "subTitle": [
+      {
+        "properties": {
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'₹ Cr or ''000 passengers · band = 80% range'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "title": [],
+    "padding": [],
+    "visualHeader": [],
+    "background": [],
+    "border": [],
+    "general": []
   }
 }

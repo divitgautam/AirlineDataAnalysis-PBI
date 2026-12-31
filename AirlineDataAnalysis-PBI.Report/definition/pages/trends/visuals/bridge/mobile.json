@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 1252,
+    "y": 955,
     "z": 14000,
-    "height": 260,
+    "height": 270,
     "width": 324,
     "tabOrder": 14000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 196, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"r\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"r0\", \"expr\": \"(datum[\\\"R0\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"p0\", \"expr\": \"(datum[\\\"P0\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"r1\", \"expr\": \"(datum[\\\"R1\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"p1\", \"expr\": \"(datum[\\\"P1\\\"] || 0)\"}, {\"type\": \"formula\", \"as\": \"both\", \"expr\": \"datum.p0 > 0 && datum.p1 > 0\"}, {\"type\": \"formula\", \"as\": \"cr0\", \"expr\": \"datum.both ? datum.r0 : 0\"}, {\"type\": \"formula\", \"as\": \"cp0\", \"expr\": \"datum.both ? datum.p0 : 0\"}, {\"type\": \"formula\", \"as\": \"cp1\", \"expr\": \"datum.both ? datum.p1 : 0\"}, {\"type\": \"formula\", \"as\": \"cr1\", \"expr\": \"datum.both ? datum.r1 : 0\"}, {\"type\": \"formula\", \"as\": \"at\", \"expr\": \"datum.both ? datum.p1 * datum.r0 / datum.p0 : 0\"}, {\"type\": \"formula\", \"as\": \"new\", \"expr\": \"datum.both ? 0 : datum.r1\"}, {\"type\": \"formula\", \"as\": \"gone\", \"expr\": \"datum.both ? 0 : -datum.r0\"}]}, {\"name\": \"s\", \"source\": \"r\", \"transform\": [{\"type\": \"aggregate\", \"fields\": [\"r0\", \"r1\", \"cr0\", \"cp0\", \"cp1\", \"cr1\", \"at\", \"new\", \"gone\"], \"ops\": [\"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\", \"sum\"], \"as\": [\"r0\", \"r1\", \"cr0\", \"cp0\", \"cp1\", \"cr1\", \"at\", \"new\", \"gone\"]}, {\"type\": \"formula\", \"as\": \"f0\", \"expr\": \"datum.cp0 > 0 ? datum.cr0 / datum.cp0 : 0\"}, {\"type\": \"formula\", \"as\": \"vol\", \"expr\": \"(datum.cp1 - datum.cp0) * datum.f0\"}, {\"type\": \"formula\", \"as\": \"mix\", \"expr\": \"datum.at - datum.cp1 * datum.f0\"}, {\"type\": \"formula\", \"as\": \"price\", \"expr\": \"datum.cr1 - datum.at\"}, {\"type\": \"formula\", \"as\": \"steps\", \"expr\": \"[{k: \\\"Jan–May 2024\\\", v: datum.r0, t: 1}, {k: \\\"New routes\\\", v: datum.new}, {k: \\\"More passengers\\\", v: datum.vol}, {k: \\\"Higher fares\\\", v: datum.price}, {k: \\\"Route mix\\\", v: datum.mix}, {k: \\\"Dropped routes\\\", v: datum.gone}, {k: \\\"Jan–May 2025\\\", v: datum.r1, t: 2}]\"}, {\"type\": \"flatten\", \"fields\": [\"steps\"], \"as\": [\"st\"]}, {\"type\": \"formula\", \"as\": \"k\", \"expr\": \"datum.st.k\"}, {\"type\": \"formula\", \"as\": \"v\", \"expr\": \"datum.st.v / 1e7\"}, {\"type\": \"formula\", \"as\": \"tot\", \"expr\": \"datum.st.t || 0\"}, {\"type\": \"formula\", \"as\": \"d\", \"expr\": \"datum.tot === 2 ? 0 : datum.v\"}, {\"type\": \"window\", \"ops\": [\"sum\", \"row_number\"], \"fields\": [\"d\"], \"as\": [\"run\", \"i\"]}, {\"type\": \"formula\", \"as\": \"a\", \"expr\": \"datum.tot ? 0 : datum.run - datum.d\"}, {\"type\": \"formula\", \"as\": \"b\", \"expr\": \"datum.tot ? datum.v : datum.run\"}]}], \"scales\": [{\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"s\", \"field\": \"i\", \"sort\": true}, \"range\": [0, 196], \"paddingInner\": 0.3}, {\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"s\", \"fields\": [\"a\", \"b\"]}, \"range\": [100, 230], \"zero\": true}], \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"s\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"a\"}, \"x2\": {\"scale\": \"x\", \"field\": \"b\"}, \"y\": {\"scale\": \"y\", \"field\": \"i\"}, \"height\": {\"scale\": \"y\", \"band\": 1}, \"cornerRadius\": {\"value\": 2}, \"fill\": {\"signal\": \"datum.tot ? \\\"#0B1B2E\\\" : datum.v < 0 ? \\\"#C2441F\\\" : \\\"#1673C8\\\"\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + bandwidth(\\\"y\\\") / 2\"}, \"text\": {\"signal\": \"datum.k\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"s\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + bandwidth(\\\"y\\\") / 2\"}, \"text\": {\"signal\": \"datum.tot ? \\\"₹\\\" + format(datum.v, \\\".1f\\\") + \\\" Cr\\\" : format(datum.v, \\\"+.1f\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"s\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "217D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

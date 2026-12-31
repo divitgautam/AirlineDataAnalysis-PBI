@@ -12,7 +12,7 @@ look: `D:\Wolf\PBI\_knowledge\premium_standard.md`. "Before" is the 1 Dec versio
 | 5 | Layout and hierarchy | 0.75 | 1.0 | One main chart per page. Nothing clipped or blank in the PDF export. |
 | 6 | Colour and accessibility | 1.0 | 1.0 | Alt text on every visual, checked by preflight. Orange and blue groups also differ by label. |
 | 7 | Declutter, text, formatting | 0.75 | 1.0 | The text panels are gone; one unit system. |
-| 8 | Interaction, navigation, devices | 1.0 | 0.75 | Tested in Desktop: rail links, Market, Year and scenario slicers, airport, route and month hover, drill-through menu. The phone layout is not good enough: the charts have a fixed size and do not shrink. |
+| 8 | Interaction, navigation, devices | 1.0 | 0.75 | Tested in Desktop: rail links, Market, Year and scenario slicers, airport, route and month hover, drill-through menu. Phone (31 Dec 2026): every chart has its own phone version, checked on all five pages in Desktop's phone view; not yet on a real phone. |
 | 9 | Insight and action | 0.75 | 1.0 | Page 4 answers five questions with a decision each; page 5 gives the weeks every test needs. |
 | 10 | Model and engineering | 1.0 | 1.0 | Preflight passes: model lint, 27 BPA rules, 71 Tabular Editor rules, layout check, kit in sync. |
 | | Gates applied | max 5 (wrong numbers) | none | |
@@ -23,6 +23,6 @@ driven by Claude through the real pointer in Desktop, not by a person. Before an
 
 **Evidence:** PDF export of 31 Dec 2026 (`docs/dashboard/AirlineDataAnalysis-PBI.pdf`), `reconcile_pbi.py` and `preflight.py` run the same evening.
 
-**To reach 10:** a phone layout with native visuals. Also open: load every page once before a PDF export, because the first export left two panels of page 4 blank.
+**To reach 10:** open the report once on a real phone (Power BI app). Also open: load every page once before a PDF export, because the first export left two panels of page 4 blank.
 
 **History:** the 10 / 10 of 1 Dec 2026 does not stand, because the city codes were wrong then. Its rounds are in the Git history of this file.

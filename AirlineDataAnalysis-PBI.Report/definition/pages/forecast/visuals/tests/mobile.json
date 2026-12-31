@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 984,
+    "y": 1140,
     "z": 14000,
-    "height": 260,
+    "height": 264,
     "width": 324,
     "tabOrder": 14000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 190, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"e\", \"values\": [{\"t\": \"Raise fares 5%\", \"weeks\": 9, \"goal\": \"+3% revenue a seat\", \"y\": 0}, {\"t\": \"Promotion −10%\", \"weeks\": 8, \"goal\": \"+2.0 pp load factor\", \"y\": 40}, {\"t\": \"International push\", \"weeks\": 17, \"goal\": \"+3.0 pp load factor\", \"y\": 80}, {\"t\": \"Capacity pilot\", \"weeks\": 12, \"goal\": \"+26% RASK\", \"y\": 120}]}], \"scales\": [], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y + 9\"}, \"text\": {\"signal\": \"datum.t\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"datum.y + 9\"}, \"text\": {\"signal\": \"datum.goal\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"rect\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"value\": 0}, \"width\": {\"signal\": \"datum.weeks * 12.823529411764707\"}, \"y\": {\"signal\": \"datum.y + 18\"}, \"height\": {\"value\": 11}, \"fill\": {\"value\": \"#1673C8\"}, \"cornerRadius\": {\"value\": 3}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"datum.weeks * 12.823529411764707 + 7\"}, \"y\": {\"signal\": \"datum.y + 24\"}, \"text\": {\"signal\": \"datum.weeks + \\\" weeks\\\"\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 169}, \"text\": {\"signal\": \"\\\"Departures alternate between test and control;\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 183}, \"text\": {\"signal\": \"\\\"the capacity pilot pairs whole routes.\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "197D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

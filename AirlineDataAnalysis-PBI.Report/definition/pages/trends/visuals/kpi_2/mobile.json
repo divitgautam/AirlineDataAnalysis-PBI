@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 716,
+    "y": 679,
     "z": 12000,
-    "height": 260,
+    "height": 130,
     "width": 324,
     "tabOrder": 12000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 106, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"m\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"v\", \"expr\": \"datum[\\\"Value\\\"]\"}, {\"type\": \"filter\", \"expr\": \"isValid(datum.v)\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"Order\"}}, {\"type\": \"joinaggregate\", \"fields\": [\"v\", \"v\", \"Order\"], \"ops\": [\"min\", \"max\", \"max\"], \"as\": [\"lo\", \"hi\", \"end\"]}]}, {\"name\": \"last\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Order\\\"] === datum.end\"}]}, {\"name\": \"ends\", \"source\": \"m\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum.v === datum.lo || datum.v === datum.hi\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"point\", \"domain\": {\"data\": \"m\", \"field\": \"Order\", \"sort\": true}, \"range\": [149.35999999999999, 266]}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": {\"data\": \"m\", \"field\": \"v\"}, \"range\": [82, 26], \"zero\": false}], \"marks\": [{\"type\": \"text\", \"encode\": {\"enter\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 6}, \"text\": {\"value\": \"Average fare, ₹\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11.5}, \"fill\": {\"value\": \"#5B6B7F\"}, \"baseline\": {\"value\": \"top\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"last\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 26}, \"text\": {\"signal\": \"datum[\\\"Headline\\\"]\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 29}, \"fill\": {\"value\": \"#0B1B2E\"}, \"baseline\": {\"value\": \"top\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"last\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 66}, \"text\": {\"signal\": \"datum[\\\"Change\\\"]\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fill\": {\"value\": \"#1673C8\"}, \"baseline\": {\"value\": \"top\"}}}}, {\"type\": \"line\", \"from\": {\"data\": \"m\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"v\"}, \"stroke\": {\"value\": \"#1673C8\"}, \"strokeWidth\": {\"value\": 2.2}, \"interpolate\": {\"value\": \"monotone\"}, \"strokeCap\": {\"value\": \"round\"}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"ends\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"y\": {\"scale\": \"y\", \"field\": \"v\"}, \"size\": {\"value\": 42}, \"fill\": {\"value\": \"#FFFFFF\"}, \"strokeWidth\": {\"value\": 2}, \"stroke\": {\"signal\": \"datum.v === datum.hi ? \\\"#1673C8\\\" : \\\"#C2441F\\\"\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"ends\"}, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.Order) + (scale(\\\"x\\\", datum.Order) > 228 ? 20 : 0)\"}, \"y\": {\"scale\": \"y\", \"field\": \"v\"}, \"align\": {\"signal\": \"scale(\\\"x\\\", datum.Order) > 228 ? \\\"right\\\" : \\\"center\\\"\"}, \"dy\": {\"signal\": \"datum.v === datum.hi ? -9 : 17\"}, \"text\": {\"signal\": \"datum[\\\"Month\\\"] + \\\"  \\\" + format(datum.v * 1.0, \\\",.0f\\\") + \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"signal\": \"datum.v === datum.hi ? \\\"#1673C8\\\" : \\\"#C2441F\\\"\"}}}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "108D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

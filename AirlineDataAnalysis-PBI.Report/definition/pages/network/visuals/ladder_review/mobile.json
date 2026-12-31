@@ -1,11 +1,66 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 1520,
+    "y": 1358,
     "z": 16000,
-    "height": 260,
+    "height": 316,
     "width": 324,
     "tabOrder": 16000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 264, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"t\", \"source\": \"dataset\", \"transform\": [{\"type\": \"filter\", \"expr\": \"datum[\\\"Position\\\"] === \\\"Review route\\\"\"}, {\"type\": \"window\", \"sort\": {\"field\": \"Revenue ₹ Cr\", \"order\": \"descending\"}, \"ops\": [\"row_number\"], \"as\": [\"rk\"]}, {\"type\": \"filter\", \"expr\": \"datum.rk <= 6\"}, {\"type\": \"collect\", \"sort\": {\"field\": \"rk\"}}]}], \"scales\": [{\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"t\", \"field\": \"rk\", \"sort\": true}, \"range\": [16, 264]}, {\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"t\", \"field\": \"Revenue ₹ Cr\"}, \"range\": [0, 130], \"zero\": true}], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"value\": 6}, \"text\": {\"signal\": \"\\\"Route and revenue, ₹ Cr\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"value\": 6}, \"text\": {\"signal\": \"\\\"RASK at its distance\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.rk) + 12\"}, \"text\": {\"signal\": \"datum[\\\"Route\\\"]\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"t\"}}, {\"type\": \"rect\", \"from\": {\"data\": \"t\"}, \"encode\": {\"update\": {\"x\": {\"value\": 66}, \"width\": {\"scale\": \"x\", \"field\": \"Revenue ₹ Cr\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.rk) + 5\"}, \"height\": {\"value\": 14}, \"cornerRadius\": {\"value\": 2}, \"fill\": {\"value\": \"#C2441F\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"72 + scale(\\\"x\\\", datum[\\\"Revenue ₹ Cr\\\"])\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.rk) + 12\"}, \"text\": {\"signal\": \"format(datum[\\\"Revenue ₹ Cr\\\"], \\\".2f\\\")\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"t\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.rk) + 12\"}, \"text\": {\"signal\": \"format(datum[\\\"Distance gap\\\"], \\\"+.0%\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 14}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"signal\": \"datum[\\\"Distance gap\\\"] < 0 ? \\\"#C2441F\\\" : \\\"#1673C8\\\"\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"t\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.rk) + 29\"}, \"text\": {\"signal\": \"\\\"Against the network: load \\\" + format(datum[\\\"Load gap\\\"], \\\"+.1f\\\") + \\\" pp, RASK \\\" + format(datum[\\\"RASK gap\\\"], \\\"+.0%\\\")\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"t\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "263D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
+  },
+  "visualContainerObjects": {
+    "title": [
+      {
+        "properties": {
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'Biggest review routes'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "subTitle": [],
+    "padding": [],
+    "visualHeader": [],
+    "general": []
   }
 }

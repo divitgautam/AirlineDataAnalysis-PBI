@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 1252,
+    "y": 1123,
     "z": 15000,
-    "height": 260,
+    "height": 227,
     "width": 324,
     "tabOrder": 15000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 132, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"g\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"pos\", \"expr\": \"datum[\\\"Position\\\"]\"}, {\"type\": \"formula\", \"as\": \"rev\", \"expr\": \"datum[\\\"Revenue ₹ Cr\\\"]\"}, {\"type\": \"aggregate\", \"groupby\": [\"pos\"], \"fields\": [\"rev\", \"rev\"], \"ops\": [\"sum\", \"count\"], \"as\": [\"rev\", \"n\"]}, {\"type\": \"formula\", \"as\": \"ord\", \"expr\": \"indexof([\\\"Star\\\", \\\"Raise yield\\\", \\\"Fill seats\\\", \\\"Review route\\\"], datum.pos)\"}, {\"type\": \"stack\", \"field\": \"rev\", \"sort\": {\"field\": \"ord\"}, \"as\": [\"a\", \"b\"]}, {\"type\": \"joinaggregate\", \"fields\": [\"rev\"], \"ops\": [\"sum\"], \"as\": [\"tot\"]}]}], \"scales\": [{\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"g\", \"field\": \"ord\", \"sort\": true}, \"range\": [0, 132]}, {\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"g\", \"field\": \"rev\"}, \"range\": [0, 288], \"zero\": true}], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.ord) + 9\"}, \"text\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"Protect\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"Raise fares\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"Fill seats\\\" : \\\"Review\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"g\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.ord) + 9\"}, \"text\": {\"signal\": \"format(datum.rev / datum.tot, \\\".0%\\\")\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 16}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"g\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 244}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.ord) + 9\"}, \"text\": {\"signal\": \"datum.n + \\\" routes · ₹\\\" + format(datum.rev, \\\".1f\\\") + \\\" Cr\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"g\"}}, {\"type\": \"rect\", \"from\": {\"data\": \"g\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"width\": {\"scale\": \"x\", \"field\": \"rev\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.ord) + 19\"}, \"height\": {\"value\": 8}, \"cornerRadius\": {\"value\": 3}, \"fill\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"#1673C8\\\" : datum.pos === \\\"Raise yield\\\" ? \\\"#7FA6CC\\\" : datum.pos === \\\"Fill seats\\\" ? \\\"#C3D3E3\\\" : \\\"#C2441F\\\"\"}}}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "142D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

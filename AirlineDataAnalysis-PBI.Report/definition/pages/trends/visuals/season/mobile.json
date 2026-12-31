@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 1520,
+    "y": 1233,
     "z": 15000,
-    "height": 260,
+    "height": 224,
     "width": 324,
     "tabOrder": 15000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 150, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"c\", \"source\": \"dataset\", \"transform\": [{\"type\": \"filter\", \"expr\": \"isValid(datum[\\\"Load factor\\\"])\"}]}, {\"name\": \"mon\", \"source\": \"c\", \"transform\": [{\"type\": \"aggregate\", \"groupby\": [\"Month\", \"Order\"]}]}, {\"name\": \"day\", \"source\": \"c\", \"transform\": [{\"type\": \"aggregate\", \"groupby\": [\"Weekday\", \"Day\"]}]}], \"scales\": [{\"name\": \"x\", \"type\": \"band\", \"domain\": {\"data\": \"c\", \"field\": \"Order\", \"sort\": true}, \"range\": [26, 288], \"padding\": 0.06}, {\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"c\", \"field\": \"Day\", \"sort\": true}, \"range\": [0, 134], \"padding\": 0.08}, {\"name\": \"c\", \"type\": \"linear\", \"domain\": {\"data\": \"c\", \"field\": \"Load factor\"}, \"range\": [\"#E3ECF5\", \"#8DB4DC\", \"#1673C8\", \"#0B3C6D\"], \"zero\": false}], \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"c\"}, \"encode\": {\"update\": {\"x\": {\"scale\": \"x\", \"field\": \"Order\"}, \"width\": {\"scale\": \"x\", \"band\": 1}, \"y\": {\"scale\": \"y\", \"field\": \"Day\"}, \"height\": {\"scale\": \"y\", \"band\": 1}, \"cornerRadius\": {\"value\": 2}, \"fill\": {\"scale\": \"c\", \"field\": \"Load factor\"}, \"stroke\": {\"value\": null}, \"tooltip\": {\"signal\": \"{\\\"Month\\\": datum[\\\"Month\\\"], \\\"Weekday\\\": datum[\\\"Weekday\\\"], \\\"Load factor\\\": format(datum[\\\"Load factor\\\"], \\\".1%\\\")}\"}}, \"hover\": {\"stroke\": {\"value\": \"#0B1B2E\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.Day) + bandwidth(\\\"y\\\") / 2\"}, \"text\": {\"signal\": \"slice(datum.Weekday, 0, 3)\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 9.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"day\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"scale(\\\"x\\\", datum.Order) + (datum.Order === 202505 ? bandwidth(\\\"x\\\") : 0)\"}, \"y\": {\"value\": 145}, \"text\": {\"signal\": \"indexof([202401, 202405, 202409, 202501, 202505], datum.Order) >= 0 ? datum.Month : \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 9.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"signal\": \"datum.Order === 202505 ? \\\"right\\\" : \\\"left\\\"\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"mon\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "157D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }

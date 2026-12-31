@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import pbir_kit as k
 import airline_theme
 import premium_pages as pp
+import premium_phone as ph
 import premium_vega as pv
 from premium_measures import STAGE_B
 airline_theme.apply(k)   # 'Runway' aviation theme; must run before the names below are imported
@@ -309,6 +310,30 @@ for v in p.visuals:   # compact text for the small canvas
         v["visual"]["objects"]["value"] = [{"properties": {"fontSize": L(12)}, "selector": {"id": "default"}}]
         v["visual"]["objects"]["label"] = [{"properties": {"fontSize": L(8)}, "selector": {"id": "default"}}]
 pages.append(p)
+
+# =====================================================================
+# Phone layout: the same charts redrawn for a narrow screen (_build/premium_phone.py), stored in mobile.json only
+# =====================================================================
+KPI = lambda label, fmt, **kw: {"spec": pv.kpi_trend(label, fmt, ph.PW, 106, **kw)}
+PCT = {"scale": 100, "suffix": "%"}
+PHONE = {
+    "network": {"map_routes": {"spec": ph.route_map(), "subtitle": "Tap a group to see only its routes"},
+                "kpi_1": KPI("Revenue, ₹ Cr a month", ".1f"), "kpi_2": KPI("Load factor", ".1f", **PCT), "kpi_3": KPI("RASK, ₹ per seat-km", ".3f"),
+                "mix_action": {"spec": ph.action_rows()}, "ladder_review": {"spec": ph.review_rows(), "title": "Biggest review routes"}},
+    "trends": {"hero_gap": {"spec": ph.demand(), "subtitle": "2024 average = 100 · shaded gap = fares"},
+               "kpi_1": KPI("Passengers, thousands a month", ".0f"), "kpi_2": KPI("Average fare, ₹", ",.0f"), "kpi_3": KPI("Flights a month", ",.0f"),
+               "bridge": {"spec": ph.bridge_rows()}, "season": {"spec": ph.season()}},
+    "kpi_rask": {"hero_plane": {"spec": ph.rask(), "title": "Fuller planes, or a better price", "subtitle": "Light blue = 2025 · each curve = one RASK"},
+                 "kpi_1": KPI("RASK, ₹ per seat-km", ".3f"), "kpi_2": KPI("Yield, ₹ per passenger-km", ".3f"), "kpi_3": KPI("Seat-km load factor", ".1f", **PCT),
+                 "distance": {"spec": ph.distance()}, "markets": {"spec": ph.markets()}},
+    "insights": {"hdr_title": {"h": 80}, "hero_evidence": {"spec": ph.evidence(N["evidence"]), "subtitle": "Dot = estimate, bar = 95% range"},
+                 "city_check": {"spec": ph.city_check(N["checks"])}, "limits": {"spec": ph.limits(N["limits"])}},
+    "forecast": {"hero_fan": {"spec": ph.forecast(), "subtitle": "₹ Cr or '000 passengers · band = 80% range"},
+                 "levers": {"spec": ph.levers(N["names"])}, "outlook": {"spec": ph.outlook()}, "tests": {"spec": ph.tests(N["plan"])}}}
+for pg in pages:
+    if pg.name in PHONE:
+        pg.phone = {"hdr_title": {}, "hdr_sub": {"size": 9}, "ftr_text": {"size": 8, "h": 56}, **PHONE[pg.name]}
+        assert pg.phone.keys() <= {v["name"] for v in pg.visuals}, pg.name
 
 # keep the Market slicer in sync across the network, demand and RASK pages
 for pg in pages:

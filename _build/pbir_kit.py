@@ -3,7 +3,7 @@ Usage: import pbir_kit as k; k.init(report_folder); build Page objects; k.finish
 import json, os, shutil, sys
 from pathlib import Path
 
-KIT_VERSION = "1.6.0"   # project copies keep this stamp so preflight can spot drift from the toolkit
+KIT_VERSION = "1.7.0"   # project copies keep this stamp so preflight can spot drift from the toolkit
 
 REPORT = DEF = PAGES = None
 
@@ -13,7 +13,7 @@ def init(report_path):
     global REPORT, DEF, PAGES
     REPORT = Path(report_path); DEF = REPORT / "definition"; PAGES = DEF / "pages"
 VC_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json"
-MOBILE_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json"
+MOBILE_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json"
 PAGE_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"
 
 # ---------- palette ----------
@@ -125,6 +125,7 @@ class Page:
         self.name, self.display, self.visuals, self.z = name, display, [], 0
         self.page_type, self.hidden, self.binding, self.filters = page_type, hidden, binding, filters
         self.w, self.h = size or (W, H)
+        self.phone = {}          # phone-only versions, see phone_state()
         self.interactions = []   # visualInteractions: [{"source", "target", "type": "NoFilter"}], see no_filter()
 
     def add(self, name, vtype, x, y, w, h, roles=None, title=None, subtitle=None, objects=None,
@@ -324,6 +325,37 @@ class Page:
         self.add(name, "textbox", x, y, w, h, alt=title, objects={"general": [{"properties": {"paragraphs": paras}}]},
                  container={"padding": [{"properties": {"top": L(10), "left": L(14), "right": L(14)}}]})
 
+    def phone_state(self, v):
+        """Phone-only formatting of one visual. Desktop reads objects and visualContainerObjects from mobile.json for the phone view only,
+        so a phone chart never changes the desktop page (tested with a Deneb spec, Desktop 2.161, 31 Dec 2026).
+        self.phone = {visual name: {"spec": Vega dict (Deneb), "title": str, "subtitle": str, "h": height}}; Text cards (hdr_title, hdr_sub, ftr_text): {"size", "h"} = shown and wrapped. Keep subtitles under 45 characters."""
+        p = self.phone.get(v["name"])
+        if p is None: return {}
+        out, vco = {}, v["visual"].get("visualContainerObjects", {})
+        if "spec" in p:
+            out["objects"] = {"vega": [{"properties": {"jsonSpec": L(json.dumps(p["spec"], ensure_ascii=False))}}]}
+        elif v["visual"]["visualType"] == "cardVisual":
+            # a card value never wraps (value.textWrap is ignored), a visual title does: show the measure as title, fade the value out
+            val = v["visual"]["objects"]["value"][0]["properties"]
+            out["objects"] = {"value": [{"properties": {"fontColor": C(BG), "fontSize": L(1)}, "selector": {"id": "default"}}]}
+            out["visualContainerObjects"] = {"title": [{"properties": {
+                "show": L(True), "titleWrap": L(True), "text": {"expr": v["visual"]["query"]["queryState"]["Data"]["projections"][0]["field"]},
+                "fontColor": val["fontColor"], "fontFamily": val["fontFamily"], "fontSize": L(p.get("size", 14))}}]}
+            return out
+        text = {k_: [{"properties": {"text": L(p[key])}}] for k_, key in (("title", "title"), ("subTitle", "subtitle")) if key in p and k_ in vco}
+        return {**out, **({"visualContainerObjects": text} if text else {})}
+
+    def phone_height(self, v, default):
+        """Height that fits the phone spec: chart, padding, title lines (about 38 characters each; a measure title counts as two) and subtitle."""
+        p = self.phone.get(v["name"], {})
+        if "h" in p or "spec" not in p: return p.get("h", default)
+        vco = v["visual"].get("visualContainerObjects", {})
+        shown = lambda k_: vco.get(k_, [{}])[0].get("properties", {}).get("show") == L(True)
+        text = lambda k_, key: p.get(key) or vco[k_][0]["properties"]["text"]["expr"].get("Literal", {}).get("Value", "x" * 60)
+        lines = lambda s, n: -(-len(s) // n)
+        return (p["spec"]["height"] + 24 + (22 * lines(text("title", "title"), 38) + 6 if shown("title") else 0)
+                + (17 * lines(text("subTitle", "subtitle"), 52) + 4 if shown("subTitle") else 0))
+
     def write(self):
         pdir = PAGES / self.name
         if pdir.exists():
@@ -348,8 +380,8 @@ class Page:
             if v["name"] in mobile:
                 x, y, w_, h_ = mobile[v["name"]]
                 (d / "mobile.json").write_text(json.dumps({"$schema": MOBILE_SCHEMA, "position": {
-                    "x": x, "y": y, "z": v["position"]["z"], "height": h_, "width": w_, "tabOrder": v["position"]["tabOrder"]}}, indent=2),
-                    encoding="utf-8")
+                    "x": x, "y": y, "z": v["position"]["z"], "height": h_, "width": w_, "tabOrder": v["position"]["tabOrder"]},
+                    **self.phone_state(v)}, indent=2, ensure_ascii=False), encoding="utf-8")
 
     def mobile_positions(self, mw=324, gap=8):
         """Phone layout (canvas 324 px wide): header, slicers, KPI cards two per row with their change lines, then each
@@ -360,7 +392,11 @@ class Page:
             if n in by: pos[n] = (0, 0, mw, 110)
         # hdr_title (a card: its value never wraps) is left out of the phone layout: a 16 pt headline of ~50 characters
         # was cut off at 324 px (RetailPulse, Desktop mobile view, Nov 2026). The band's subtitle wraps and stays.
+        # A page that names hdr_title in self.phone shows it wrapped.
         y = 116
+        if "hdr_title" in self.phone:
+            ht, hs = (self.phone.get(n, {}).get("h", 56) for n in ("hdr_title", "hdr_sub"))
+            pos["hdr_title"], pos["hdr_sub"], y = (0, 4, mw, ht), (0, 4 + ht, mw, hs), 12 + ht + hs
         slicers = [v for v in self.visuals if v["visual"]["visualType"] == "slicer"]
         for i, v in enumerate(slicers):
             sw = (mw - gap * (len(slicers) - 1)) / len(slicers)
@@ -381,10 +417,13 @@ class Page:
                       key=lambda v: (v["position"]["y"], v["position"]["x"]))
         for v in rest:
             h_ = 320 if v["visual"]["visualType"] == "textbox" and v["position"]["height"] > 300 else 260
+            h_ = self.phone_height(v, h_)
             pos[v["name"]] = (0, y, mw, h_)
             y += h_ + gap
         if "btn_back" in by: pos["btn_back"] = (mw - 90, 70, 90, 36)
-        if "ftr_text" in by: pos["ftr_text"] = (0, y, mw, 44); y += 44 + gap
+        if "ftr_text" in by:
+            fh = self.phone.get("ftr_text", {}).get("h", 44)
+            pos["ftr_text"] = (0, y, mw, fh); y += fh + gap
         if "ftr_nav" in by: pos["ftr_nav"] = (0, y, mw, 34)
         return pos
 

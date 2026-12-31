@@ -1,11 +1,68 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 116,
+    "y": 148,
     "z": 9000,
-    "height": 260,
+    "height": 535,
     "width": 324,
     "tabOrder": 9000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 440, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"e\", \"values\": [{\"q\": \"Did revenue per seat-km really rise in 2025?\", \"est\": 0.15254641963748883, \"lo\": 0.0852308795629191, \"hi\": 0.22446816943651735, \"ref\": 0.05, \"big\": \"+15.3%\", \"range\": \"+8.5% to +22.4%\", \"verdict\": \"Yes, above target\", \"act\": \"protect the yield\", \"tone\": \"act\", \"y\": 0, \"a\": 192.51740189236602, \"b\": 271.77777777777777, \"c\": 230.83655485838185, \"t\": 172.46233791154856}, {\"q\": \"Do higher fares empty the seats?\", \"est\": -0.20027061587169348, \"lo\": -0.5272043188898113, \"hi\": 0.11007606799089141, \"big\": \"-0.20 pp per +10% fare\", \"range\": \"-0.53 pp to +0.11 pp\", \"verdict\": \"Not measurably\", \"act\": \"test +5% on full routes\", \"tone\": \"act\", \"y\": 88, \"a\": 16.222222222222243, \"b\": 170.67898355614838, \"c\": 95.46068927477732, \"t\": null}, {\"q\": \"Are international flights emptier?\", \"est\": -11.690633453516961, \"lo\": -17.778240698662223, \"hi\": -5.603026208371702, \"big\": \"-11.7 pp\", \"range\": \"-17.8 pp to -5.6 pp\", \"verdict\": \"Yes, clearly\", \"act\": \"fill seats before price\", \"tone\": \"risk\", \"y\": 176, \"a\": 16.222222222222225, \"b\": 103.72929774821547, \"c\": 59.975759985218865, \"t\": null}, {\"q\": \"Do they earn less than equally long routes?\", \"est\": -0.0537000470814234, \"lo\": -0.3338821918003777, \"hi\": 0.3443321734844562, \"big\": \"-5%\", \"range\": \"-33% to +34%\", \"verdict\": \"Unknown\", \"act\": \"only 12 routes\", \"tone\": \"open\", \"y\": 264, \"a\": 20.100092314632604, \"b\": 271.77777777777777, \"c\": 124.07251947098091, \"t\": null}, {\"q\": \"Do route labels hold for the next half-year?\", \"est\": 0.34737827715355807, \"lo\": 0.20410595920541172, \"hi\": 0.4729622798352692, \"big\": \"kappa 0.35\", \"range\": \"0.20 to 0.47, 1 = always\", \"verdict\": \"Only partly\", \"act\": \"pilot, then cut\", \"tone\": \"open\", \"y\": 352, \"a\": 199.14225343203458, \"b\": 271.77777777777777, \"c\": 237.8493960203645, \"t\": null}]}], \"scales\": [], \"marks\": [{\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"value\": 0}, \"x2\": {\"value\": 288}, \"y\": {\"signal\": \"datum.y + 84\"}, \"y2\": {\"signal\": \"datum.y + 84\"}, \"stroke\": {\"value\": \"#1B3A5C\"}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"value\": 144.0}, \"x2\": {\"value\": 144.0}, \"y\": {\"signal\": \"datum.y + 42\"}, \"y2\": {\"signal\": \"datum.y + 62\"}, \"stroke\": {\"value\": \"#6E8FB3\"}, \"strokeDash\": {\"value\": [3, 3]}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y + 9\"}, \"text\": {\"signal\": \"datum.q\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#FFFFFF\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y + 30\"}, \"text\": {\"signal\": \"datum.big\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 16}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"datum.y + 30\"}, \"text\": {\"signal\": \"datum.verdict\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 12}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"field\": \"a\"}, \"x2\": {\"field\": \"b\"}, \"y\": {\"signal\": \"datum.y + 52\"}, \"y2\": {\"signal\": \"datum.y + 52\"}, \"stroke\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"strokeWidth\": {\"value\": 7}, \"strokeOpacity\": {\"value\": 0.45}, \"strokeCap\": {\"value\": \"round\"}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"field\": \"c\"}, \"y\": {\"signal\": \"datum.y + 52\"}, \"size\": {\"value\": 130}, \"fill\": {\"signal\": \"datum.tone === \\\"act\\\" ? \\\"#5BC0EB\\\" : datum.tone === \\\"risk\\\" ? \\\"#FF7A59\\\" : \\\"#8FA9C6\\\"\"}, \"stroke\": {\"value\": \"#07182B\"}, \"strokeWidth\": {\"value\": 1.5}}}}, {\"type\": \"rule\", \"from\": {\"data\": \"e\"}, \"encode\": {\"enter\": {\"x\": {\"signal\": \"isValid(datum.t) ? datum.t : -20\"}, \"x2\": {\"signal\": \"isValid(datum.t) ? datum.t : -20\"}, \"y\": {\"signal\": \"datum.y + 43\"}, \"y2\": {\"signal\": \"datum.y + 61\"}, \"stroke\": {\"value\": \"#F5A623\"}, \"strokeWidth\": {\"value\": 2}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"isValid(datum.t) ? datum.t : -200\"}, \"y\": {\"signal\": \"datum.y + 72\"}, \"text\": {\"signal\": \"\\\"target\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#F5A623\"}, \"align\": {\"value\": \"center\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"datum.y + 72\"}, \"text\": {\"signal\": \"datum.range\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"datum.y + 72\"}, \"text\": {\"signal\": \"datum.act\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 10.5}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#A9C7E8\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"e\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "450D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
+  },
+  "visualContainerObjects": {
+    "subTitle": [
+      {
+        "properties": {
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'Dot = estimate, bar = 95% range'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "title": [],
+    "padding": [],
+    "visualHeader": [],
+    "background": [],
+    "border": [],
+    "general": []
   }
 }

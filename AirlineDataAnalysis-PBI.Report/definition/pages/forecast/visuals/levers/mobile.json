@@ -1,11 +1,47 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
   "position": {
     "x": 0,
-    "y": 448,
+    "y": 541,
     "z": 12000,
-    "height": 260,
+    "height": 385,
     "width": 324,
     "tabOrder": 12000
+  },
+  "objects": {
+    "vega": [
+      {
+        "properties": {
+          "jsonSpec": {
+            "expr": {
+              "Literal": {
+                "Value": "'{\"width\": 288, \"height\": 312, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"data\": [{\"name\": \"dataset\"}, {\"name\": \"n\", \"values\": [{\"k\": \"Re-deploy\", \"t\": \"Move capacity off weak routes\", \"d\": \"11 weakest routes, valued at network RASK\"}, {\"k\": \"5%\", \"t\": \"Raise fares 5%\", \"d\": \"30 full routes with low RASK\"}, {\"k\": \"International\", \"t\": \"Fill international seats\", \"d\": \"halfway to the domestic load factor\"}, {\"k\": \"Fill\", \"t\": \"Fill seats on strong routes\", \"d\": \"38 routes up to the network load factor\"}]}, {\"name\": \"l\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"k\", \"expr\": \"split(datum[\\\"Lever\\\"], \\\" \\\")[0]\"}, {\"type\": \"lookup\", \"from\": \"n\", \"key\": \"k\", \"fields\": [\"k\"], \"as\": [\"m\"]}, {\"type\": \"window\", \"sort\": {\"field\": \"Uplift\", \"order\": \"descending\"}, \"ops\": [\"row_number\"], \"as\": [\"i\"]}]}], \"scales\": [{\"name\": \"y\", \"type\": \"band\", \"domain\": {\"data\": \"l\", \"field\": \"i\", \"sort\": true}, \"range\": [0, 312]}, {\"name\": \"x\", \"type\": \"linear\", \"domain\": {\"data\": \"l\", \"field\": \"Uplift\"}, \"range\": [0, 284], \"zero\": true}], \"marks\": [{\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 12\"}, \"text\": {\"signal\": \"datum.m ? datum.m.t : datum[\\\"Lever\\\"]\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 13}, \"fontWeight\": {\"value\": 600}, \"fill\": {\"value\": \"#0B1B2E\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 288}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 12\"}, \"text\": {\"signal\": \"\\\"+₹\\\" + format(datum[\\\"Uplift\\\"], \\\".2f\\\") + \\\" Cr\\\"\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"value\": 16}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#1673C8\"}, \"align\": {\"value\": \"right\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"rect\", \"from\": {\"data\": \"l\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"x2\": {\"value\": 288}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 26\"}, \"height\": {\"value\": 9}, \"fill\": {\"value\": \"#EAF0F6\"}, \"cornerRadius\": {\"value\": 4}}}}, {\"type\": \"rect\", \"from\": {\"data\": \"l\"}, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"width\": {\"scale\": \"x\", \"field\": \"Uplift\"}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 26\"}, \"height\": {\"value\": 9}, \"cornerRadius\": {\"value\": 4}, \"fill\": {\"signal\": \"datum[\\\"Confidence\\\"] === \\\"Medium\\\" ? \\\"#1673C8\\\" : \\\"#8DB4DC\\\"\"}}}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 47\"}, \"text\": {\"signal\": \"datum.m ? datum.m.d : \\\"\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}, {\"type\": \"text\", \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"value\": 0}, \"y\": {\"signal\": \"scale(\\\"y\\\", datum.i) + 62\"}, \"text\": {\"signal\": \"lower(datum[\\\"Confidence\\\"]) + \\\" confidence\\\"\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"fontWeight\": {\"value\": 400}, \"fill\": {\"value\": \"#5B6B7F\"}, \"align\": {\"value\": \"left\"}, \"baseline\": {\"value\": \"middle\"}}}, \"from\": {\"data\": \"l\"}}]}'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "stateManagement": [
+      {
+        "properties": {
+          "viewportHeight": {
+            "expr": {
+              "Literal": {
+                "Value": "314D"
+              }
+            }
+          },
+          "viewportWidth": {
+            "expr": {
+              "Literal": {
+                "Value": "290D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "developer": []
   }
 }
