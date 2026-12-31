@@ -656,6 +656,47 @@ table _Measures
 		displayFolder: 8 Titles
 		lineageTag: 9b879a04-62f4-4717-90fa-d8b99ceee032
 
+	/// Route RASK against the network RASK, as a %.
+	measure 'RASK vs Network %' = IF ( NOT ISBLANK ( [Flights] ), DIVIDE ( [RASK] - [Network RASK], [Network RASK] ) )
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Premium visuals
+		lineageTag: 76f3ad46-c200-5e83-a377-ea16d6ec8df8
+
+	/// Revenue for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Revenue' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Revenue], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 1f9b9987-e797-5da0-bd82-e692028aa763
+
+	/// Load factor for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline Load Factor' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card Load Factor], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: bcb45628-81b3-5be4-8d1b-2b016723f144
+
+	/// RASK for the whole selection, repeated on every month for the KPI trend tile.
+	measure 'Trend Headline RASK' = IF ( NOT ISBLANK ( [Flights] ), CALCULATE ( [Card RASK], ALLSELECTED ( 'Date' ) ) & "" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 12612bdb-5b75-564e-bc04-234c23bb3d32
+
+	/// Change line of the revenue tile: Jan to May 2025 against the same months of 2024.
+	measure 'Trend Change Revenue' = VAR d = CALCULATE ( [Revenue YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 6959c761-125b-5ab7-89b7-b399996c56ea
+
+	/// Change line of the load factor tile, in points.
+	measure 'Trend Change Load Factor' = VAR d = CALCULATE ( [Load Factor YoY (pp)], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & " pp Jan–May 2025 vs 2024" )
+		displayFolder: 9 Premium visuals
+		lineageTag: cf3995d9-5261-59d0-bbfd-2d067bc45078
+
+	/// Change line of the RASK tile.
+	measure 'Trend Change RASK' = VAR d = CALCULATE ( [RASK YoY %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = 2025 ) RETURN IF ( NOT ISBLANK ( [Flights] ) && NOT ISBLANK ( d ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0%" ) & " Jan–May 2025 vs 2024" )
+		displayFolder: 9 Premium visuals
+		lineageTag: 59d797ae-e550-5f94-88c2-b2ef0f9e57ab
+
+	/// Action ribbon title: revenue share of star routes and of review routes.
+	measure 'Title Action Mix' = VAR r = CALCULATETABLE ( VALUES ( Flights[Route] ), REMOVEFILTERS ( Flights[Route] ) ) VAR s = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Star" ), [Revenue] ), SUMX ( r, [Revenue] ) ) VAR f = DIVIDE ( SUMX ( FILTER ( r, [Route Quadrant] = "Review route" ), [Revenue] ), SUMX ( r, [Revenue] ) ) RETURN FORMAT ( s, "0%" ) & " of revenue needs protecting; " & FORMAT ( f, "0%" ) & " needs fixing"
+		displayFolder: 9 Premium visuals
+		lineageTag: 7f4f84d1-c7b4-5851-a91b-ec2dc974759b
+
 	column Hidden
 		isHidden
 		isAvailableInMdx: false

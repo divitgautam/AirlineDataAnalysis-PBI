@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pbir_kit as k
 import airline_theme
+import premium_vega as pv
 airline_theme.apply(k)   # 'Runway' aviation theme; must run before the names below are imported
 from pbir_kit import (L, C, col, mea, qref, cat_filter, series_color_by_value, series_color_by_measure, Page, NO_CHROME,
                       NAVY, TEAL, AMBER, CORAL, SLATE, GREEN, INK, MUTED, WHITE, LINE, W, H, M, G)
@@ -74,60 +75,48 @@ pages = []
 # =====================================================================
 # PAGE 1 - Network and route performance  (brief Q1)
 # =====================================================================
+RX = 92                                    # content starts right of the navigation rail
+RAIL_LINKS = [(pg, label) for pg, label, _ in airline_theme.RAIL]
+
+
+def premium_frame(pg, title_measure, title, subtitle):
+    """Page frame of the premium pages: navigation rail, dynamic headline on the light page, one muted context line, source line."""
+    pg.rail(f"rail_{pg.name}.svg", RAIL_LINKS, airline_theme.RAIL_Y, airline_theme.RAIL_STEP, h=56)
+    text = lambda name, x, y, w_, h_, field, size, colour, face, alt: pg.add(
+        name, "cardVisual", x, y, w_, h_, roles={"Data": [(field, "Text")]}, alt=alt,
+        objects={**k.PLAIN_CARD, "label": [{"properties": {"show": L(False)}, "selector": {"id": "default"}}],
+                 "value": [{"properties": {"fontSize": L(size), "fontColor": C(colour), "fontFamily": L(face)}, "selector": {"id": "default"}}]},
+        container={**NO_CHROME, "padding": [{"properties": {"top": L(0), "bottom": L(0), "left": L(0), "right": L(0)}}]})
+    text("hdr_title", RX - 15, 8, 868, 34, title_measure, 17, INK, k.FONT_BOLD, f"Page headline: {title}")
+    pg.add("hdr_sub", "textbox", RX - 4, 38, 868, 26, alt=subtitle,
+           objects={"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "9pt", "color": MUTED}}]}]}}]},
+           container={**NO_CHROME, "padding": [{"properties": {"top": L(2), "bottom": L(0), "left": L(4), "right": L(0)}}]})
+    text("ftr_text", RX - 15, 692, 900, 22, FOOTER, 8, MUTED, k.FONT, "Report footer: data source, refresh date and caveat")
+
+
 p = Page("network", "1 Network")
-p1_h2 = 266
-p1_r3 = row2_y + p1_h2 + G
-p1_h3 = row3_end - p1_r3
-p.header("Pune is the hub (31% of revenue); 48 routes trail the network",
-         "40,175 flights  |  179 routes  |  38 airports  |  Jan 2024 to May 2025  |  Titles follow the Market and Year filters", title_measure=mea("Title Network"), title_w=812)
-p.slicer("slc_market", MARKET, "Market", 900, 170)
-p.slicer("slc_year", YEAR, "Year", 1086, 178)
-p.cards([
-    ("card_rev", mea("Card Revenue"), "Revenue", D("Revenue"), DC("Revenue")),
-    ("card_flights", mea("Card Flights"), "Flights", D("Flights"), DC("Flights")),
-    ("card_pax", mea("Card Passengers"), "Passengers", D("Passengers"), DC("Passengers")),
-    ("card_lf", mea("Card Load Factor"), "Load factor", D("Load Factor"), DC("Load Factor")),
-    ("card_fare", mea("Card Avg Fare"), "Average fare", D("Avg Fare"), DC("Avg Fare")),
-    ("card_rask", mea("Card RASK"), "RASK (₹ per seat-km)", D("RASK"), DC("RASK")),
-])
-c2a = round((W - 2 * M - G) * 0.40)
-c2b = W - 2 * M - G - c2a
-p.add("bar_top_routes", "clusteredBarChart", M, row2_y, c2a, p1_h2,
-      roles={"Category": [ROUTE], "Y": [(mea("Revenue ₹ Cr"), "Revenue")]},
-      title=mea("Title Top Routes"), subtitle="Revenue, Jan 2024–May 2025 · hover a route for its profile",
-      objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(TEAL)}}],
-               "categoryAxis": [{"properties": {"showAxisTitle": L(False), "fontSize": L(9), "innerPadding": L(20)}}],
-               "valueAxis": [{"properties": {"show": L(False)}}]},
-      sort=[(mea("Revenue ₹ Cr"), "Descending")], tooltip_page=TIP,
-      filters=[top_n_filter("top8_routes", "Flights", "Route", "Revenue", 8)])
-p.add("scatter_routes", "scatterChart", M + c2a + G, row2_y, c2b, p1_h2,
-      roles={"Category": [ROUTE], "X": [(mea("Load Factor %"), "Load factor")], "Y": [(mea("RASK"), "RASK")],
-             "Size": [(mea("Revenue"), "Revenue")]},
-      title=mea("Title Route Map"),
-      subtitle="Each bubble is a route sized by revenue; grey = above the network on one measure. PNQ-BOM left out (RASK ₹1.68, mis-priced)",
-      objects={"dataPoint": [{"properties": {"fill": C(TEAL)}},
-                             {"properties": {"fill": {"solid": {"color": {"expr": mea("Route Quadrant Color")}}}}, "selector": ALL_POINTS}],
-               "categoryAxis": [{"properties": {"showAxisTitle": L(True), "titleText": L("Load factor"), "start": L(0.3), "end": L(0.7)}}],
-               "valueAxis": [{"properties": {"showAxisTitle": L(True), "titleText": L("RASK (₹ per seat-km)"), "start": L(0), "end": L(0.6)}}]},
-      tooltip_page=TIP, filters=[cat_filter("no_pnq_bom", "Flights", "Route", ["'PNQ-BOM'"], exclude=True)])
-mw = round((W - 2 * M - G) * 0.56)
-p.add("bar_regions", "clusteredBarChart", M, p1_r3, mw, p1_h3,
-      roles={"Category": [REGION], "Y": [(mea("Revenue ₹ Cr"), "Revenue")],
-             "Tooltips": [(mea("Revenue Share %"), "Share of revenue"), (mea("Load Factor %"), "Load factor"), (mea("RASK"), "RASK")]},
-      title=mea("Title Regions"), subtitle="Revenue by departure region · hover for share, LF and RASK · Central (3 flights) not shown",
-      objects={**NO_AXIS_TITLES, **LABELS, "dataPoint": [{"properties": {"fill": C(TEAL)}}],
-               "categoryAxis": [{"properties": {"showAxisTitle": L(False), "fontSize": L(9), "innerPadding": L(20)}}],
-               "valueAxis": [{"properties": {"show": L(False)}}]},
-      sort=[(mea("Revenue ₹ Cr"), "Descending")],
-      filters=[cat_filter("no_central", "Origin Airport", "Region", ["'Central'"], exclude=True)])
-p.add("tbl_weak_routes", "pivotTable", M + mw + G, p1_r3, W - 2 * M - mw - G, p1_h3,
-      roles={"Rows": [ROUTE], "Values": [(mea("Review Route Revenue ₹ Cr"), "Revenue"), (mea("LF vs Network (pp)"), "LF vs network (pp)"),
-                                         (mea("RASK"), "RASK")]},
-      objects={**COMPACT, "subTotals": [{"properties": {"rowSubtotals": L(False)}}], "total": [{"properties": {"show": L(False)}}]},
-      title="Biggest review routes: below the network on LF and RASK", subtitle="Top 5 by revenue · right-click a route › Drill through › Route detail",
-      sort=[(mea("Review Route Revenue ₹ Cr"), "Descending")], tooltip_page=TIP,
-      filters=[top_n_filter("top5_review", "Flights", "Route", "Review Route Revenue", 5)])
-p.footer(FOOTER)
+premium_frame(p, mea("Title Network"), "Pune is the hub (31% of revenue); 48 routes trail the network",
+              "40,175 flights on 179 routes between 38 airports, Jan 2024 to May 2025")
+p.slicer("slc_market", MARKET, "Market", 976, 140)
+p.slicer("slc_year", YEAR, "Year", 1124, 140)
+REV_CR, POS = (mea("Revenue ₹ Cr"), "Revenue ₹ Cr"), (mea("Route Quadrant"), "Position")
+p.deneb("map_routes", RX, 72, 776, 424, pv.route_map(736, 350), [(ROUTE, "Route"), REV_CR, (mea("Load Factor %"), "Load factor"), (mea("RASK"), "RASK"), POS],
+        title="Every route, as wide as the revenue it earns", dark=pv.NIGHT,
+        subtitle="Hover an airport to see only its routes · click a group below to isolate it, double-click to reset",
+        alt="Map of 179 routes. Line width is revenue; blue routes beat the network on load factor and RASK, orange routes trail on both.")
+for i, (nm, label, value, fmt, kw) in enumerate([
+        ("Revenue", "Revenue, ₹ Cr a month", mea("Revenue ₹ Cr"), ".1f", {}),
+        ("Load Factor", "Load factor", mea("Load Factor %"), ".1f", {"scale": 100, "suffix": "%"}),
+        ("RASK", "RASK, ₹ per seat-km", mea("RASK"), ".3f", {})]):
+    p.deneb(f"kpi_{i + 1}", 880, 72 + round(i * 143.5), 384, 137, pv.kpi_trend(label, fmt, 344, 106, **kw),
+            [(YM, "Month"), (col("Date", "Year Month Key"), "Order"), (value, "Value"), (mea(f"Trend Headline {nm}"), "Headline"),
+             (mea(f"Trend Change {nm}"), "Change")], alt=f"{label}: total for the selection and monthly trend with its low and peak marked")
+p.deneb("mix_action", RX, 508, 610, 174, pv.action_ribbon(570, 96), [(ROUTE, "Route"), REV_CR, POS],
+        title=mea("Title Action Mix"), subtitle="Share of revenue by what each route group needs",
+        alt="Revenue share by route group: star, raise yield, fill seats and review routes")
+p.deneb("ladder_review", 714, 508, 550, 174, pv.review_ladder(508, 114),
+        [(ROUTE, "Route"), REV_CR, POS, (mea("LF vs Network (pp)"), "Load gap"), (mea("RASK vs Network %"), "RASK gap")],
+        title="Biggest review routes: behind the network on load and on RASK", alt="Six biggest review routes with revenue, load factor gap and RASK gap")
 pages.append(p)
 
 # =====================================================================

@@ -641,3 +641,6 @@ def harden(path):
 for f in (DEFN / "tables").glob("*.tmdl"):
     harden(f)
 print("BPA hardening applied")
+
+import premium_measures  # noqa: E402  (stable tags; also run on its own, without rebuilding the model)
+premium_measures.write()

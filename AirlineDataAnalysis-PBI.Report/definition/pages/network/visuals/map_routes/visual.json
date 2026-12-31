@@ -1,0 +1,371 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "map_routes",
+  "position": {
+    "x": 92,
+    "y": 72,
+    "z": 11000,
+    "height": 424,
+    "width": 776,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flights"
+                    }
+                  },
+                  "Property": "Route"
+                }
+              },
+              "queryRef": "Flights.Route",
+              "nativeQueryRef": "Route",
+              "active": true,
+              "displayName": "Route"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue ₹ Cr"
+                }
+              },
+              "queryRef": "_Measures.Revenue ₹ Cr",
+              "nativeQueryRef": "Revenue ₹ Cr",
+              "displayName": "Revenue ₹ Cr"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Load Factor %"
+                }
+              },
+              "queryRef": "_Measures.Load Factor %",
+              "nativeQueryRef": "Load Factor %",
+              "displayName": "Load factor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RASK"
+                }
+              },
+              "queryRef": "_Measures.RASK",
+              "nativeQueryRef": "RASK",
+              "displayName": "RASK"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Route Quadrant"
+                }
+              },
+              "queryRef": "_Measures.Route Quadrant",
+              "nativeQueryRef": "Route Quadrant",
+              "displayName": "Position"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"width\": 736, \"height\": 350, \"padding\": 0, \"background\": \"transparent\", \"autosize\": \"none\", \"signals\": [{\"name\": \"focus\", \"value\": null, \"on\": [{\"events\": \"@legend_hit:click\", \"update\": \"focus === datum.key ? null : datum.key\"}, {\"events\": \"dblclick\", \"update\": \"null\"}]}, {\"name\": \"hub\", \"value\": null, \"on\": [{\"events\": \"@airport:pointerover\", \"update\": \"datum.o\"}, {\"events\": \"@airport:pointerout\", \"update\": \"null\"}]}], \"data\": [{\"name\": \"xy\", \"values\": [{\"id\": \"AMD\", \"lat\": 23.0772, \"lon\": 72.6347}, {\"id\": \"ATQ\", \"lat\": 31.7096, \"lon\": 74.7973}, {\"id\": \"AUH\", \"lat\": 24.433, \"lon\": 54.6511}, {\"id\": \"AYJ\", \"lat\": 26.7506, \"lon\": 82.1306}, {\"id\": \"BBI\", \"lat\": 20.2444, \"lon\": 85.8178}, {\"id\": \"BHO\", \"lat\": 23.2875, \"lon\": 77.3374}, {\"id\": \"BLR\", \"lat\": 13.1986, \"lon\": 77.7066}, {\"id\": \"BOM\", \"lat\": 19.0896, \"lon\": 72.8656}, {\"id\": \"CCU\", \"lat\": 22.6547, \"lon\": 88.4467}, {\"id\": \"COK\", \"lat\": 10.152, \"lon\": 76.4019}, {\"id\": \"DBR\", \"lat\": 26.1928, \"lon\": 85.9169}, {\"id\": \"DEL\", \"lat\": 28.5562, \"lon\": 77.1}, {\"id\": \"DOH\", \"lat\": 25.2731, \"lon\": 51.6081}, {\"id\": \"GAU\", \"lat\": 26.1061, \"lon\": 91.5859}, {\"id\": \"GOP\", \"lat\": 26.7397, \"lon\": 83.4497}, {\"id\": \"GOX\", \"lat\": 15.7442, \"lon\": 73.8606}, {\"id\": \"GWL\", \"lat\": 26.2933, \"lon\": 78.2278}, {\"id\": \"HSR\", \"lat\": 22.39, \"lon\": 71.02}, {\"id\": \"HYD\", \"lat\": 17.2403, \"lon\": 78.4294}, {\"id\": \"IXA\", \"lat\": 23.887, \"lon\": 91.2404}, {\"id\": \"IXB\", \"lat\": 26.6812, \"lon\": 88.3286}, {\"id\": \"IXD\", \"lat\": 25.4401, \"lon\": 81.734}, {\"id\": \"IXR\", \"lat\": 23.3143, \"lon\": 85.3217}, {\"id\": \"IXZ\", \"lat\": 11.6412, \"lon\": 92.7297}, {\"id\": \"JAI\", \"lat\": 26.8242, \"lon\": 75.8122}, {\"id\": \"JDH\", \"lat\": 26.2511, \"lon\": 73.0489}, {\"id\": \"JED\", \"lat\": 21.6796, \"lon\": 39.1565}, {\"id\": \"JSA\", \"lat\": 26.8887, \"lon\": 70.865}, {\"id\": \"KWI\", \"lat\": 29.2266, \"lon\": 47.9689}, {\"id\": \"LKO\", \"lat\": 26.7606, \"lon\": 80.8893}, {\"id\": \"MAA\", \"lat\": 12.9941, \"lon\": 80.1709}, {\"id\": \"PNQ\", \"lat\": 18.5821, \"lon\": 73.9197}, {\"id\": \"RUH\", \"lat\": 24.9576, \"lon\": 46.6988}, {\"id\": \"SAG\", \"lat\": 19.6886, \"lon\": 74.3789}, {\"id\": \"SXR\", \"lat\": 33.9871, \"lon\": 74.7742}, {\"id\": \"TRV\", \"lat\": 8.4821, \"lon\": 76.9201}, {\"id\": \"UDR\", \"lat\": 24.6177, \"lon\": 73.8961}, {\"id\": \"VNS\", \"lat\": 25.4524, \"lon\": 82.8593}]}, {\"name\": \"dataset\"}, {\"name\": \"routes\", \"source\": \"dataset\", \"transform\": [{\"type\": \"formula\", \"as\": \"o\", \"expr\": \"slice(datum[\\\"Route\\\"], 0, 3)\"}, {\"type\": \"formula\", \"as\": \"d\", \"expr\": \"slice(datum[\\\"Route\\\"], 4, 7)\"}, {\"type\": \"lookup\", \"from\": \"xy\", \"key\": \"id\", \"fields\": [\"o\", \"d\"], \"as\": [\"oo\", \"dd\"]}, {\"type\": \"filter\", \"expr\": \"datum.oo && datum.dd\"}, {\"type\": \"formula\", \"as\": \"rev\", \"expr\": \"datum[\\\"Revenue ₹ Cr\\\"]\"}, {\"type\": \"formula\", \"as\": \"pos\", \"expr\": \"datum[\\\"Position\\\"]\"}, {\"type\": \"formula\", \"as\": \"grp\", \"expr\": \"datum.pos === \\\"Star\\\" || datum.pos === \\\"Review route\\\" ? datum.pos : \\\"Other\\\"\"}, {\"type\": \"formula\", \"as\": \"x1\", \"expr\": \"scale(\\\"x\\\", datum.oo.lon)\"}, {\"type\": \"formula\", \"as\": \"y1\", \"expr\": \"scale(\\\"y\\\", datum.oo.lat)\"}, {\"type\": \"formula\", \"as\": \"x2\", \"expr\": \"scale(\\\"x\\\", datum.dd.lon)\"}, {\"type\": \"formula\", \"as\": \"y2\", \"expr\": \"scale(\\\"y\\\", datum.dd.lat)\"}, {\"type\": \"formula\", \"as\": \"arc\", \"expr\": \"\\\"M\\\" + datum.x1 + \\\",\\\" + datum.y1 + \\\"Q\\\" + ((datum.x1 + datum.x2) / 2 + (datum.y2 - datum.y1) * 0.16) + \\\",\\\" + ((datum.y1 + datum.y2) / 2 - (datum.x2 - datum.x1) * 0.16) + \\\" \\\" + datum.x2 + \\\",\\\" + datum.y2\"}, {\"type\": \"formula\", \"as\": \"rank3\", \"expr\": \"datum.grp === \\\"Other\\\" ? 0 : 1\"}, {\"type\": \"collect\", \"sort\": {\"field\": [\"rank3\", \"rev\"], \"order\": [\"ascending\", \"ascending\"]}}]}, {\"name\": \"airports\", \"source\": \"routes\", \"transform\": [{\"type\": \"aggregate\", \"groupby\": [\"o\", \"x1\", \"y1\"], \"fields\": [\"rev\"], \"ops\": [\"sum\"], \"as\": [\"dep\"]}, {\"type\": \"window\", \"sort\": {\"field\": \"dep\", \"order\": \"descending\"}, \"ops\": [\"rank\"], \"as\": [\"rk\"]}, {\"type\": \"formula\", \"as\": \"side\", \"expr\": \"indexof([\\\"PNQ\\\", \\\"BLR\\\", \\\"AMD\\\", \\\"GOX\\\"], datum.o) >= 0 ? -1 : 1\"}]}, {\"name\": \"legend\", \"values\": [{\"key\": \"Star\", \"label\": \"Star: beats the network on load and RASK\", \"c\": \"#5BC0EB\"}, {\"key\": \"Review route\", \"label\": \"Review: trails on both\", \"c\": \"#FF7A59\"}, {\"key\": \"Other\", \"label\": \"Ahead on one\", \"c\": \"#5F7C9B\"}], \"transform\": [{\"type\": \"formula\", \"as\": \"lx\", \"expr\": \"datum.key === \\\"Star\\\" ? 0 : datum.key === \\\"Review route\\\" ? 242 : 384\"}]}], \"scales\": [{\"name\": \"x\", \"type\": \"linear\", \"domain\": [37, 95.5], \"range\": [6, 714], \"zero\": false}, {\"name\": \"y\", \"type\": \"linear\", \"domain\": [7.2, 35.4], \"range\": [310, 10], \"zero\": false}, {\"name\": \"sw\", \"type\": \"sqrt\", \"domain\": [0, 3.3], \"range\": [0.35, 6.5], \"clamp\": true}, {\"name\": \"sz\", \"type\": \"linear\", \"domain\": [0, 20], \"range\": [14, 520], \"clamp\": true}], \"marks\": [{\"type\": \"path\", \"from\": {\"data\": \"routes\"}, \"name\": \"route\", \"encode\": {\"enter\": {\"path\": {\"field\": \"arc\"}, \"fill\": {\"value\": \"transparent\"}, \"strokeCap\": {\"value\": \"round\"}}, \"update\": {\"stroke\": {\"signal\": \"datum.pos === \\\"Star\\\" ? \\\"#5BC0EB\\\" : datum.pos === \\\"Review route\\\" ? \\\"#FF7A59\\\" : \\\"#5F7C9B\\\"\"}, \"strokeWidth\": {\"scale\": \"sw\", \"field\": \"rev\"}, \"strokeOpacity\": {\"signal\": \"(!focus || focus === datum.grp) && (!hub || datum.o === hub || datum.d === hub) ? (datum.grp === \\\"Other\\\" ? 0.42 : 0.8) : 0.06\"}, \"tooltip\": {\"signal\": \"{\\\"Route\\\": datum[\\\"Route\\\"], \\\"Revenue\\\": \\\"₹\\\" + format(datum.rev, \\\".2f\\\") + \\\" Cr\\\", \\\"Load factor\\\": format(datum[\\\"Load factor\\\"], \\\".1%\\\"), \\\"RASK\\\": \\\"₹\\\" + format(datum[\\\"RASK\\\"], \\\".3f\\\"), \\\"Group\\\": datum.pos}\"}}, \"hover\": {\"stroke\": {\"value\": \"#FFFFFF\"}, \"strokeOpacity\": {\"value\": 1}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"airports\"}, \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"field\": \"x1\"}, \"y\": {\"field\": \"y1\"}, \"size\": {\"signal\": \"scale(\\\"sz\\\", datum.dep) * 3.2\"}, \"fill\": {\"value\": \"#F5A623\"}, \"fillOpacity\": {\"signal\": \"datum.rk <= 3 ? 0.16 : 0\"}}}}, {\"type\": \"symbol\", \"from\": {\"data\": \"airports\"}, \"name\": \"airport\", \"encode\": {\"update\": {\"x\": {\"field\": \"x1\"}, \"y\": {\"field\": \"y1\"}, \"size\": {\"scale\": \"sz\", \"field\": \"dep\"}, \"fill\": {\"signal\": \"datum.rk <= 3 ? \\\"#F5A623\\\" : \\\"#FFFFFF\\\"\"}, \"stroke\": {\"value\": \"#07182B\"}, \"strokeWidth\": {\"value\": 1.2}, \"tooltip\": {\"signal\": \"{\\\"Airport\\\": datum.o, \\\"Departing revenue\\\": format(datum.dep, \\\".2f\\\") + \\\" Cr\\\"}\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"airports\"}, \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"datum.x1 + datum.side * (sqrt(datum.dep) * 2.4 + 7)\"}, \"y\": {\"signal\": \"datum.y1 + 1\"}, \"text\": {\"signal\": \"datum.rk <= 3 ? datum.o + \\\"  ₹\\\" + format(datum.dep, \\\".1f\\\") + \\\" Cr\\\" : datum.rk <= 9 || datum.x1 < 240 ? datum.o : \\\"\\\"\"}, \"align\": {\"signal\": \"datum.side < 0 ? \\\"right\\\" : \\\"left\\\"\"}, \"baseline\": {\"value\": \"middle\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"signal\": \"datum.rk <= 3 ? 14 : 10.5\"}, \"fill\": {\"signal\": \"\\\"#07182B\\\"\"}, \"stroke\": {\"value\": \"#07182B\"}, \"strokeWidth\": {\"value\": 7}, \"strokeJoin\": {\"value\": \"round\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"airports\"}, \"interactive\": false, \"encode\": {\"update\": {\"x\": {\"signal\": \"datum.x1 + datum.side * (sqrt(datum.dep) * 2.4 + 7)\"}, \"y\": {\"signal\": \"datum.y1 + 1\"}, \"text\": {\"signal\": \"datum.rk <= 3 ? datum.o + \\\"  ₹\\\" + format(datum.dep, \\\".1f\\\") + \\\" Cr\\\" : datum.rk <= 9 || datum.x1 < 240 ? datum.o : \\\"\\\"\"}, \"align\": {\"signal\": \"datum.side < 0 ? \\\"right\\\" : \\\"left\\\"\"}, \"baseline\": {\"value\": \"middle\"}, \"font\": {\"value\": \"Bahnschrift, Segoe UI Semibold, Segoe UI\"}, \"fontSize\": {\"signal\": \"datum.rk <= 3 ? 14 : 10.5\"}, \"fill\": {\"signal\": \"datum.rk <= 3 ? \\\"#FFFFFF\\\" : \\\"#A9C7E8\\\"\"}, \"stroke\": {\"value\": \"transparent\"}, \"strokeWidth\": {\"value\": 0}, \"strokeJoin\": {\"value\": \"round\"}}}}, {\"type\": \"group\", \"encode\": {\"enter\": {\"y\": {\"value\": 326}}}, \"marks\": [{\"type\": \"rect\", \"from\": {\"data\": \"legend\"}, \"encode\": {\"update\": {\"x\": {\"field\": \"lx\"}, \"y\": {\"value\": 6}, \"width\": {\"value\": 18}, \"height\": {\"value\": 4}, \"cornerRadius\": {\"value\": 2}, \"fill\": {\"field\": \"c\"}}}}, {\"type\": \"text\", \"from\": {\"data\": \"legend\"}, \"name\": \"legend_hit\", \"encode\": {\"update\": {\"x\": {\"signal\": \"datum.lx + 25\"}, \"y\": {\"value\": 8}, \"baseline\": {\"value\": \"middle\"}, \"text\": {\"field\": \"label\"}, \"font\": {\"value\": \"Segoe UI\"}, \"fontSize\": {\"value\": 11}, \"cursor\": {\"value\": \"pointer\"}, \"fill\": {\"signal\": \"!focus || focus === datum.key ? \\\"#FFFFFF\\\" : \\\"#5F7C9B\\\"\"}}}}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every route, as wide as the revenue it earns'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hover an airport to see only its routes · click a group below to isolate it, double-click to reset'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A9C7E8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#07182B'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Map of 179 routes. Line width is revenue; blue routes beat the network on load factor and RASK, orange routes trail on both.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

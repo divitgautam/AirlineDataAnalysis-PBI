@@ -39,10 +39,32 @@ def header_svg(width=1280, height=72):
             f'<rect y="{height - 3}" width="{width}" height="3" fill="{AMBER}" fill-opacity=".85"/>{emblem}</svg>')
 
 
+RAIL = [("network", "Network", "M4 18a2 2 0 1 0 0-.1M20 5a2 2 0 1 0 0-.1M5.5 16.5C8 8 14 6 18 5.5"), ("trends", "Demand", "M3 18l6-6 4 3 8-9"),
+        ("kpi_rask", "RASK", "M4 18a8 8 0 1 1 16 0M12 18l4-6"),
+        ("insights", "Insights", "M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11M10 20h4"),
+        ("forecast", "Forecast", "M3 17l6-5M9 12l4 2M15 12l2-2M19 8l2-2")]
+RAIL_Y, RAIL_STEP = 74, 64
+
+
+def rail_svg(active, width=76, height=720):
+    """Navigation rail artwork: plane emblem, then one icon and label per page; the current page sits on runway amber."""
+    out = (f'<rect width="{width}" height="{height}" fill="#07182B"/>'
+           f'<g transform="translate(22 18) scale(1.35)" fill="{AMBER}"><path transform="rotate(45 12 12)" d="{PLANE}"/></g>')
+    for i, (page, label, d) in enumerate(RAIL):
+        y, on = RAIL_Y + i * RAIL_STEP, page == active
+        ink = "#07182B" if on else SUBTITLE
+        if on:
+            out += f'<rect x="8" y="{y}" width="60" height="56" rx="8" fill="{AMBER}"/>'
+        out += (f'<g transform="translate(27 {y + 9})" fill="none" stroke="{ink}" stroke-width="1.8" stroke-linecap="round" '
+                f'stroke-linejoin="round"><path d="{d}"/></g><text x="38" y="{y + 47}" text-anchor="middle" font-family="Segoe UI" '
+                f'font-size="10.5" font-weight="{600 if on else 400}" fill="{ink}">{label}</text>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">{out}</svg>'
+
+
 def apply(kit):
     """Point the shared PBIR kit at this theme."""
     kit.set_theme(NAVY=NAVY, TEAL=BLUE, AMBER=CYAN, CORAL=AMBER, SLATE=SLATE, GREEN=GREEN,
                   INK=INK, MUTED=MUTED, BG=BG, LINE=LINE, WHITE=WHITE, FONT=FONT, FONT_BOLD=FONT_BOLD,
                   SUBTITLE=SUBTITLE, ROW_ALT=ROW_ALT, EXTRA_COLORS=[CORAL, "#8E9AAF"],
                   THEME_NAME="Runway", THEME_FILE="Runway.json",
-                  HEADER_IMAGE="header_runway.svg", HEADER_TEXT_X=64, IMAGES={"header_runway.svg": header_svg()})
+                  HEADER_IMAGE="header_runway.svg", HEADER_TEXT_X=64, IMAGES={"header_runway.svg": header_svg(), **{f"rail_{pg}.svg": rail_svg(pg) for pg, _, _ in RAIL}})

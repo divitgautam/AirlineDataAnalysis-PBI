@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "hdr_title",
   "position": {
-    "x": 64,
-    "y": 4,
-    "z": 2000,
-    "height": 38,
-    "width": 807,
-    "tabOrder": 2000
+    "x": 77,
+    "y": 8,
+    "z": 6000,
+    "height": 34,
+    "width": 868,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -29,7 +29,7 @@
               },
               "queryRef": "_Measures.Title Network",
               "nativeQueryRef": "Title Network",
-              "displayName": "Headline"
+              "displayName": "Text"
             }
           ]
         }
@@ -103,7 +103,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "17D"
                 }
               }
             },
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B1B2E'"
                     }
                   }
                 }
@@ -122,13 +122,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Bahnschrift SemiBold'', ''Bahnschrift'', ''Segoe UI Semibold'', sans-serif'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -225,7 +218,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },

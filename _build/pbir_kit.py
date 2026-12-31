@@ -3,7 +3,7 @@ Usage: import pbir_kit as k; k.init(report_folder); build Page objects; k.finish
 import json, os, shutil, sys
 from pathlib import Path
 
-KIT_VERSION = "1.4.3"   # project copies keep this stamp so preflight can spot drift from the toolkit
+KIT_VERSION = "1.6.0"   # project copies keep this stamp so preflight can spot drift from the toolkit
 
 REPORT = DEF = PAGES = None
 
@@ -89,6 +89,17 @@ def cat_filter(name, t, c, values, exclude=False):
             "filter": {"Version": 2, "From": [{"Name": "s", "Entity": t, "Type": 0}], "Where": [{"Condition": cond}]}}
 
 
+def date_start_default(start, table="Date", column="Date"):
+    """Default start for a Between date slicer; the end stays the last data date. Returns (general.filter, data.startDate):
+    put the first in objects.general[0].properties.filter = {"filter": ...} and the second in objects.data[0].properties.startDate.
+    Both are needed: the filter drives the data, startDate drives the date boxes (shape saved by Desktop, 6 Dec 2026)."""
+    lit = {"expr": {"Literal": {"Value": f"datetime'{start}T00:00:00'"}}}
+    flt = {"Version": 2, "From": [{"Name": "d", "Entity": table, "Type": 0}],
+           "Where": [{"Condition": {"Comparison": {"ComparisonKind": 2, "Left": {"Column": {
+               "Expression": {"SourceRef": {"Source": "d"}}, "Property": column}}, "Right": lit["expr"]}}}]}
+    return flt, lit
+
+
 def series_color_by_value(t, c, value, hex_):
     return {"properties": {"fill": C(hex_)},
             "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": col(t, c),
@@ -100,6 +111,7 @@ def series_color_by_measure(field, hex_):
 
 
 # ---------- page builder ----------
+DENEB = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"   # AppSource id of the certified Deneb visual
 PLAIN_CARD = {"accentBar": [{"properties": {"show": L(False)}, "selector": {"id": "default"}}],   # new card without its inner box
               "outline": [{"properties": {"show": L(False)}, "selector": {"id": "default"}}],
               "fillCustom": [{"properties": {"show": L(False)}}]}
@@ -113,6 +125,7 @@ class Page:
         self.name, self.display, self.visuals, self.z = name, display, [], 0
         self.page_type, self.hidden, self.binding, self.filters = page_type, hidden, binding, filters
         self.w, self.h = size or (W, H)
+        self.interactions = []   # visualInteractions: [{"source", "target", "type": "NoFilter"}], see no_filter()
 
     def add(self, name, vtype, x, y, w, h, roles=None, title=None, subtitle=None, objects=None,
             sort=None, filters=None, container=None, alt=None, tooltip_page=None):
@@ -120,6 +133,9 @@ class Page:
         if roles is not None:
             vis["query"] = {"queryState": {r: {"projections": [proj(*f) if isinstance(f, tuple) else proj(f) for f in fs]}
                                            for r, fs in roles.items()}}
+            if vtype == "tableEx":   # 'active' columns in a table make Desktop mark the measure columns inactive (LookerMigration, 6 Dec 2026)
+                for fs in vis["query"]["queryState"].values():
+                    for pr in fs["projections"]: pr.pop("active", None)
             if sort:
                 vis["query"]["sortDefinition"] = {"sort": [{"field": f, "direction": d} for f, d in sort],
                                                   "isDefaultSort": False}
@@ -154,6 +170,56 @@ class Page:
         self.z += 1
         self.visuals.append(v)
         return v
+
+    def no_filter(self, slicer_off=None, keep=(), charts=("clusteredBarChart", "clusteredColumnChart", "lineChart",
+                                                          "scatterChart", "tableEx", "barChart", "columnChart")):
+        """Edit interactions in code (call after all visuals are added). Every chart -> data visual pair becomes NoFilter
+        (cross-filtering off, as in Looker), except `keep` (source, target) pairs; slicer_off = {slicer: [visuals it
+        must not filter]} (Looker control scope / a chart with its own date range)."""
+        skip = ("textbox", "pageNavigator", "actionButton", "image", "shape")
+        data = [v["name"] for v in self.visuals if v["visual"]["visualType"] not in skip]
+        out = [{"source": s_, "target": t, "type": "NoFilter"} for s_, ts in (slicer_off or {}).items() for t in ts]
+        for v in self.visuals:
+            if v["visual"]["visualType"] in charts:
+                out += [{"source": v["name"], "target": t, "type": "NoFilter"} for t in data
+                        if t != v["name"] and (v["name"], t) not in keep]
+        self.interactions = out
+        return out
+
+    def deneb(self, name, x, y, w, h, spec, fields, title=None, subtitle=None, alt=None, dark=None, provider="vega", **kw):
+        """Deneb visual (free, Microsoft-certified, loaded from AppSource on first open; finish() registers it in report.json).
+        spec: Vega or Vega-Lite dict that reads the data source "dataset"; fields: [(field, display name)], and the spec uses the
+        display names. dark: panel colour for a dark focal panel (its title and subtitle then turn light)."""
+        cont = {"padding": [{"properties": {"top": L(12), "bottom": L(8), "left": L(16), "right": L(16)}}],
+                "visualHeader": [{"properties": {"show": L(False)}}]}
+        if dark:
+            cont["background"] = [{"properties": {"show": L(True), "color": C(dark), "transparency": L(0)}}]
+            cont["border"] = [{"properties": {"show": L(True), "color": C(dark), "radius": L(10)}}]
+        dump = lambda o: json.dumps(o, ensure_ascii=False)
+        v = self.add(name, DENEB, x, y, w, h, roles={"dataset": fields}, title=title, subtitle=subtitle, alt=alt, container=cont, objects={
+            "vega": [{"properties": {"provider": L(provider), "jsonSpec": L(dump(spec)), "jsonConfig": L("{}"), "renderMode": L("svg"),
+                                     "enableTooltips": L(True), "enableContextMenu": L(True), "enableHighlight": L(False),
+                                     "enableSelection": L(False)}}]}, **kw)
+        if title is None:
+            v["visual"]["visualContainerObjects"]["title"] = [{"properties": {"show": L(False)}}]
+        elif dark:
+            v["visual"]["visualContainerObjects"]["title"][0]["properties"]["fontColor"] = C(WHITE)
+            if subtitle: v["visual"]["visualContainerObjects"]["subTitle"][0]["properties"]["fontColor"] = C(SUBTITLE)
+        return v
+
+    def rail(self, image, targets, y0, step, w=76, h=60):
+        """Left navigation rail: a registered SVG image with the icons drawn in it, and one invisible page-link button over each
+        icon. targets: [(page name, label)] from top to bottom; y0 and step give the button positions."""
+        self.add("nav_rail", "image", 0, 0, w, self.h, alt="Decorative navigation rail",
+                 objects={"general": [{"properties": {"imageUrl": image_ref(image)}}],
+                          "imageScaling": [{"properties": {"imageScalingType": L("Fill")}}]},
+                 container={**NO_CHROME, "padding": [{"properties": {"top": L(0), "bottom": L(0), "left": L(0), "right": L(0)}}]})
+        off = [{"properties": {"show": L(False)}}]
+        for i, (page, label) in enumerate(targets):
+            self.add(f"nav_{page}", "actionButton", 6, y0 + i * step, w - 12, h, alt=f"Go to the {label} page",
+                     objects={"icon": off, "text": off, "outline": off, "fill": off},
+                     container={**NO_CHROME, "visualLink": [{"properties": {"show": L(True), "type": L("PageNavigation"),
+                                                                            "navigationSection": L(page), "tooltip": L(label)}}]})
 
     # --- composite helpers ---
     def header(self, title, subtitle, width=W - 2 * M, title_measure=None, title_w=None):
@@ -272,6 +338,7 @@ class Page:
         if self.hidden: page["visibility"] = "HiddenInViewMode"
         if self.binding: page["pageBinding"] = self.binding
         if self.filters: page["filterConfig"] = {"filters": self.filters}
+        if self.interactions: page["visualInteractions"] = self.interactions
         (pdir / "page.json").write_text(json.dumps(page, indent=2), encoding="utf-8")
         mobile = self.mobile_positions() if self.page_type != "Tooltip" else {}
         for v in self.visuals:
@@ -309,7 +376,8 @@ class Page:
                 pos[v["name"] + "_d"] = (4, cy + 88 - 26, mw - 8, 22)
         if cards: y += len(cards) * (88 + gap)
         rest = sorted((v for v in self.visuals if v["name"] not in pos and not v["name"].endswith("_d")
-                       and not v["name"].startswith(("ftr_", "hdr_")) and v["name"] not in ("btn_back",)),
+                       and not v["name"].startswith(("ftr_", "hdr_")) and v["name"] not in ("btn_back",)
+                       and not v["name"].startswith("nav_")),
                       key=lambda v: (v["position"]["y"], v["position"]["x"]))
         for v in rest:
             h_ = 320 if v["visual"]["visualType"] == "textbox" and v["position"]["height"] > 300 else 260
@@ -494,5 +562,7 @@ def finish(pages):
                "items": [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]
                         + [{"name": img, "path": img, "type": "Image"} for img in IMAGES]})
     rep["resourcePackages"] = pk
+    if any(v["visual"]["visualType"] == DENEB for pg in pages for v in pg.visuals):
+        rep["publicCustomVisuals"] = sorted({DENEB, *rep.get("publicCustomVisuals", [])})   # without it: "Can't display this visual"
     rj.write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print("pages:", [pg.name for pg in pages], "visuals:", sum(len(pg.visuals) for pg in pages))
